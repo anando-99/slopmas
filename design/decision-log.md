@@ -15,3 +15,7 @@ Shift milestone. Anything here can be reversed.
 | 2026-12-18 | Toys run for 4 s instead of 6, at a lower top speed | The prototype train needed a 15 m bench |
 | 2026-12-18 | All sounds are generated; Gretchen speaks gibberish | No cost or licences; gibberish was already decided |
 | 2026-12-18 | No penalty for missing the quota yet | Write-ups belong to the Work Week system |
+| 2026-12-18 | Gretchen is a face on a wall screen, not a person in the room | Cheap, always watching, and her eyebrows read from anywhere |
+| 2026-12-18 | Red mittens instead of bare hands | Reads as "elf" at once |
+| 2026-12-18 | Within 15 degrees a part locks straight | Looking around kept knocking straight wheels crooked |
+| 2026-12-18 | No ragdoll, coworkers or save yet | Vertical Slice systems |

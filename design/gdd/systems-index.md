@@ -26,20 +26,20 @@ TD-SYSTEM-BOUNDARY, PR-SCOPE and CD-SYSTEMS skipped (Lean review mode).
 
 | # | System Name | Category | Priority | Status | Design Doc | Depends On |
 |---|-------------|----------|----------|--------|------------|------------|
-| 1 | Elf Movement | Core | MVP | In Design | design/gdd/elf-movement.md | — |
-| 2 | Toy Data (inferred) | Core | MVP | In Design | design/gdd/toy-data.md | — |
-| 3 | Elf-Magic Handling | Core | MVP | In Design | design/gdd/elf-magic-handling.md | Elf Movement, Toy Data |
-| 4 | Toy Assembly | Gameplay | MVP | In Design | design/gdd/toy-assembly.md | Toy Data, Elf-Magic Handling |
-| 5 | Wind-Up Behaviour | Gameplay | MVP | In Design | design/gdd/wind-up.md | Toy Assembly |
-| 6 | Conveyor | Gameplay | MVP | In Design | design/gdd/conveyor.md | Toy Data, Shift and Quota |
-| 7 | Wrap and Ship | Gameplay | MVP | In Design | design/gdd/wrap-and-ship.md | Elf-Magic Handling, Toy Assembly, Wind-Up Behaviour |
-| 8 | Inspection (inferred) | Gameplay | MVP | In Design | design/gdd/inspection.md | Toy Assembly, Wrap and Ship, HR Memos |
-| 9 | Shift and Quota | Progression | MVP | In Design | design/gdd/shift-and-quota.md | Inspection |
-| 10 | HR Memos | Gameplay | MVP | In Design | design/gdd/hr-memos.md | Shift and Quota |
-| 11 | Performance Review | Narrative | MVP | In Design | design/gdd/performance-review.md | Shift and Quota, Inspection |
-| 12 | Shift HUD | UI | MVP | In Design | design/gdd/shift-hud.md | Shift and Quota, HR Memos, Elf-Magic Handling |
-| 13 | Comedy Effects | Gameplay | MVP | In Design | design/gdd/comedy-effects.md | all gameplay systems |
-| 14 | Funny Sound | Audio | MVP | In Design | design/gdd/funny-sound.md | all gameplay systems |
+| 1 | Elf Movement | Core | MVP | Implemented | design/gdd/elf-movement.md | — |
+| 2 | Toy Data (inferred) | Core | MVP | Implemented | design/gdd/toy-data.md | — |
+| 3 | Elf-Magic Handling | Core | MVP | Implemented | design/gdd/elf-magic-handling.md | Elf Movement, Toy Data |
+| 4 | Toy Assembly | Gameplay | MVP | Implemented | design/gdd/toy-assembly.md | Toy Data, Elf-Magic Handling |
+| 5 | Wind-Up Behaviour | Gameplay | MVP | Implemented | design/gdd/wind-up.md | Toy Assembly |
+| 6 | Conveyor | Gameplay | MVP | Implemented | design/gdd/conveyor.md | Toy Data, Shift and Quota |
+| 7 | Wrap and Ship | Gameplay | MVP | Implemented | design/gdd/wrap-and-ship.md | Elf-Magic Handling, Toy Assembly, Wind-Up Behaviour |
+| 8 | Inspection (inferred) | Gameplay | MVP | Implemented | design/gdd/inspection.md | Toy Assembly, Wrap and Ship, HR Memos |
+| 9 | Shift and Quota | Progression | MVP | Implemented | design/gdd/shift-and-quota.md | Inspection |
+| 10 | HR Memos | Gameplay | MVP | Implemented | design/gdd/hr-memos.md | Shift and Quota |
+| 11 | Performance Review | Narrative | MVP | Implemented | design/gdd/performance-review.md | Shift and Quota, Inspection |
+| 12 | Shift HUD | UI | MVP | Implemented | design/gdd/shift-hud.md | Shift and Quota, HR Memos, Elf-Magic Handling |
+| 13 | Comedy Effects | Gameplay | MVP | Implemented | design/gdd/comedy-effects.md | all gameplay systems |
+| 14 | Funny Sound | Audio | MVP | Implemented | design/gdd/funny-sound.md | all gameplay systems |
 | 15 | Work Week and Write-Ups | Progression | Vertical Slice | Not Started | — | Shift and Quota, Performance Review |
 | 16 | HR Application Form | Narrative | Vertical Slice | Not Started | — | Shift HUD |
 | 17 | Orientation Video and Quiz | Meta | Vertical Slice | Not Started | — | all MVP gameplay systems |
@@ -152,5 +152,5 @@ TD-SYSTEM-BOUNDARY, PR-SCOPE and CD-SYSTEMS skipped (Lean review mode).
 
 - [x] Approve the systems and tiers
 - [x] First version of the 14 MVP design docs
-- [ ] Build First Shift
+- [x] Build First Shift (2026-12-18)
 - [ ] Developer tests First Shift; update the docs from what was learned

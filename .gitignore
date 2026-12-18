@@ -6,3 +6,4 @@ production/session-logs/
 production/session-state/*
 !production/session-state/.gitkeep
 *.tmp
+reports/

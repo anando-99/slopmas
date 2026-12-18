@@ -1,0 +1,13 @@
+{
+	"_doc": "Schema: design/gdd/hr-memos.md. A memo is one check on the inspection facts: fact, op (max or min), value. 'bans' parts don't count as missing; 'request' asks the conveyor for a part.",
+	"memos": [
+		{ "id": "wheel_budget", "fact": "wheels", "op": "max", "value": 3 },
+		{ "id": "signs_of_life", "fact": "running", "op": "min", "value": 1 },
+		{ "id": "tape_austerity", "fact": "tapes", "op": "max", "value": 1 },
+		{ "id": "glue_surplus", "fact": "glued", "op": "min", "value": 1 },
+		{ "id": "smoke_free", "fact": "chimneys", "op": "max", "value": 0, "bans": "chimney" },
+		{ "id": "inverted_delivery", "fact": "upside_down", "op": "min", "value": 1 },
+		{ "id": "duck_initiative", "fact": "ducks", "op": "min", "value": 1, "request": "duck" },
+		{ "id": "approachable", "fact": "sloppiness", "op": "min", "value": 8 }
+	]
+}

@@ -1,0 +1,115 @@
+class_name Part
+extends RigidBody3D
+## A loose part, a toy built on a base, or a sealed present. Design: toy-data.md, toy-assembly.md, wind-up.md
+
+const LAYER := 2
+const WORLD := 1
+
+var id := ""                       ## the part this body started as
+var toy := ""                      ## toy id once a base is in it
+var kinds := {}                    ## part id -> how many, spinning wheels included
+var glued := 0
+var worst_tilt := 0.0
+var wheels: Array[Part] = []       ## wheels spinning on this toy
+var hinged_to: Part = null
+var joint: HingeJoint3D = null
+var visuals: Array[Node3D] = []    ## one per attached part; effects squash these, never the collision shapes
+var head: Node3D = null            ## a jack jumps the way this points
+var head_glued := false
+
+var wind_left := 0.0
+var crank_left := 0.0
+var fuse := -1.0                   ## jack: seconds until it pops, under 0 when not ticking
+var covered := false
+var sealed_facts := {}             ## facts frozen when stamped; not empty means this is a present
+var touched_until := 0.0           ## parts only attach while held or shortly after
+var fast := Vector3.ZERO           ## velocity before the last collision
+var screamed := false
+
+var events: Events
+var _data: GameData
+
+
+func setup(data: GameData, ev: Events, part_id: String) -> void:
+	_data = data
+	events = ev
+	id = part_id
+	kinds = {part_id: 1}
+	toy = data.toy_of_base(part_id)
+	body_entered.connect(_on_hit)
+
+
+## The toy this belongs to: a spinning wheel answers with its train.
+func root() -> Part:
+	return hinged_to if is_instance_valid(hinged_to) else self
+
+
+func is_loose_part() -> bool:
+	return hinged_to == null and toy == "" and kinds.size() == 1 and kinds[id] == 1 and sealed_facts.is_empty()
+
+
+func is_present() -> bool:
+	return not sealed_facts.is_empty()
+
+
+func is_running() -> bool:
+	return wind_left > 0.0 or fuse >= 0.0
+
+
+## What Inspection wants to know. Paper facts are zero until the present is stamped.
+func facts() -> Dictionary:
+	if is_present():
+		var f := sealed_facts.duplicate()
+		f.running = int(is_running())
+		f.upside_down = int(global_basis.y.y < -0.5)
+		return f
+	var missing := {}
+	if toy != "":
+		var need := _data.recipe(toy)
+		for p: String in need:
+			var gap: int = need[p] - int(kinds.get(p, 0))
+			if gap > 0:
+				missing[p] = gap
+	return {
+		"part": id, "toy": toy, "missing": missing, "glued": glued, "worst_tilt": worst_tilt,
+		"wheels": int(kinds.get("wheel", 0)), "ducks": int(kinds.get("duck", 0)), "chimneys": int(kinds.get("chimney", 0)),
+		"sloppiness": worst_tilt + glued * 10.0, "running": int(is_running()),
+		"upside_down": int(global_basis.y.y < -0.5), "tapes": 0, "wrapped": 0.0,
+	}
+
+
+## Box around everything attached, in this body's own space.
+func bounds() -> AABB:
+	var box := AABB()
+	var first := true
+	for body: Part in [self] + wheels:
+		for c in body.get_children():
+			if c is CollisionShape3D and not c.disabled:
+				var b: AABB = global_transform.affine_inverse() * c.global_transform * c.shape.get_debug_mesh().get_aabb()
+				box = b if first else box.merge(b)
+				first = false
+	return box
+
+
+## Remove this body with its wheels and axles.
+func discard() -> void:
+	for w in wheels:
+		w.joint.queue_free()
+		w.remove_from_group(&"parts")
+		w.queue_free()
+	remove_from_group(&"parts")
+	queue_free()
+
+
+func _physics_process(_delta: float) -> void:
+	fast = linear_velocity
+	if not screamed and is_running() and not covered and linear_velocity.y < -2.6:
+		screamed = true
+		events.tell(&"falling", global_position)
+
+
+func _on_hit(_other: Node) -> void:
+	events.tell(&"landed", global_position, {"speed": (fast - linear_velocity).length(), "mass": mass, "part": self})
+	if screamed and global_position.y < 0.6:
+		screamed = false
+		events.tell(&"dropped_toy", global_position)

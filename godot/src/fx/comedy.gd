@@ -1,0 +1,152 @@
+class_name Comedy
+extends Node3D
+## Every action gets a silly visible reaction. Listens to Events and changes nothing in the game. Design: comedy-effects.md
+
+var elf: Elf
+var gretchen: Gretchen
+var _t: Dictionary
+var _data: GameData
+var _puffs: Array[Node3D] = []
+
+
+func setup(data: GameData, ev: Events, e: Elf, g: Gretchen) -> void:
+	_data = data
+	_t = data.tuning.fx
+	elf = e
+	gretchen = g
+	ev.happened.connect(_on_event)
+
+
+func _on_event(what: StringName, where: Vector3, info: Dictionary) -> void:
+	var p: Part = info.get("part")
+	match what:
+		&"lifted":
+			squash(p, -0.6)
+		&"let_go", &"threw", &"delivered":
+			squash(p, 0.5)
+		&"clicked":
+			squash(p, 1.0)
+			burst(where, 10, [Color.WHITE, Color("ffe14d")], 1.2)
+		&"glued":
+			squash(p, 1.3)
+			burst(where, 14, [Color("f5f5dc"), Color("d9e8a0")], 1.0)
+		&"landed":
+			if info.speed > 2.0 and is_instance_valid(p):
+				squash(p, clampf(info.speed / 6.0, 0.3, 1.2))
+		&"wound":
+			wobble(p)
+		&"alive":
+			_open_eyes(p)
+		&"asleep":
+			_close_eyes(p)
+		&"fizzled":
+			squash(p, 1.4)
+			burst(where, 8, [Color("8a8f5a")], 0.6)
+		&"popped":
+			squash(p, -1.6)
+			burst(where + Vector3.UP * 0.5, 30, _party(), 3.0)
+			elf.shake()
+		&"hopped":
+			squash(p, 0.9)
+		&"taped", &"paper":
+			burst(where, 6, [Color.WHITE, Color("d0202a")], 0.8)
+		&"stamped":
+			squash(p, 1.4)
+			elf.shake()
+		&"accepted":
+			burst(where, 70, _party(), 4.5)
+		&"rejected":
+			burst(where, 26, [Color("77736b"), Color("9a958a")], 1.0)
+			elf.throw_arms_up()
+			gretchen.glare()
+		&"ground":
+			burst(where + Vector3.UP * 0.6, 16, [Color("55585c"), Color("8a8d91")], 1.6)
+		&"memo":
+			elf.shake()
+
+
+static func _party() -> Array:
+	return [Color("ff3b4a"), Color("33cc66"), Color("ffd91a"), Color("3d8bff"), Color("ff7ad1")]
+
+
+## Squash (positive) or stretch (negative) everything visible on a toy, then spring back.
+func squash(p: Part, strength: float) -> void:
+	if not is_instance_valid(p) or p.covered:
+		return
+	var a: float = clampf(_t.squash * strength, -0.5, 0.5)
+	for v in p.visuals:
+		if not is_instance_valid(v):
+			continue
+		if v.has_meta(&"tween") and v.get_meta(&"tween").is_valid():
+			v.get_meta(&"tween").kill()
+		# the rest size is always 1: effects never leave a toy a different size
+		v.scale = Vector3(1.0 + a * 0.6, 1.0 - a, 1.0 + a * 0.6)
+		var tw := v.create_tween()
+		tw.tween_property(v, "scale", Vector3.ONE, float(_t.squash_time) * 1.6).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+		v.set_meta(&"tween", tw)
+
+
+func wobble(p: Part) -> void:
+	if not is_instance_valid(p) or p.covered:
+		return
+	for i in 4:
+		get_tree().create_timer(i * 0.12).timeout.connect(squash.bind(p, 0.5 if i % 2 == 0 else -0.5))
+
+
+func _open_eyes(p: Part) -> void:
+	_close_eyes(p)
+	var e: Dictionary = _data.toys[p.toy].eyes
+	var pair := Node3D.new()
+	pair.name = "Eyes"
+	p.add_child(pair)
+	pair.position = GameData.vec(e.pos)
+	pair.rotation.y = deg_to_rad(e.yaw)
+	for side: float in [-0.5, 0.5]:
+		var eye := GooglyEye.new()
+		eye.position.x = side * float(e.gap)
+		pair.add_child(eye)
+
+
+func _close_eyes(p: Part) -> void:
+	if is_instance_valid(p) and p.has_node(^"Eyes"):
+		var eyes := p.get_node(^"Eyes")
+		eyes.name = "OldEyes"
+		eyes.queue_free()
+
+
+## A one-shot burst of coloured bits.
+func burst(where: Vector3, count: int, colors: Array, speed: float) -> void:
+	_puffs = _puffs.filter(func(n: Variant) -> bool: return is_instance_valid(n))
+	if _puffs.size() >= int(_t.max_effects):
+		_puffs.pop_front().queue_free()
+	var c := CPUParticles3D.new()
+	var m := BoxMesh.new()
+	m.size = Vector3(0.05, 0.05, 0.012)
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.material = mat
+	c.mesh = m
+	var g := Gradient.new()
+	g.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
+	g.offsets = range(colors.size()).map(func(i: int) -> float: return float(i) / colors.size())
+	g.colors = colors
+	c.color_initial_ramp = g
+	c.amount = count
+	c.one_shot = true
+	c.explosiveness = 1.0
+	c.lifetime = 1.4
+	c.direction = Vector3.UP
+	c.spread = 75.0
+	c.initial_velocity_min = speed * 0.4
+	c.initial_velocity_max = speed
+	c.angular_velocity_min = -500.0
+	c.angular_velocity_max = 500.0
+	c.gravity = Vector3(0, -5.0, 0)
+	c.scale_amount_min = 0.6
+	c.scale_amount_max = 1.5
+	add_child(c)
+	c.global_position = where
+	c.emitting = true
+	c.finished.connect(c.queue_free)
+	_puffs.append(c)

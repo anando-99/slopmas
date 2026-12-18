@@ -21,7 +21,7 @@ Parts snap onto see-through outlines on a toy's base, or get glued on anywhere. 
 ## Formulas
 
 - Snap distance 0.2 m (safe 0.12 to 0.3). Snap tolerance 30 degrees.
-- Self-turn 150 degrees/s starting 0.6 m out: a flat wheel (90 degrees off) needs 0.6 s to be straight, 0.4 s to be snappable.
+- Self-turn 150 degrees/s starting 0.6 m out: a flat wheel (90 degrees off) needs 0.6 s to be straight, 0.4 s to be snappable. Within 15 degrees it locks on, so looking around does not knock a straight part crooked.
 - `worst_tilt` = largest angle between a tilt-keeping part and its socket, 0 to 30 degrees, or 45 for a tilt-keeping part that was glued on.
 
 ## Edge Cases
