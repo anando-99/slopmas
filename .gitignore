@@ -1,0 +1,8 @@
+.DS_Store
+**/CLAUDE.md
+project.local.yaml
+**/.godot/
+production/session-logs/
+production/session-state/*
+!production/session-state/.gitkeep
+*.tmp
