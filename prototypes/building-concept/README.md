@@ -25,24 +25,27 @@ Or open this folder's `project.godot` in Godot 4.7.2 and press F5.
 
 ## Controls
 
+There is no crosshair: whatever you are looking at gets a yellow outline.
+
 | Input | Action |
 |---|---|
 | WASD + mouse | Walk and look |
-| Left click | Lift the part under the crosshair with elf magic / drop it |
+| Left click | Lift the highlighted part with elf magic / drop it |
 | Scroll | Floated part nearer / farther |
 | Hold R + move mouse | Rotate the floated part |
 | Right click | Throw it |
 | G | Glue the floated part to whatever it's touching (that joint won't move) |
-| E | Wind up the toy under the crosshair, then watch |
-| T | New parts kit |
+| E | Wind up the highlighted toy, then watch |
+| T | New parts kit (clears the old one) |
 | F1 | Tuning panel |
 | F2 | Switch arms between **wiggle** and **flail** |
 | Esc | Free the mouse (click to recapture) |
 
 **The train:** red chassis + blue cab + yellow chimney + 4 black wheels. Hold a part near its white
-ghost outline, the right way round, and it clicks on. Wheels must be turned on their side (R + mouse)
-to match the outline. **A wheel keeps whatever tilt it had when it clicked on**, so a crooked wheel
-makes a crooked train. Glued wheels don't spin. You can wind up a half-built train too.
+ghost outline, the right way round, and it clicks on. A wheel turns itself to match when it gets near
+an outline: **wait a beat and it goes on straight, rush it and it goes on crooked** (R + mouse still
+turns it by hand). It keeps whatever tilt it had when it clicked on, so a crooked wheel makes a
+crooked train. Far-side outlines show through the chassis; you can also walk round the bench end. Glued wheels don't spin. You can wind up a half-built train too.
 
 ## What to record
 
@@ -53,4 +56,17 @@ makes a crooked train. Glued wheels don't spin. You can wind up a half-built tra
 
 ## Findings
 
-*Not yet: fill in after the playtest debrief.*
+**Session 1 (2026-12-17, about 2 minutes, from the log): inconclusive.** One cab snapped, three glues,
+no wheel attached, no run started, 60 kits spawned. Cause found 2026-12-18: any wheel or chimney you
+picked up spun at the physics engine's speed cap (47 rad/s), because the torque spring holding its
+angle was unstable on light parts. The loose cab also spawned in front of a wheel socket.
+
+**Fixed 2026-12-18:** held parts keep still; wheels line themselves up; the chassis sits on a stand;
+bigger snap zone; parts start behind the chassis; longer bench, so a straight train stops upright on
+it; T clears the old kit.
+
+**Session 2 (2026-12-18, about 4 minutes, from the log): handling works, hypothesis still untested.**
+Four wheels (tilts 26, 0, 29 and 0 degrees) and the cab went on, but the toy was never wound up.
+User's note: highlight objects, no crosshair (done the same day).
+
+*Playtest debrief still to come.*

@@ -14,19 +14,26 @@ var top_spin := 15.0           # wheels stop gaining spin above this (rad/s)
 var wind_time := 6.0           # seconds a full wind lasts (torque runs down linearly)
 var crooked_keep := 1.0        # 1 = a wheel keeps all the tilt it had when it snapped, 0 = snaps straight
 var weight_mult := 1.0
+var assist_rate := 150.0       # how fast a wheel near its socket turns itself straight (deg/s), 0 = off
 
 const GRAVITY := Vector3(0, -9.8, 0)
 const GRAB_RANGE := 3.0
+const AIM_CONE_DEG := 8.0       # no crosshair, so near misses still pick the closest part
 const DROP_DIST := 2.5          # the magic slips if the part lags this far behind its hold point
 const MAX_FORCE := 300.0
-const SNAP_DIST := 0.16
+const SNAP_DIST := 0.2
+const ASSIST_DIST := 0.6        # a floated wheel this close to a free socket starts lining itself up
 const SNAP_ALIGN := 0.7         # cab/chimney: part-up . chassis-up needed (about 45 degrees)
-const WHEEL_ALIGN := 0.7        # wheel: |wheel-axis . socket-axis| needed
+const WHEEL_ALIGN := 0.87       # wheel: |wheel-axis . socket-axis| needed (30 degrees: rushed = crooked)
+const STAND_HEIGHT := 0.05      # lifts a bare chassis so wheels fit; finished wheels lift it clear again
 const THROW_SPEED := 7.0
 const MOVE_SPEED := 3.5
 const MOUSE_SENS := 0.0025
 const ROT_SENS := 0.006
 const SETTLE_TIME := 1.5
+
+const BENCH_LEN := 20.0
+const BENCH_X := 2.6            # bench centre: runs from x=-7.4 to x=12.6
 
 const WORLD_LAYER := 1
 const PART_LAYER := 2
@@ -36,6 +43,8 @@ var player: CharacterBody3D
 var head: Node3D
 var camera: Camera3D
 var held: RigidBody3D = null
+var target: RigidBody3D = null  # the highlighted toy or part: exactly what click and E act on
+var highlight_mat: ShaderMaterial
 var held_rel := Basis()         # held part's orientation relative to the camera
 var hold_dist := 1.2
 var arms := []                  # [{shoulder, hand, arm_mesh, hand_mesh, sparkles, pos, vel, side}]
@@ -45,7 +54,7 @@ var banner: Label
 var banner_until := 0.0
 var panel: PanelContainer
 var elapsed := 0.0
-var kit_slots := [Vector3(-1.6, 0.0, -2.3), Vector3(1.2, 0.0, -2.3)]
+var kit_slot := Vector3(-5.2, 0.0, -2.0)   # near the bench end, so you can walk round to the far side
 var kits_spawned := 0
 var stats := {"runs": 0, "snaps": 0, "glue": 0, "throws": 0, "slips": 0, "flips": 0, "fell_off": 0}
 
@@ -56,6 +65,16 @@ func _ready() -> void:
 	_make_player()
 	_make_arms()
 	_make_ui()
+	# outline: the mesh again, pushed out from its centre and inside out (pushing along normals splits at hard edges)
+	var outline := Shader.new()
+	outline.code = "shader_type spatial; render_mode unshaded, cull_front; void vertex() { VERTEX += normalize(VERTEX) * 0.035; } void fragment() { ALBEDO = vec3(1.0, 0.85, 0.2); }"
+	highlight_mat = ShaderMaterial.new()
+	highlight_mat.shader = outline
+	var glow := StandardMaterial3D.new()
+	glow.albedo_color = Color(1.0, 0.9, 0.4, 0.3)
+	glow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	highlight_mat.next_pass = glow
 	_spawn_kit()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	print("[proto] start physics_engine=", ProjectSettings.get_setting("physics/3d/physics_engine"))
@@ -115,7 +134,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"glue"):
 		_glue()
 	elif event.is_action_pressed(&"wind"):
-		_wind_under_crosshair()
+		_wind_target()
 	elif event.is_action_pressed(&"new_kit"):
 		_spawn_kit()
 	elif event.is_action_pressed(&"arm_style"):
@@ -137,7 +156,7 @@ func _mat(color: Color) -> StandardMaterial3D:
 	return m
 
 
-func _static_box(size: Vector3, pos: Vector3, color: Color) -> void:
+func _static_box(size: Vector3, pos: Vector3, color: Color) -> StaticBody3D:
 	var b := StaticBody3D.new()
 	b.collision_layer = WORLD_LAYER
 	b.collision_mask = 0
@@ -154,6 +173,7 @@ func _static_box(size: Vector3, pos: Vector3, color: Color) -> void:
 	mi.material_override = _mat(color)
 	b.add_child(mi)
 	add_child(b)
+	return b
 
 
 func _make_world() -> void:
@@ -170,10 +190,13 @@ func _make_world() -> void:
 	sun.rotation_degrees = Vector3(-55, 30, 0)
 	sun.shadow_enabled = true
 	add_child(sun)
-	_static_box(Vector3(14, 0.2, 14), Vector3(0, -0.1, 0), Color(0.45, 0.42, 0.4))       # floor
-	_static_box(Vector3(6.0, 0.9, 1.4), Vector3(0, 0.45, -2.0), Color(0.55, 0.35, 0.2))   # long bench (runway)
-	for w in [[Vector3(14, 1.5, 0.2), Vector3(0, 0.75, -7)], [Vector3(14, 1.5, 0.2), Vector3(0, 0.75, 7)],
-			[Vector3(0.2, 1.5, 14), Vector3(-7, 0.75, 0)], [Vector3(0.2, 1.5, 14), Vector3(7, 0.75, 0)]]:
+	_static_box(Vector3(BENCH_LEN + 4.0, 0.2, 14), Vector3(BENCH_X, -0.1, 0), Color(0.45, 0.42, 0.4))       # floor
+	_static_box(Vector3(BENCH_LEN, 0.9, 1.4), Vector3(BENCH_X, 0.45, -2.0), Color(0.55, 0.35, 0.2))   # long bench (runway)
+	# stand: narrower than the gap between the wheels
+	_static_box(Vector3(0.9, STAND_HEIGHT, 0.3), kit_slot + Vector3(0, 0.9 + STAND_HEIGHT / 2.0, 0), Color(0.8, 0.75, 0.6))
+	var half := BENCH_LEN / 2.0 + 2.0
+	for w in [[Vector3(half * 2, 1.5, 0.2), Vector3(BENCH_X, 0.75, -7)], [Vector3(half * 2, 1.5, 0.2), Vector3(BENCH_X, 0.75, 7)],
+			[Vector3(0.2, 1.5, 14), Vector3(BENCH_X - half, 0.75, 0)], [Vector3(0.2, 1.5, 14), Vector3(BENCH_X + half, 0.75, 0)]]:
 		_static_box(w[0], w[1], Color(0.7, 0.7, 0.68))
 
 
@@ -194,7 +217,7 @@ func _make_player() -> void:
 	camera = Camera3D.new()
 	camera.fov = 75.0
 	head.add_child(camera)
-	player.position = Vector3(-1.0, 0.05, 0.2)
+	player.position = Vector3(kit_slot.x + 0.2, 0.05, 0.2)
 	add_child(player)
 	camera.current = true
 
@@ -280,6 +303,7 @@ func _make_part(kind: String, color: Color, base_mass: float, pos: Vector3) -> R
 		var sb := BoxMesh.new()
 		sb.size = Vector3(0.3, 0.104, 0.04)
 		stripe.mesh = sb
+		stripe.set_meta("no_highlight", true)
 		stripe.material_override = _mat(Color(1, 1, 1))
 		body.add_child(stripe)
 	body.set_meta("types", {kind: 1})
@@ -306,27 +330,39 @@ func _add_socket(body: RigidBody3D, accepts: String, local_pos: Vector3, local_b
 	mat.albedo_color = Color(1, 1, 1, 0.25)
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.no_depth_test = true   # far-side outlines show through the chassis
 	ghost.material_override = mat
 	m.add_child(ghost)
 	body.add_child(m)
 
 
+func _clear_kit() -> void:
+	held = null
+	target = null
+	for group in [&"wheel_joint", &"part"]:
+		for n in get_tree().get_nodes_in_group(group):
+			n.get_parent().remove_child(n)   # out of the world now, so the new kit does not spawn inside it
+			n.queue_free()
+
+
 func _spawn_kit() -> void:
-	var slot: Vector3 = kit_slots[kits_spawned % kit_slots.size()]
+	_clear_kit()
+	var slot := kit_slot
 	kits_spawned += 1
 	var top := 0.9
-	var chassis := _make_part("chassis", Color(0.85, 0.15, 0.15), 1.5, slot + Vector3(0, top + 0.13, 0))
+	var chassis := _make_part("chassis", Color(0.85, 0.15, 0.15), 1.5, slot + Vector3(0, top + STAND_HEIGHT + 0.126, 0))
 	_add_socket(chassis, "cab", Vector3(-0.3, 0.375, 0), Basis())
 	_add_socket(chassis, "chimney", Vector3(0.4, 0.3, 0), Basis())
 	# wheel sockets: socket local Y = wheel axle, pointing out of the chassis side
 	for x in [-0.4, 0.4]:
 		_add_socket(chassis, "wheel", Vector3(x, -0.05, 0.36), Basis(Vector3.RIGHT, PI / 2.0))
 		_add_socket(chassis, "wheel", Vector3(x, -0.05, -0.36), Basis(Vector3.RIGHT, -PI / 2.0))
-	var front := slot + Vector3(0, top, 0.6)
-	_make_part("cab", Color(0.2, 0.4, 0.9), 0.8, front + Vector3(-0.6, 0.26, 0))
-	_make_part("chimney", Color(0.95, 0.8, 0.1), 0.3, front + Vector3(-0.15, 0.18, 0))
+	# loose parts wait behind the chassis: clear of the wheel sockets and of the runway
+	var pile := slot + Vector3(-1.05, top, 0)
+	_make_part("cab", Color(0.2, 0.4, 0.9), 0.8, pile + Vector3(0, 0.26, -0.3))
+	_make_part("chimney", Color(0.95, 0.8, 0.1), 0.3, pile + Vector3(-0.45, 0.18, -0.3))
 	for i in 4:
-		_make_part("wheel", Color(0.15, 0.15, 0.15), 0.3, front + Vector3(0.2 + i * 0.36, 0.06, 0))
+		_make_part("wheel", Color(0.15, 0.15, 0.15), 0.3, pile + Vector3(0.1 - i * 0.36, 0.06, 0.35))
 	print("[proto] t=%.1f new kit %d" % [elapsed, kits_spawned])
 
 
@@ -395,6 +431,7 @@ func _attach_wheel(chassis_body: RigidBody3D, wheel: RigidBody3D, sock: Marker3D
 	wheel.global_transform = Transform3D(Basis(turn) * wheel.global_basis, sock.global_position)
 	wheel.linear_velocity = chassis_body.linear_velocity
 	wheel.angular_velocity = Vector3.ZERO
+	wheel.angular_damp = 1.5   # axle drag: the toy rolls to a stop when the spring runs out
 	# HingeJoint3D spins around its own local Z: build a frame whose Z is the axle
 	var z := axis
 	var x := z.cross(Vector3.UP)
@@ -413,6 +450,36 @@ func _attach_wheel(chassis_body: RigidBody3D, wheel: RigidBody3D, sock: Marker3D
 	wheel.set_meta("axle_tilt_deg", rad_to_deg(sock_axis.angle_to(axis)))
 	if held == wheel:
 		held = null
+
+
+# a floated wheel near a free socket turns itself towards the right way round. It snaps as soon as
+# it is close enough, so waiting a beat gives a straight wheel and rushing gives a crooked one.
+func _assist_wheel(delta: float) -> void:
+	if held == null or assist_rate <= 0.0 or Input.is_physical_key_pressed(KEY_R):
+		return
+	if held.get_meta("count") != 1 or not held.get_meta("types").has("wheel"):
+		return
+	var best: Marker3D = null
+	var best_d := ASSIST_DIST
+	for s in get_tree().get_nodes_in_group(&"socket"):
+		if s.get_meta("occupied") or s.get_meta("accepts") != "wheel":
+			continue
+		var d: float = held.global_position.distance_to(s.global_position)
+		if d < best_d:
+			best_d = d
+			best = s
+	if best == null:
+		return
+	var want := (camera.global_basis * held_rel).orthonormalized()
+	var from := want.y
+	var to := best.global_basis.y.normalized()
+	if from.dot(to) < 0.0:
+		to = -to
+	var angle := from.angle_to(to)
+	if angle < 0.001:
+		return
+	var turn := Basis(from.cross(to).normalized(), minf(angle, deg_to_rad(assist_rate) * delta))
+	held_rel = (camera.global_basis.inverse() * turn * want).orthonormalized()
 
 
 func _check_sockets() -> void:
@@ -480,17 +547,45 @@ func _cleanup_fallen() -> void:
 
 # ================================================================ elf-magic handling
 
-func _crosshair_hit() -> Dictionary:
+# the part in the middle of the view, else the closest one within AIM_CONE_DEG of it
+func _find_target() -> RigidBody3D:
 	var from := camera.global_position
-	var to := from - camera.global_basis.z * GRAB_RANGE
-	var q := PhysicsRayQueryParameters3D.create(from, to, PART_LAYER)
-	return get_world_3d().direct_space_state.intersect_ray(q)
+	var fwd := -camera.global_basis.z
+	var q := PhysicsRayQueryParameters3D.create(from, from + fwd * GRAB_RANGE, PART_LAYER)
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	if hit and hit.collider is RigidBody3D:
+		return _root_of(hit.collider)   # aiming at a hinged wheel means the whole toy
+	var best: RigidBody3D = null
+	var best_angle := deg_to_rad(AIM_CONE_DEG)
+	for b in get_tree().get_nodes_in_group(&"part"):
+		var to: Vector3 = b.global_position - from
+		if to.length() < GRAB_RANGE and fwd.angle_to(to) < best_angle:
+			best_angle = fwd.angle_to(to)
+			best = _root_of(b)
+	return best
+
+
+func _update_target() -> void:
+	var now := _find_target() if held == null else null   # a floating part already has the sparkles
+	if now == target:
+		return
+	_set_highlight(target, false)
+	target = now
+	_set_highlight(target, true)
+
+
+func _set_highlight(root_body, on: bool) -> void:
+	if not is_instance_valid(root_body):
+		return
+	for body in [root_body] + _hinged_wheels(root_body):
+		for c in body.get_children():
+			if c is MeshInstance3D and not c.has_meta("no_highlight"):
+				c.material_overlay = highlight_mat if on else null
 
 
 func _try_grab() -> void:
-	var hit := _crosshair_hit()
-	if hit and hit.collider is RigidBody3D:
-		held = _root_of(hit.collider)   # grabbing a hinged wheel lifts the whole toy
+	if is_instance_valid(target):
+		held = target
 		held_rel = camera.global_basis.inverse() * held.global_basis
 		hold_dist = clampf(camera.global_position.distance_to(held.global_position), 0.8, 2.0)
 
@@ -536,20 +631,16 @@ func _update_hold(_delta: float) -> void:
 	var rot_err := Vector3.ZERO
 	if angle > 0.0001:
 		rot_err = dq.get_axis() * angle
-	held.apply_torque((rot_err * rot_stiffness - held.angular_velocity * rot_stiffness * 0.3) * m * 0.2)
+	# steer the spin directly: a torque spring blows up on parts this light (wheels spun at 47 rad/s)
+	held.angular_velocity = held.angular_velocity.lerp(rot_err * rot_stiffness, 0.3)
 
 
 # ================================================================ wind-up toys
 
-func _wind_under_crosshair() -> void:
-	var hit := _crosshair_hit()
-	var root: RigidBody3D = null
-	if hit and hit.collider is RigidBody3D:
-		root = _root_of(hit.collider)
-	elif held != null:
-		root = _root_of(held)
-	if root == null:
-		_flash("Point at a toy and press E to wind it up", 1.2)
+func _wind_target() -> void:
+	var root := held if held != null else target
+	if not is_instance_valid(root):
+		_flash("Look at a toy and press E to wind it up", 1.2)
 		return
 	_wind(root)
 
@@ -726,10 +817,12 @@ func _update_arms(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	elapsed += delta
 	_move_player(delta)
+	_assist_wheel(delta)
 	_update_hold(delta)
 	_check_sockets()
 	_update_toys(delta)
 	_cleanup_fallen()
+	_update_target()
 
 
 func _process(delta: float) -> void:
@@ -783,10 +876,6 @@ func _make_ui() -> void:
 	hud = Label.new()
 	hud.position = Vector2(16, 12)
 	cl.add_child(hud)
-	var cross := Label.new()
-	cross.text = "+"
-	cross.position = vp / 2.0 - Vector2(4, 12)
-	cl.add_child(cross)
 	banner = Label.new()
 	banner.size = Vector2(vp.x, 48)
 	banner.position = Vector2(0, 90)
@@ -810,4 +899,5 @@ func _make_ui() -> void:
 	_add_knob(box, "Top spin", 2.0, 40.0, 1.0, top_spin, func(v: float): top_spin = v)
 	_add_knob(box, "Wind time (s)", 1.0, 12.0, 0.5, wind_time, func(v: float): wind_time = v)
 	_add_knob(box, "Crookedness kept", 0.0, 1.0, 0.05, crooked_keep, func(v: float): crooked_keep = v)
+	_add_knob(box, "Wheel assist (deg/s)", 0.0, 400.0, 10.0, assist_rate, func(v: float): assist_rate = v)
 	_add_knob(box, "Weight multiplier", 0.3, 3.0, 0.1, weight_mult, _set_weight)
