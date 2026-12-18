@@ -72,9 +72,9 @@ moments come from the two colliding.
 - Players will clip and share their worst disasters (the failure *is* the content).
 
 ### Core Mechanics (Systems we build)
-1. **Elf-magic handling**: simple, reliable controls. The part under the crosshair floats in front of you on a soft spring and stays fully physical (swings, bumps, has weight); scroll changes its distance, R rotates it, and you can throw it. Two goofy visible hands wiggle or flail for the look and hold nothing physically.
+1. **Elf-magic handling**: simple, reliable controls. The object you're looking at is highlighted; there is no crosshair. The highlighted part floats in front of you on a soft spring and stays fully physical (swings, bumps, has weight); scroll changes its distance, R rotates it, and you can throw it. Two goofy visible hands wiggle or flail for the look and hold nothing physically.
 2. **Systemic toys**: toys built from parts, each with 1–2 learnable physics behaviours (walks, springs, flops); assembly by snap sockets or the glue gun. Finished toys **come alive when wound up** (axles, motors, springs): crooked, missing or glued parts make them veer, wobble, flip or fall apart.
-3. **Wrap-and-ship station**: floppy paper (soft-body, pending a spike test), tape, labels and a delivery chute.
+3. **Wrap-and-ship station**: floppy soft-body paper (spike passed 2026-12-18; animated version is the fallback), tape, labels and a delivery chute.
 4. **HR rule engine**: shift quotas, mid-shift memos that change success rules, write-ups, performance reviews, demotion and promotion.
 5. **Comedy feedback layer**: player ragdoll slips, Gretchen and Santa barks (gibberish voice plus subtitles), exaggerated animation and SFX.
 
@@ -299,7 +299,7 @@ Every department reuses the same simple handling, with no new control schemes.
 
 - [x] Engine and technology stack configured (`/setup-engine`)
 - [x] Hands prototype (`prototypes/hands-concept/`): concluded as PIVOT
-- [ ] **Prototype core idea** (`prototypes/building-concept/`: wind-up toys that come alive), then a wrapping spike
+- [x] **Prototype core idea** (`prototypes/building-concept/`: wind-up toys that come alive): PROCEED (provisional); wrapping spike: YES (provisional)
 - [ ] `/art-bible`: visual identity from the anchor above
 - [ ] `/design-review design/gdd/game-concept.md`: validate the concept
 - [ ] If prototype PROCEEDS: decompose into systems (`/map-systems`)

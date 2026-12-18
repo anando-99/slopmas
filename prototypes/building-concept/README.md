@@ -4,7 +4,7 @@
 
 # Building Concept Prototype
 
-**Status:** in-progress
+**Status:** concluded, PROCEED (provisional): see `REPORT.md`
 **Follows:** `../hands-concept/` (PIVOT, see its `PIVOT-NOTE.md`)
 
 ## Hypothesis
@@ -69,4 +69,4 @@ it; T clears the old kit.
 Four wheels (tilts 26, 0, 29 and 0 degrees) and the cab went on, but the toy was never wound up.
 User's note: highlight objects, no crosshair (done the same day).
 
-*Playtest debrief still to come.*
+**Session 3 (2026-12-18, about 5 minutes, from the log):** 2 kits, 9 wind-ups, 6 finished runs. See `REPORT.md`.
