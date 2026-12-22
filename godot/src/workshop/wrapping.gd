@@ -6,6 +6,9 @@ const PAPER_LAYER := 8
 const BOX_LAYER := 16
 const CRUMPLE := 0.02              ## paper sits this far off the toy's box
 
+static var _tape_mesh: BoxMesh
+static var _tape_mat: StandardMaterial3D
+
 var toy: Part = null               ## the covered toy
 var held_pos := Vector3.ZERO
 var wind_up: WindUp = null         ## finishes a pending crank before sealing the toy
@@ -135,14 +138,27 @@ func point(i: int) -> Vector3:
 func nearest_point(from: Vector3, forward: Vector3, cone_degrees: float, reach: float) -> int:
 	if _paper == null:
 		return -1
+	var far := reach + 2.5
+	if from.distance_squared_to(global_position) > far * far:
+		return -1
 	var best := -1
 	var best_score := INF
 	var cone := deg_to_rad(cone_degrees)
+	var cos_cone := cos(cone)
+	var cos_cone_sq := cos_cone * cos_cone
+	var reach_sq := reach * reach
+	var fwd := forward.normalized()
 	for i in _n * _n:
 		var to := point(i) - from
-		var d := to.length()
-		var a := forward.angle_to(to)
-		if d < reach and a < cone and a * 4.0 + d * 0.5 < best_score:
+		var d_sq := to.length_squared()
+		if d_sq >= reach_sq or d_sq <= 0.000001:
+			continue
+		var dot := fwd.dot(to)
+		if cos_cone > 0.0 and (dot <= 0.0 or dot * dot < d_sq * cos_cone_sq):
+			continue
+		var d := sqrt(d_sq)
+		var a := acos(clampf(dot / d, -1.0, 1.0))
+		if a < cone and a * 4.0 + d * 0.5 < best_score:
 			best_score = a * 4.0 + d * 0.5
 			best = i
 	return best
@@ -188,14 +204,15 @@ func tape() -> bool:
 
 
 func _tape_bit(at: Vector3) -> MeshInstance3D:
+	if _tape_mesh == null:
+		_tape_mesh = BoxMesh.new()
+		_tape_mesh.size = Vector3(0.16, 0.07, 0.012)
+		_tape_mat = StandardMaterial3D.new()
+		_tape_mat.albedo_color = Color(1.0, 0.95, 0.65, 0.85)
+		_tape_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	var b := MeshInstance3D.new()
-	var m := BoxMesh.new()
-	m.size = Vector3(0.16, 0.07, 0.012)
-	b.mesh = m
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(1.0, 0.95, 0.65, 0.85)
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	b.material_override = mat
+	b.mesh = _tape_mesh
+	b.material_override = _tape_mat
 	add_child(b)
 	b.global_position = at
 	var out := at - (toy.global_transform * _bounds).get_center()
@@ -212,8 +229,14 @@ func _move(i: int, at: Vector3) -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if _tape.is_empty():
+		return
+	if not is_instance_valid(toy) or _paper == null:
+		reset()
+		return
+	var xf := toy.global_transform
 	for i: int in _tape:
-		_move(i, toy.global_transform * (_tape[i] as Vector3))
+		_move(i, xf * (_tape[i] as Vector3))
 
 
 # ---------------------------------------------------------------- stamping
@@ -228,6 +251,12 @@ func wrapped_percent() -> float:
 
 
 static func coverage(pts: PackedVector3Array, box: AABB, radius: float) -> float:
+	var near := PackedVector3Array()
+	var expanded := box.grow(radius + 0.001)
+	for p in pts:
+		if expanded.has_point(p):
+			near.append(p)
+	var r_sq := radius * radius
 	var c := box.get_center()
 	var h := box.size / 2.0
 	var hits := 0
@@ -238,8 +267,8 @@ static func coverage(pts: PackedVector3Array, box: AABB, radius: float) -> float
 		for u: float in [-0.9, -0.45, 0.0, 0.45, 0.9]:
 			for v: float in [-0.85, 0.0, 0.85]:
 				var s: Vector3 = c + face[0] + face[1] * u + face[2] * v
-				for p in pts:
-					if p.distance_squared_to(s) < radius * radius:
+				for p in near:
+					if p.distance_squared_to(s) < r_sq:
 						hits += 1
 						break
 	return hits / 75.0 * 100.0

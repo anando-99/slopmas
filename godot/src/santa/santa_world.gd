@@ -69,6 +69,12 @@ var roof: Node3D
 var gate_at := Vector3(2.2, 0.0, 60.0)
 var _sky_env: Sky
 
+static var _candy_mats := {}
+static var _unit_box: BoxMesh
+static var _unit_ball: SphereMesh
+static var _unit_cyl: CylinderMesh
+static var _unit_cone: CylinderMesh
+
 
 ## The sky for the workshop's own environment once there is a hole to see it through.
 func sky() -> Sky:
@@ -184,13 +190,9 @@ func _gate(parent: Node3D) -> void:
 
 func _stick(parent: Node3D, a: Vector3, b: Vector3, r: float) -> void:
 	var m := MeshInstance3D.new()
-	var c := CylinderMesh.new()
-	c.top_radius = r
-	c.bottom_radius = r
-	c.height = a.distance_to(b) + 0.05
-	c.radial_segments = 14
-	m.mesh = c
-	m.material_override = _shader_mat(CANDY)
+	m.mesh = _get_unit_cyl()
+	m.scale = Vector3(r * 2.0, a.distance_to(b) + 0.05, r * 2.0)
+	m.material_override = candy()
 	parent.add_child(m)
 	m.position = (a + b) / 2.0
 	m.basis = Basis(Quaternion(Vector3.UP, (b - a).normalized()))
@@ -225,10 +227,10 @@ func _roof() -> void:
 		var slab := box(roof, Vector3(13.8, 0.25, 5.6), Vector3(0.0, 3.42 + rise / 2.0 + 0.1, z * 2.45), Color("a8161f"))
 		slab.rotation.x = -z * atan2(rise, 4.9)
 		slab.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var cap := box(slab, Vector3(13.6, 0.18, 5.4), Vector3(0, 0.2, 0), Color("f4f8ff"))
+		var cap := box_scaled(slab, Vector3(13.6, 0.18, 5.4), Vector3(0, 0.2, 0), Color("f4f8ff"))
 		cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	box(roof, Vector3(1.0, 3.2, 1.0), Vector3(-3.6, 5.2, -1.2), Color("8a3b2b"))
-	box(roof, Vector3(1.2, 0.3, 1.2), Vector3(-3.6, 6.9, -1.2), Color("f4f8ff"))
+	box_scaled(roof, Vector3(1.0, 3.2, 1.0), Vector3(-3.6, 5.2, -1.2), Color("8a3b2b"))
+	box_scaled(roof, Vector3(1.2, 0.3, 1.2), Vector3(-3.6, 6.9, -1.2), Color("f4f8ff"))
 	for i in 27:                   # the eaves have lights, because someone had a budget once
 		var bulb := ball(roof, Vector3(0.12, 0.16, 0.12), Vector3(-6.4 + i * 0.5, 3.35, 4.85), Color("ffd91a") if i % 2 else Color("ff3b4a"), 2.0)
 		bulb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -244,10 +246,46 @@ static func stone() -> ShaderMaterial:
 	return Toon.shader(STONE)
 
 
+static func _get_unit_box() -> BoxMesh:
+	if _unit_box == null:
+		_unit_box = BoxMesh.new()
+	return _unit_box
+
+
+static func _get_unit_ball() -> SphereMesh:
+	if _unit_ball == null:
+		_unit_ball = SphereMesh.new()
+	return _unit_ball
+
+
+static func _get_unit_cyl() -> CylinderMesh:
+	if _unit_cyl == null:
+		_unit_cyl = CylinderMesh.new()
+		_unit_cyl.top_radius = 0.5
+		_unit_cyl.bottom_radius = 0.5
+		_unit_cyl.height = 1.0
+		_unit_cyl.radial_segments = 14
+	return _unit_cyl
+
+
+static func _get_unit_cone() -> CylinderMesh:
+	if _unit_cone == null:
+		_unit_cone = CylinderMesh.new()
+		_unit_cone.top_radius = 0.0
+		_unit_cone.bottom_radius = 0.5
+		_unit_cone.height = 1.0
+		_unit_cone.radial_segments = 14
+	return _unit_cone
+
+
 static func candy(color := Color(0.82, 0.08, 0.12), stripes := 6.0) -> ShaderMaterial:
-	var m := Toon.shader(CANDY)
-	m.set_shader_parameter(&"a", Vector3(color.r, color.g, color.b))
-	m.set_shader_parameter(&"stripes", stripes)
+	var key := "%x_%d" % [color.to_rgba32(), int(roundf(stripes * 10.0))]
+	var m := _candy_mats.get(key) as ShaderMaterial
+	if m == null:
+		m = Toon.shader(CANDY)
+		m.set_shader_parameter(&"a", Vector3(color.r, color.g, color.b))
+		m.set_shader_parameter(&"stripes", stripes)
+		_candy_mats[key] = m
 	return m
 
 
@@ -262,18 +300,36 @@ static func box(parent: Node3D, size: Vector3, at: Vector3, color: Color, glow :
 	return m
 
 
+## Shared unit box scaled on the node; use only when no unscaled children will be attached.
+static func box_scaled(parent: Node3D, size: Vector3, at: Vector3, color: Color, glow := 0.0) -> MeshInstance3D:
+	var m := MeshInstance3D.new()
+	m.mesh = _get_unit_box()
+	m.scale = size
+	m.material_override = Toon.mat(color, glow)
+	m.position = at
+	parent.add_child(m)
+	return m
+
+
 static func ball(parent: Node3D, size: Vector3, at: Vector3, color: Color, glow := 0.0) -> MeshInstance3D:
-	return Toon.blob(parent, SphereMesh.new(), size, at, color, glow)
+	return Toon.blob(parent, _get_unit_ball(), size, at, color, glow)
 
 
 static func cyl(parent: Node3D, radius: float, height: float, at: Vector3, color: Color, top := -1.0) -> MeshInstance3D:
 	var m := MeshInstance3D.new()
-	var c := CylinderMesh.new()
-	c.bottom_radius = radius
-	c.top_radius = radius if top < 0.0 else top
-	c.height = height
-	c.radial_segments = 14
-	m.mesh = c
+	if top < 0.0 or is_equal_approx(top, radius):
+		m.mesh = _get_unit_cyl()
+		m.scale = Vector3(radius * 2.0, height, radius * 2.0)
+	elif top == 0.0:
+		m.mesh = _get_unit_cone()
+		m.scale = Vector3(radius * 2.0, height, radius * 2.0)
+	else:
+		var c := CylinderMesh.new()
+		c.bottom_radius = radius
+		c.top_radius = top
+		c.height = height
+		c.radial_segments = 14
+		m.mesh = c
 	m.material_override = Toon.mat(color)
 	m.position = at
 	parent.add_child(m)

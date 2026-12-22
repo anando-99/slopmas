@@ -36,6 +36,9 @@ var _chains: Array[Node3D] = []
 var _time := 0.0
 var reduced := false
 
+static var _bar_mesh: CylinderMesh
+static var _link_mesh: TorusMesh
+
 
 func build() -> void:
 	env = Environment.new()
@@ -122,22 +125,23 @@ func _bars() -> void:
 
 func _slab_in(parent: Node3D, size: Vector3, at: Vector3, what: Variant) -> void:
 	var m := MeshInstance3D.new()
-	var b := BoxMesh.new()
-	b.size = size
-	m.mesh = b
+	m.mesh = SantaWorld._get_unit_box()
+	m.scale = size
 	m.material_override = what if what is Material else Toon.mat(what as Color)
 	m.position = at
 	parent.add_child(m)
 
 
 func _bar(parent: Node3D, at: Vector3, h: float) -> void:
+	if _bar_mesh == null:
+		_bar_mesh = CylinderMesh.new()
+		_bar_mesh.top_radius = 0.045
+		_bar_mesh.bottom_radius = 0.045
+		_bar_mesh.height = 1.0
+		_bar_mesh.radial_segments = 8
 	var m := MeshInstance3D.new()
-	var c := CylinderMesh.new()
-	c.top_radius = 0.045
-	c.bottom_radius = 0.045
-	c.height = h
-	c.radial_segments = 8
-	m.mesh = c
+	m.mesh = _bar_mesh
+	m.scale = Vector3(1.0, h, 1.0)
 	m.material_override = SantaWorld.candy(Color(0.82, 0.08, 0.12), 9.0)
 	m.position = at
 	parent.add_child(m)
@@ -165,7 +169,7 @@ func _cell_bits() -> void:
 		var a := TAU * i / 16.0
 		SantaWorld.ball(wreath, Vector3.ONE * 0.07, Vector3(cos(a) * 0.6, 0.3, sin(a) * 0.6), Color("d0202a"))
 	for i in 26:
-		var s := SantaWorld.box(wreath, Vector3(0.5, 0.012, 0.02), Vector3(rng.randf_range(-0.3, 0.3), 0.12 + rng.randf() * 0.02, rng.randf_range(-0.3, 0.3)), straw)
+		var s := SantaWorld.box_scaled(wreath, Vector3(0.5, 0.012, 0.02), Vector3(rng.randf_range(-0.3, 0.3), 0.12 + rng.randf() * 0.02, rng.randf_range(-0.3, 0.3)), straw)
 		s.rotation.y = rng.randf() * PI
 	var bow := SantaWorld.ball(wreath, Vector3(0.22, 0.08, 0.14), Vector3(0.0, 0.36, 0.78), Color("d0202a"))
 	bow.rotation.y = 0.5
@@ -199,16 +203,18 @@ func _cell_bits() -> void:
 
 
 func _chain(at: Vector3, links: int, color: Color) -> void:
+	if _link_mesh == null:
+		_link_mesh = TorusMesh.new()
+		_link_mesh.inner_radius = 0.045
+		_link_mesh.outer_radius = 0.085
 	var c := Node3D.new()
 	c.position = at
 	add_child(c)
+	var link_mat := Toon.mat(color)
 	for i in links:
 		var m := MeshInstance3D.new()
-		var t := TorusMesh.new()
-		t.inner_radius = 0.045
-		t.outer_radius = 0.085
-		m.mesh = t
-		m.material_override = Toon.mat(color)
+		m.mesh = _link_mesh
+		m.material_override = link_mat
 		m.position = Vector3(0, -i * 0.15, 0)
 		m.rotation = Vector3(PI / 2.0, 0.0, 0.0) if i % 2 == 0 else Vector3(PI / 2.0, 0.0, PI / 2.0)
 		m.scale = Vector3(1, 1.5, 1)
@@ -224,8 +230,8 @@ func _portrait() -> void:
 	frame.position = Vector3(0, 2.6, CELL + 3.0)
 	frame.rotation.y = PI
 	add_child(frame)
-	SantaWorld.box(frame, Vector3(2.8, 2.2, 0.12), Vector3(0, 0, -0.04), Color("c9962e"))
-	SantaWorld.box(frame, Vector3(2.5, 1.9, 0.06), Vector3(0, 0, 0.0), Color("3b1f2b"))
+	SantaWorld.box_scaled(frame, Vector3(2.8, 2.2, 0.12), Vector3(0, 0, -0.04), Color("c9962e"))
+	SantaWorld.box_scaled(frame, Vector3(2.5, 1.9, 0.06), Vector3(0, 0, 0.0), Color("3b1f2b"))
 	var g := Gretchen.new()
 	g.scale = Vector3(1.05, 1.05, 1.0)
 	g.position = Vector3(0, 0, 0.02)
@@ -322,7 +328,7 @@ func _torch(at: Vector3, yaw := 0.0) -> void:
 	t.position = at
 	t.rotation.y = yaw
 	add_child(t)
-	SantaWorld.box(t, Vector3(0.1, 0.1, 0.22), Vector3(0, -0.1, 0.1), Color("2d2f38"))
+	SantaWorld.box_scaled(t, Vector3(0.1, 0.1, 0.22), Vector3(0, -0.1, 0.1), Color("2d2f38"))
 	SantaWorld.cyl(t, 0.05, 0.55, Vector3(0, 0.12, 0.2), Color("6b4a2b")).rotation.x = -0.2
 	var flame := MeshInstance3D.new()
 	var cm := CylinderMesh.new()

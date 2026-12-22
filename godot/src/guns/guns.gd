@@ -3,6 +3,10 @@ extends Node
 ## Somebody put guns on the belt. Shooting works, and HR notices: every few shots a warning, the snoring upstairs gets
 ## louder, then stops. Shoot too much, or shoot HR, and HE comes (the Big Santa). Design: design/gdd/guns.md
 
+const TRACER_POOL := 16
+
+static var _tracer_mesh: CylinderMesh
+
 var main: Main
 var shots := 0                     ## counts towards waking him; slowly forgiven
 var warned := 0                    ## how many warnings HR has given this shift
@@ -10,6 +14,8 @@ var _t: Dictionary
 var _wait := 0.0
 var _forgive := 0.0
 var _snore := 0.0
+var _tracer_pool: Array[MeshInstance3D] = []
+var _tracer_idx := 0
 
 
 func setup(m: Main) -> void:
@@ -151,27 +157,47 @@ func _wake(reason: String) -> void:
 
 
 func _tracer(a: Vector3, b: Vector3) -> void:
-	var m := MeshInstance3D.new()
-	var c := CylinderMesh.new()
-	c.top_radius = 0.012
-	c.bottom_radius = 0.012
-	c.height = a.distance_to(b)
-	m.mesh = c
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var dist := a.distance_to(b)
+	if dist < 0.0001:
+		return
+	if _tracer_mesh == null:
+		_tracer_mesh = CylinderMesh.new()
+		_tracer_mesh.top_radius = 0.012
+		_tracer_mesh.bottom_radius = 0.012
+		_tracer_mesh.height = 1.0
+	if _tracer_pool.is_empty():
+		for i in TRACER_POOL:
+			var inst := MeshInstance3D.new()
+			inst.mesh = _tracer_mesh
+			var tmat := StandardMaterial3D.new()
+			tmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			tmat.albedo_color = Color(1.0, 0.92, 0.5, 0.8)
+			tmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			inst.material_override = tmat
+			inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			inst.visible = false
+			main.add_child(inst)
+			_tracer_pool.append(inst)
+	var m := _tracer_pool[_tracer_idx]
+	_tracer_idx = (_tracer_idx + 1) % _tracer_pool.size()
+	if m.has_meta(&"tw"):
+		var old_tw: Tween = m.get_meta(&"tw")
+		if old_tw.is_valid():
+			old_tw.kill()
+	var mat := m.material_override as StandardMaterial3D
 	mat.albedo_color = Color(1.0, 0.92, 0.5, 0.8)
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.material_override = mat
-	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	main.add_child(m)
+	m.visible = true
 	m.global_position = (a + b) / 2.0
-	var dir := (b - a).normalized()
+	m.basis = Basis.IDENTITY
+	var dir := (b - a) / dist
 	if absf(dir.dot(Vector3.UP)) < 0.99:
 		m.look_at(b, Vector3.UP)
 		m.rotate_object_local(Vector3.RIGHT, PI / 2.0)
+	m.scale = Vector3(1.0, dist, 1.0)
 	var tw := m.create_tween()
 	tw.tween_property(mat, "albedo_color:a", 0.0, 0.12)
-	tw.tween_callback(m.queue_free)
+	tw.tween_callback(m.hide)
+	m.set_meta(&"tw", tw)
 
 
 func _physics_process(delta: float) -> void:

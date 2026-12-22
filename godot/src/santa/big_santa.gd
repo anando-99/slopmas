@@ -147,7 +147,8 @@ func _keep() -> void:
 	_saved = {"pos": e.global_position, "yaw": e.rotation.y, "pitch": e.camera.get_parent().rotation.x, "frozen": e.frozen, "pull": e.pull, "pace": e.pace,
 		"hud": main.hud.visible, "mood": main.room._mood, "bg": we.background_mode, "sky": we.sky, "fog": we.fog_enabled, "fog_color": we.fog_light_color,
 		"fog_density": we.fog_density, "kevin_pos": main.kevin.global_position, "kevin_rot": main.kevin.rotation.y, "sun": main.room._sun.light_energy,
-		"sun_color": main.room._sun.light_color, "fov": e.camera.fov}
+		"sun_color": main.room._sun.light_color, "shadow_mode": main.room._sun.directional_shadow_mode,
+		"shadow_dist": main.room._sun.directional_shadow_max_distance, "fov": e.camera.fov}
 
 
 func _env() -> Environment:
@@ -394,6 +395,7 @@ func _hide_kevin() -> void:
 
 func _enter_wake() -> void:
 	var w: Dictionary = _t.wake
+	_audio.prewarm()
 	main.events.tell(&"santa_wakes", main.elf.global_position, {"reason": reason})
 	_find_bulbs()
 	_snore = _audio.play("santa_snore", -2.0, 0.9)
@@ -510,6 +512,8 @@ func _smash() -> void:
 	_glow.light_energy = 2.0
 	main.room._sun.light_energy = 1.1
 	main.room._sun.light_color = Color("b4c6ff")
+	main.room._sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	main.room._sun.directional_shadow_max_distance = 80.0
 	_blow.emitting = true
 	_burst(Vector3(WALL_LOOK.x, 1.7, 4.7), 90, 2.6)
 	_audio.play("santa_crash", 4.0)
@@ -1013,6 +1017,8 @@ func _end() -> void:
 	if not _saved.is_empty():
 		main.room._sun.light_energy = _saved.sun
 		main.room._sun.light_color = _saved.sun_color
+		main.room._sun.directional_shadow_mode = int(_saved.shadow_mode) as DirectionalLight3D.ShadowMode
+		main.room._sun.directional_shadow_max_distance = float(_saved.shadow_dist)
 		main.room.mood(_saved.mood)
 		e.frozen = _saved.frozen
 		e.pull = _saved.pull

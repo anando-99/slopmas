@@ -175,12 +175,7 @@ func load_now() -> float:
 
 
 func headline_running() -> bool:
-	for n in PaceLoad.names(_main):
-		var parts := n.split(":")
-		var id := parts[1] if parts.size() > 1 else ""
-		if parts[0] in ["visitor", "wheel"] or _t.headline.has(id):
-			return true
-	return false
+	return PaceLoad.has_headline(_main, _t.headline)
 
 
 func _family(id: String) -> String:

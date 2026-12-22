@@ -16,6 +16,10 @@ var count := 0                  ## reply-all: mails on the glass
 var texts := {}
 var clauses := PackedStringArray()
 var scroll := 0.0
+var _last_kind := ""
+var _last_scroll := -1.0
+var _last_presses := -1
+var _last_count := -1
 
 
 func _init() -> void:
@@ -24,8 +28,17 @@ func _init() -> void:
 
 
 func tick(delta: float) -> void:
-	scroll = lerpf(scroll, presses * SCROLL_STEP, 1.0 - exp(-delta * 9.0))
-	queue_redraw()
+	var target := presses * SCROLL_STEP
+	if scroll != target:
+		scroll = lerpf(scroll, target, 1.0 - exp(-delta * 9.0))
+		if absf(scroll - target) < 0.1:
+			scroll = target
+	if kind in ["ad", "cookies", "update", "wellness"] or kind != _last_kind or scroll != _last_scroll or presses != _last_presses or count != _last_count:
+		_last_kind = kind
+		_last_scroll = scroll
+		_last_presses = presses
+		_last_count = count
+		queue_redraw()
 
 
 func _draw() -> void:

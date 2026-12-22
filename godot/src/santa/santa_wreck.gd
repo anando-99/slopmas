@@ -11,7 +11,7 @@ const WALL_AT := Vector3(0.0, 1.7, 4.7)
 const CEILING_AT := Vector3(0.0, 3.42, 0.0)
 const HOLE := Vector3(2.2, 1.7, 0.0)       ## middle of the hole in x and y (z unused)
 const PAPER := """shader_type spatial;
-uniform vec3 origin;
+instance uniform vec3 origin;
 varying vec3 p;
 void vertex() { p = origin + VERTEX; }
 void fragment() { float u = p.x + p.z; vec3 c; if (p.y < 1.1) { c = mix(vec3(0.72, 0.13, 0.16), vec3(0.93, 0.89, 0.8), step(0.5, fract((u + p.y * 0.6) * 1.6))); } else { vec2 q = fract(vec2(u, p.y) * 1.7 + vec2(0.0, floor(mod(u * 1.7, 2.0)) * 0.5)) - 0.5; float a = atan(q.y, q.x); float flake = step(length(q), 0.17 * (0.45 + 0.55 * abs(cos(a * 3.0)))); c = mix(vec3(0.36, 0.55, 0.52), vec3(0.47, 0.66, 0.62), flake); } ALBEDO = c; ROUGHNESS = 0.9; }"""
@@ -61,8 +61,13 @@ var _born := {}
 var _carriers: Array[RigidBody3D] = []
 var _sweep := 0.0
 var _clock := 0.0                  ## game time, so a paused or fast-forwarded game ages pieces the same way
-var _paper_mat: ShaderMaterial
-var _plaster: Shader
+
+static var _paper_mat: ShaderMaterial
+static var _plaster_wall_mat: ShaderMaterial
+static var _plaster_ceil_mat: ShaderMaterial
+static var _chunk_pm: PhysicsMaterial
+static var _prop_pm: PhysicsMaterial
+static var _prop_pm_bouncy: PhysicsMaterial
 
 
 ## Swap the wall and the corner of the ceiling for frozen chunks. They look the same and toys still bounce off them.
@@ -134,10 +139,11 @@ func _chunk(size: Vector3, at: Vector3, color: Color, wall: bool) -> RigidBody3D
 	b.collision_layer = Part.WORLD
 	b.collision_mask = 0
 	b.mass = maxf(5.0, size.x * size.y * size.z * 220.0)
-	var pm := PhysicsMaterial.new()
-	pm.friction = 0.8
-	pm.bounce = 0.08
-	b.physics_material_override = pm
+	if _chunk_pm == null:
+		_chunk_pm = PhysicsMaterial.new()
+		_chunk_pm.friction = 0.8
+		_chunk_pm.bounce = 0.08
+	b.physics_material_override = _chunk_pm
 	b.position = at
 	var cs := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
@@ -148,11 +154,7 @@ func _chunk(size: Vector3, at: Vector3, color: Color, wall: bool) -> RigidBody3D
 	var bm := BoxMesh.new()
 	bm.size = size
 	m.mesh = bm
-	var pm2 := ShaderMaterial.new()
-	pm2.shader = _plaster_shader()
-	pm2.set_shader_parameter(&"axis", Vector3(0, 0, 1) if wall else Vector3(0, 1, 0))
-	pm2.set_shader_parameter(&"brick", 1.0 if wall else 0.0)
-	m.material_override = pm2
+	m.material_override = _get_plaster_mat(wall)
 	b.add_child(m)
 	if wall:
 		var slab := MeshInstance3D.new()
@@ -160,10 +162,8 @@ func _chunk(size: Vector3, at: Vector3, color: Color, wall: bool) -> RigidBody3D
 		sm.size = Vector3(size.x, size.y, 0.02)
 		slab.mesh = sm
 		slab.position = Vector3(0, 0, WALL_Z - 0.005 - at.z)
-		var mat := ShaderMaterial.new()
-		mat.shader = _paper_shader()
-		mat.set_shader_parameter(&"origin", at + slab.position)
-		slab.material_override = mat
+		slab.material_override = _get_paper_mat()
+		slab.set_instance_shader_parameter(&"origin", at + slab.position)
 		b.add_child(slab)
 		if absf(at.y - 1.1) < size.y / 2.0:        # the white rail along the dado
 			var rail := MeshInstance3D.new()
@@ -177,19 +177,24 @@ func _chunk(size: Vector3, at: Vector3, color: Color, wall: bool) -> RigidBody3D
 	return b
 
 
-func _plaster_shader() -> Shader:
-	if _plaster == null:
-		_plaster = Shader.new()
-		_plaster.code = PLASTER
-	return _plaster
+static func _get_plaster_mat(wall: bool) -> ShaderMaterial:
+	if wall:
+		if _plaster_wall_mat == null:
+			_plaster_wall_mat = Toon.shader(PLASTER)
+			_plaster_wall_mat.set_shader_parameter(&"axis", Vector3(0, 0, 1))
+			_plaster_wall_mat.set_shader_parameter(&"brick", 1.0)
+		return _plaster_wall_mat
+	if _plaster_ceil_mat == null:
+		_plaster_ceil_mat = Toon.shader(PLASTER)
+		_plaster_ceil_mat.set_shader_parameter(&"axis", Vector3(0, 1, 0))
+		_plaster_ceil_mat.set_shader_parameter(&"brick", 0.0)
+	return _plaster_ceil_mat
 
 
-func _paper_shader() -> Shader:
+static func _get_paper_mat() -> ShaderMaterial:
 	if _paper_mat == null:
-		_paper_mat = ShaderMaterial.new()
-		_paper_mat.shader = Shader.new()
-		_paper_mat.shader.code = PAPER
-	return _paper_mat.shader
+		_paper_mat = Toon.shader(PAPER)
+	return _paper_mat
 
 
 # ---------------------------------------------------------------- the hit
@@ -224,11 +229,12 @@ func _kick(from: Vector3, power: float) -> Vector3:
 ## Drop the ceiling tiles within `radius` of a point on the floor plan (x, z).
 func _ceiling_falls(at: Vector3, radius: float, delay: float) -> int:
 	var n := 0
-	for t in _tiles.duplicate():
+	for i in range(_tiles.size() - 1, -1, -1):
 		if loose.size() >= cap:
 			break
+		var t := _tiles[i]
 		if Vector2(t.position.x - at.x, t.position.z - at.z).length() <= radius:
-			_tiles.erase(t)
+			_tiles.remove_at(i)
 			_release(t, delay + _rng.randf() * 0.4, Vector3(_rng.randf_range(-1, 1), -1.0, _rng.randf_range(-1, 1)))
 			n += 1
 	return n
@@ -391,10 +397,18 @@ func props(count := 24) -> void:
 		cs.shape = box
 		b.add_child(cs)
 		b.mass = maxf(0.2, size.x * size.y * size.z * 200.0)
-		var pm := PhysicsMaterial.new()
-		pm.bounce = 0.55 if kind == 4 else 0.2
-		pm.friction = 0.6
-		b.physics_material_override = pm
+		if kind == 4:
+			if _prop_pm_bouncy == null:
+				_prop_pm_bouncy = PhysicsMaterial.new()
+				_prop_pm_bouncy.bounce = 0.55
+				_prop_pm_bouncy.friction = 0.6
+			b.physics_material_override = _prop_pm_bouncy
+		else:
+			if _prop_pm == null:
+				_prop_pm = PhysicsMaterial.new()
+				_prop_pm.bounce = 0.2
+				_prop_pm.friction = 0.6
+			b.physics_material_override = _prop_pm
 		b.collision_layer = DEBRIS
 		b.collision_mask = Part.WORLD | Part.LAYER | DEBRIS
 		b.continuous_cd = true
@@ -430,9 +444,10 @@ func _process(delta: float) -> void:
 		return
 	_sweep = 0.4
 	var now := _clock
-	for b in loose.duplicate():
+	for i in range(loose.size() - 1, -1, -1):
+		var b := loose[i]
 		if not is_instance_valid(b):
-			loose.erase(b)
+			loose.remove_at(i)
 			continue
 		var age := now - float(_born.get(b, now))
 		if b.global_position.y < -8.0 or absf(b.global_position.x) > 40.0 or b.global_position.z > 60.0:

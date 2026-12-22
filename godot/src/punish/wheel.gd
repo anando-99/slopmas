@@ -239,4 +239,5 @@ func _roll_castors(by: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	tick(delta)
+	if state != S.IDLE:
+		tick(delta)

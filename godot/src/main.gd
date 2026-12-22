@@ -63,6 +63,11 @@ var _presses := 0
 var _circus := false
 var idle := 0.0
 var _seen_combo := 0
+var _channel: SubViewport
+var _runner: Node
+var _tv_vis: VisibleOnScreenNotifier3D
+var _channel_on := true
+var _rescue_wait := 0.0
 
 
 func _ready() -> void:
@@ -184,6 +189,12 @@ func _second_screen(channel: SubViewport) -> void:
 	mat.albedo_texture = channel.get_texture()
 	m.material_override = mat
 	add_child(m)
+	_channel = channel
+	_runner = channel.get_child(0)
+	_tv_vis = VisibleOnScreenNotifier3D.new()
+	_tv_vis.aabb = AABB(Vector3(-1.2, -1.5, -0.3), Vector3(2.4, 3.0, 0.6))
+	_tv_vis.position = m.position
+	add_child(_tv_vis)
 	room.sign_text(tr("SIGN_CHANNEL"), at + Vector3(0, -0.8, 0), 0.0, 26, Color("fff6d8"))
 
 
@@ -258,6 +269,10 @@ func pause() -> void:
 	if not playing or away or menu.screen != "":
 		return
 	get_tree().paused = true
+	if _channel != null:
+		_channel_on = false
+		_channel.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		_runner.set_process(false)
 	hud.visible = false            # the slip says everything the corners did
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	sound.ui("scratch")
@@ -331,7 +346,10 @@ func _physics_process(delta: float) -> void:
 	conveyor.progress = shift.progress()
 	if shift.state == Shift.State.WORKING and not shift.mine and not away:
 		chaos.progress(shift.progress())
-	_rescue()
+	_rescue_wait -= delta
+	if _rescue_wait <= 0.0:
+		_rescue_wait = 0.25
+		_rescue()
 
 
 func _process(delta: float) -> void:
@@ -340,6 +358,12 @@ func _process(delta: float) -> void:
 	hud.prompt([] as Array[String] if elf.is_down() else magic.prompts())
 	idle = 0.0 if elf.velocity.length() > 0.5 or shift.state != Shift.State.WORKING else idle + delta
 	hud.bored(idle > IDLE and bool(settings.values.brainrot))
+	if _channel != null:
+		var want_channel := not get_tree().paused and not progress.room.is_open and ((not away and _tv_vis.is_on_screen()) or hud._bored.is_visible_in_tree())
+		if want_channel != _channel_on:
+			_channel_on = want_channel
+			_channel.render_target_update_mode = SubViewport.UPDATE_ALWAYS if want_channel else SubViewport.UPDATE_DISABLED
+			_runner.set_process(want_channel)
 	elf.reaching = magic.held != null or wrapping.holding()
 	gretchen.talking = sound.speaking
 	if playing and not _briefing.is_empty() and not sound.speaking and shift.state == Shift.State.BRIEFING:

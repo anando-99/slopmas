@@ -28,6 +28,8 @@ void fragment() {
 	ALPHA = inside * alpha;
 }"""
 
+static var _shader: Shader
+
 var follow: Node3D                 ## who is talking; the bubble stays where they last were if they go
 var offset := Vector3.ZERO
 var life := 3.0
@@ -40,6 +42,8 @@ var _px := 0.003
 var _tail := 34.0
 var _cfg: Dictionary
 var _zoom := 1.0
+var _last_fade := -1.0
+var _applied_zoom := -1.0
 var _nudge := Vector2.ZERO          ## how far the screen kept it from the HUD, in pixels
 var _rect := Rect2()                ## where it is on screen
 
@@ -56,10 +60,11 @@ static func make(text: String, bg: Color, ink: Color, cfg: Dictionary) -> GiftBu
 	q.size = Vector2(size_px.x, size_px.y + tail) * px
 	b._quad.mesh = q
 	b._quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if _shader == null:
+		_shader = Shader.new()
+		_shader.code = SHADER
 	b._mat = ShaderMaterial.new()
-	var sh := Shader.new()
-	sh.code = SHADER
-	b._mat.shader = sh
+	b._mat.shader = _shader
 	b._mat.set_shader_parameter(&"fill", bg)
 	b._mat.set_shader_parameter(&"edge", ink)
 	b._mat.set_shader_parameter(&"size_px", size_px + Vector2(0, tail))
@@ -114,8 +119,10 @@ func _process(delta: float) -> void:
 	else:
 		global_position = base + Vector3(0, _top, 0)
 	var fade := minf(_age / 0.15, 1.0) * clampf((life - _age) / 0.4, 0.0, 1.0)
-	_mat.set_shader_parameter(&"alpha", fade)
-	_label.modulate.a = fade
+	if not is_equal_approx(fade, _last_fade):
+		_last_fade = fade
+		_mat.set_shader_parameter(&"alpha", fade)
+		_label.modulate.a = fade
 	if _age >= life:
 		queue_free()
 
@@ -137,9 +144,11 @@ func _fit(cam: Camera3D, base: Vector3, delta: float, lanes: Lanes) -> void:
 	var small := minf(float(_cfg.get("min_font", 26.0)) / font1, float(_cfg.get("max_zoom", 2.4)))
 	var want := clampf(1.0, small, maxf(big, 0.05)) if small <= big else big
 	_zoom = lerpf(_zoom, want, 1.0 - exp(-10.0 * delta)) if _age > 0.2 else want
-	_mat.set_shader_parameter(&"zoom", _zoom)
-	_label.pixel_size = _px * _zoom
-	_label.position = Vector3(0, _tail * _px * 0.5 * _zoom, 0)
+	if absf(_zoom - _applied_zoom) > 0.0005:
+		_applied_zoom = _zoom
+		_mat.set_shader_parameter(&"zoom", _zoom)
+		_label.pixel_size = _px * _zoom
+		_label.position = Vector3(0, _tail * _px * 0.5 * _zoom, 0)
 	var mid := base + Vector3(0, _top * _zoom, 0)
 	var size := Vector2(w1, h1) * _zoom
 	var at := cam.unproject_position(mid)

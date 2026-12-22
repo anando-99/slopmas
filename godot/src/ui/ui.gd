@@ -11,6 +11,8 @@ const MEH := Color("f08a00")
 const BAD := Color("e0202e")
 const GOLD := Color("ffd21a")
 
+static var _cached_theme: Theme
+
 
 static func box(color: Color, margin := 18, border := 5, round_by := 10) -> StyleBoxFlat:
 	var b := StyleBoxFlat.new()
@@ -79,6 +81,8 @@ static func middle(c: Control, offset := Vector2.ZERO) -> void:
 
 ## Form controls to match: white fields, fat borders, ticks you can see from a sofa.
 static func theme() -> Theme:
+	if _cached_theme != null:
+		return _cached_theme
 	var t := Theme.new()
 	t.default_font = TEXT
 	t.default_font_size = 30
@@ -103,6 +107,7 @@ static func theme() -> Theme:
 	t.set_stylebox(&"slider", &"HSlider", box(Color.WHITE, 7, 4, 8))
 	t.set_stylebox(&"grabber_area", &"HSlider", box(GOLD, 7, 4, 8))
 	t.set_stylebox(&"grabber_area_highlight", &"HSlider", box(GOLD, 7, 4, 8))
+	_cached_theme = t
 	return t
 
 

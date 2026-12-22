@@ -26,7 +26,12 @@ var _machine: Node3D
 var _display: Label3D
 var _catapult: Node3D
 var _arm: Node3D
+var _seat_at: Node3D
 var _goose: Node3D
+var _goose_head: Node3D
+var _goose_wings: Array[Node3D] = []
+var _cloth: Node3D
+var _colliders: Array[StaticBody3D] = []
 var _folk: Array[Dictionary] = []
 var _stamps: Array[Dictionary] = []
 var _pad := 0
@@ -80,6 +85,7 @@ func build(main: Main) -> void:
 	var ground := MoonKit.model("moon_ground")
 	add_child(ground)
 	MoonKit.solid(ground)
+	_collect_colliders(ground)
 	# a fence nobody can see, so the Moon has an edge
 	var wall := StaticBody3D.new()
 	wall.collision_layer = Part.WORLD
@@ -93,10 +99,12 @@ func build(main: Main) -> void:
 		cs.rotation.y = -a + PI / 2.0
 		wall.add_child(cs)
 	add_child(wall)
+	_colliders.append(wall)
 	_office = MoonKit.model("office")
 	_office.position = Vector3(0, -0.28, -22)
 	add_child(_office)
 	MoonKit.solid(_office, "building")
+	_collect_colliders(_office)
 	for n: String in ["glow_screen", "screen_frame"]:
 		MoonKit.part(_office, n).visible = false
 	_gretchen = Gretchen.new()
@@ -109,6 +117,7 @@ func build(main: Main) -> void:
 	desk.position = at(0, -20.9)
 	add_child(desk)
 	MoonKit.solid(desk, "desk")
+	_collect_colliders(desk)
 	MoonKit.text3d(desk, tr("MOON_NAMEPLATE"), Vector3(-0.1, 0.93, 0.4), 40, Ui.INK, 0.0028).outline_size = 0
 	_machine = MoonKit.model("ticket_machine")
 	_machine.position = at(-3.0, -13.2)
@@ -124,10 +133,12 @@ func build(main: Main) -> void:
 	_flag = MoonKit.model("flag")
 	_flag.position = at(16, -12)
 	add_child(_flag)
-	MoonKit.text3d(MoonKit.part(_flag, "cloth"), tr("MOON_FLAG"), Vector3(0.9, 3.45, 0.05), 40, Color.WHITE, 0.0035)
+	_cloth = MoonKit.part(_flag, "cloth")
+	MoonKit.text3d(_cloth, tr("MOON_FLAG"), Vector3(0.9, 3.45, 0.05), 40, Color.WHITE, 0.0035)
 	_catapult = MoonKit.model("catapult")
 	add_child(_catapult)
 	_arm = MoonKit.part(_catapult, "arm")
+	_seat_at = MoonKit.part(_catapult, "seat_at")
 	_arm.rotation.x = deg_to_rad(float(_t.arm_rest))
 	MoonKit.text3d(_catapult, tr("MOON_SIGN_CATAPULT"), Vector3(0, 0.95, 2.95), 54, Ui.INK, 0.0042).outline_size = 0
 	_place_catapult(0)
@@ -135,6 +146,8 @@ func build(main: Main) -> void:
 	_goose.scale = Vector3.ONE * 1.25
 	add_child(_goose)
 	_goose.position = _catapult_spot(0) + Vector3(2.6, 0, 1.5)
+	_goose_head = MoonKit.part(_goose, "head")
+	_goose_wings = [MoonKit.part(_goose, "wing_l"), MoonKit.part(_goose, "wing_r")]
 	# presents who used to have jobs
 	var spots := [Vector3(-3.4, 0.0, -23.5), Vector3(-2.0, 0.0, -23.5), Vector3(-5.6, 0.0, -19.4), Vector3(13.0, 0.0, -9.5), at(-22, -6, 0.0), Vector3(21.0, 0.0, 9.0)]
 	var paper := [Color("3d8bff"), Color("f2c21a"), Color("ff7ad1"), Color("9a5be0"), Color("2a8b57"), Color("ff8a3d")]
@@ -266,9 +279,20 @@ func _place_catapult(i: int) -> void:
 	_catapult.rotation.y = atan2(-0.6, -0.8)
 
 
+func _collect_colliders(root: Node) -> void:
+	for b in root.find_children("*", "StaticBody3D", true, false):
+		_colliders.append(b as StaticBody3D)
+
+
+func set_colliders_active(on: bool) -> void:
+	var layer := Part.WORLD if on else 0
+	for b in _colliders:
+		if is_instance_valid(b):
+			b.collision_layer = layer
+
+
 func seat_position() -> Vector3:
-	var s := MoonKit.part(_catapult, "seat_at")
-	return s.global_position if s != null else _catapult.global_position
+	return _seat_at.global_position if _seat_at != null else _catapult.global_position
 
 
 # ---------------------------------------------------------------- the visit
@@ -292,6 +316,13 @@ func reset() -> void:
 		s.node.visible = true
 	_display.text = str(_serving)
 	_bubble.visible = false
+	_bubble_left = 0.0
+	_talk_gap = 2.0
+	_time = 0.0
+	_shoved_at = -9.0
+	_babble.clear()
+	for v in _voices:
+		v.stop()
 	if _ticket != null:
 		_ticket.position = _ticket_pos
 		_ticket.scale = Vector3.ONE
@@ -312,7 +343,8 @@ func tick(delta: float, elf: Elf) -> void:
 	_stamps_tick(me, elf)
 	_machine_tick(delta, me)
 	_goose_tick(delta, me, elf)
-	_flag.get_node("cloth").rotation.y = sin(_time * 1.3) * 0.12 if _flag.has_node("cloth") else 0.0
+	if _cloth != null:
+		_cloth.rotation.y = sin(_time * 1.3) * 0.12
 	_bubble_left -= delta
 	_bubble.visible = _bubble_left > 0.0
 	_talk_gap -= delta
@@ -379,11 +411,10 @@ func _machine_tick(delta: float, me: Vector3) -> void:
 		_wait = float(_t.ticket_wait)
 		_main.sound.ui("click")
 		said.emit("ticket")
-		var tk := MoonKit.part(_machine, "ticket")
-		if tk != null:
-			var tw := tk.create_tween()
-			tw.tween_property(tk, "position:z", tk.position.z + 0.5, 0.25)
-			tw.tween_property(tk, "scale", Vector3.ZERO, 0.3)
+		if _ticket != null:
+			var tw := _ticket.create_tween()
+			tw.tween_property(_ticket, "position:z", _ticket.position.z + 0.5, 0.25)
+			tw.tween_property(_ticket, "scale", Vector3.ZERO, 0.3)
 	if _wait >= 0.0:
 		_wait -= delta
 		_display.text = "67"
@@ -407,7 +438,6 @@ func _serve() -> void:
 func _goose_tick(delta: float, me: Vector3, elf: Elf) -> void:
 	var cat := _catapult.global_position
 	_goose_busy = maxf(0.0, _goose_busy - delta)
-	var head := MoonKit.part(_goose, "head")
 	var goal := me
 	var near_cat := Vector2(me.x - cat.x, me.z - cat.z).length()
 	if _goose_busy <= 0.0:
@@ -415,12 +445,13 @@ func _goose_tick(delta: float, me: Vector3, elf: Elf) -> void:
 		_goose.global_position = _goose.global_position.lerp(Vector3(home.x, to_global(Vector3(0, ground_y(home.x - global_position.x, home.z - global_position.z), 0)).y, home.z), 1.0 - exp(-2.0 * delta))
 		_goose.rotation.y = lerp_angle(_goose.rotation.y, atan2(goal.x - _goose.global_position.x, goal.z - _goose.global_position.z) + PI, 1.0 - exp(-5.0 * delta))
 	# the wing flap and head bob of a goose with a clipboard attitude
-	if head != null:
-		head.rotation.x = sin(_time * 3.0) * 0.08 + (0.5 * sin(_time * 40.0) if _goose_warn >= 0.0 else 0.0)
-	for w: String in ["wing_l", "wing_r"]:
-		var wing := MoonKit.part(_goose, w)
+	if _goose_head != null:
+		_goose_head.rotation.x = sin(_time * 3.0) * 0.08 + (0.5 * sin(_time * 40.0) if _goose_warn >= 0.0 else 0.0)
+	var flap := 0.15 + (0.9 if _goose_warn >= 0.0 else 0.0) + sin(_time * 4.0) * 0.05
+	for i in _goose_wings.size():
+		var wing := _goose_wings[i]
 		if wing != null:
-			wing.rotation.z = (1.0 if w == "wing_r" else -1.0) * (0.15 + (0.9 if _goose_warn >= 0.0 else 0.0) + sin(_time * 4.0) * 0.05)
+			wing.rotation.z = (1.0 if i == 1 else -1.0) * flap
 	if _goose_rest or boarded:
 		return
 	if _goose_warn >= 0.0:
@@ -507,11 +538,12 @@ func _say_at(who: Node3D, text: String, seconds: float, pitch: float) -> void:
 
 
 func _babble_tick(delta: float) -> void:
-	for b in _babble.duplicate():
-		b.next -= delta
-		if b.next <= 0.0:
-			b.left -= 1
-			var v: AudioStreamPlayer3D = b.voice
+	for i in range(_babble.size() - 1, -1, -1):
+		var b: Dictionary = _babble[i]
+		b.next = float(b.next) - delta
+		if float(b.next) <= 0.0:
+			b.left = int(b.left) - 1
+			var v := b.voice as AudioStreamPlayer3D
 			var s := MoonKit.wav("gib_%d" % randi_range(0, 7))
 			if s != null and is_instance_valid(b.at):
 				v.stream = s
@@ -519,5 +551,5 @@ func _babble_tick(delta: float) -> void:
 				v.global_position = (b.at as Node3D).global_position
 				v.play()
 			b.next = 0.11
-			if b.left <= 0:
-				_babble.erase(b)
+			if int(b.left) <= 0:
+				_babble.remove_at(i)

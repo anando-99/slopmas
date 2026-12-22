@@ -46,17 +46,26 @@ class Presents extends Control:
 	var got := 0
 	var pop := 0.0
 	var still := false
+	var _tw: Tween
 
 	func _init() -> void:
 		custom_minimum_size = Vector2(250.0, 56.0)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		set_process(false)
 
 	func set_state(n_got: int, n_total: int) -> void:
 		if n_got == got and n_total == total:
 			return
 		if n_got > got and not still:
 			pop = 1.0
-			create_tween().tween_property(self, "pop", 0.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			set_process(true)
+			if _tw != null and _tw.is_valid():
+				_tw.kill()
+			_tw = create_tween()
+			_tw.tween_property(self, "pop", 0.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			_tw.finished.connect(func() -> void:
+				if pop <= 0.0:
+					set_process(false))
 		got = n_got
 		total = n_total
 		queue_redraw()
@@ -64,6 +73,8 @@ class Presents extends Control:
 	func _process(_delta: float) -> void:
 		if pop > 0.0:
 			queue_redraw()
+		elif _tw == null or not _tw.is_running():
+			set_process(false)
 
 	func _draw() -> void:
 		var n := maxi(total, 1)
@@ -111,10 +122,14 @@ class Flame extends Control:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func set_state(n: int, share: float, seconds: float) -> void:
+		var p := clampf(share, 0.0, 1.0)
+		if n == combo and p == part and seconds == secs:
+			return
 		combo = n
-		part = clampf(share, 0.0, 1.0)
+		part = p
 		secs = seconds
-		queue_redraw()
+		if is_visible_in_tree():
+			queue_redraw()
 
 	func _process(delta: float) -> void:
 		if is_visible_in_tree() and not still:
@@ -178,10 +193,14 @@ class Ring extends Control:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func set_state(v: float, of: float, c: Color) -> void:
+		var s := maxf(of, 0.001)
+		if v == value and s == span and c == color:
+			return
 		value = v
-		span = maxf(of, 0.001)
+		span = s
 		color = c
-		queue_redraw()
+		if is_visible_in_tree():
+			queue_redraw()
 
 	func _draw() -> void:
 		var mid := size / 2.0

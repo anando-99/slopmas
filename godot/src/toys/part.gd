@@ -5,6 +5,8 @@ extends RigidBody3D
 const LAYER := 2
 const WORLD := 1
 
+static var _shape_aabbs := {}
+
 var id := ""                       ## the part this body started as
 var toy := ""                      ## toy id once a base is in it
 var kinds := {}                    ## part id -> how many, spinning wheels included
@@ -30,6 +32,7 @@ var plan := {}                     ## what a running toy is up to right now: Win
 
 var events: Events
 var _data: GameData
+var _belt_zones := 0
 
 
 func setup(data: GameData, ev: Events, part_id: String) -> void:
@@ -39,6 +42,26 @@ func setup(data: GameData, ev: Events, part_id: String) -> void:
 	kinds = {part_id: 1}
 	toy = data.toy_of_base(part_id)
 	body_entered.connect(_on_hit)
+	sleeping_state_changed.connect(_on_sleeping_changed)
+
+
+func set_on_belt(inside: bool) -> void:
+	if inside:
+		_belt_zones += 1
+		can_sleep = false
+		sleeping = false
+		set_physics_process(true)
+	else:
+		_belt_zones = maxi(0, _belt_zones - 1)
+		can_sleep = (_belt_zones <= 0)
+
+
+func _on_sleeping_changed() -> void:
+	if sleeping:
+		fast = Vector3.ZERO
+		set_physics_process(false)
+	else:
+		set_physics_process(true)
 
 
 ## The toy this belongs to: a spinning wheel answers with its train.
@@ -85,13 +108,40 @@ func facts() -> Dictionary:
 func bounds() -> AABB:
 	var box := AABB()
 	var first := true
+	var inv := global_transform.affine_inverse()
 	for body: Part in [self] + wheels:
 		for c in body.get_children():
 			if c is CollisionShape3D and not c.disabled:
-				var b: AABB = global_transform.affine_inverse() * c.global_transform * c.shape.get_debug_mesh().get_aabb()
+				var cs := c as CollisionShape3D
+				var b: AABB = inv * cs.global_transform * _shape_aabb(cs.shape)
 				box = b if first else box.merge(b)
 				first = false
 	return box
+
+
+static func _shape_aabb(shape: Shape3D) -> AABB:
+	if shape is BoxShape3D:
+		var sz := (shape as BoxShape3D).size
+		return AABB(-sz * 0.5, sz)
+	if shape is SphereShape3D:
+		var r := (shape as SphereShape3D).radius
+		return AABB(Vector3(-r, -r, -r), Vector3(r * 2.0, r * 2.0, r * 2.0))
+	if shape is CylinderShape3D:
+		var cs := shape as CylinderShape3D
+		var r := cs.radius
+		var h := cs.height
+		return AABB(Vector3(-r, -h * 0.5, -r), Vector3(r * 2.0, h, r * 2.0))
+	if shape is CapsuleShape3D:
+		var cp := shape as CapsuleShape3D
+		var r := cp.radius
+		var h := cp.height
+		return AABB(Vector3(-r, -h * 0.5, -r), Vector3(r * 2.0, h, r * 2.0))
+	var key := shape.get_instance_id()
+	if _shape_aabbs.has(key):
+		return _shape_aabbs[key] as AABB
+	var aabb := shape.get_debug_mesh().get_aabb()
+	_shape_aabbs[key] = aabb
+	return aabb
 
 
 ## Take one attached part back out of a toy. It becomes a loose part and its socket outline comes back.

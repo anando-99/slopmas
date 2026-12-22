@@ -64,21 +64,39 @@ func setup(m: Main) -> void:
 			"m_ticket", "m_catapult", "m_ding", "m_space", "m_fine", "music_moon"])
 
 
-## A normal shift begins: get the sets ready, so nothing stutters when you are boxed.
+## A normal shift begins: keep sets built lazily until the first idle warning or launch.
 func start(_day: int) -> void:
 	_warned = 0
-	_want_built = true
-	call_deferred(&"_build")
+	_want_built = false
 
 
-## The shift is over or you left: undo everything.
+## The shift is over or you left: undo everything and park cached sets inactive.
 func stop() -> void:
 	_want_built = false
 	if active:
 		_restore(true)
 	_warned = 0
 	_ui.clear()
+	_hide_sets()
+
+
+func _exit_tree() -> void:
 	_unbuild()
+
+
+func _set_node_active(n: Node3D, on: bool) -> void:
+	if n == null:
+		return
+	n.visible = on
+	n.process_mode = Node.PROCESS_MODE_INHERIT if on else Node.PROCESS_MODE_DISABLED
+	if n == _stage and _stage != null:
+		_stage.set_colliders_active(on)
+
+
+func _hide_sets() -> void:
+	_set_node_active(_box, false)
+	_set_node_active(_flight, false)
+	_set_node_active(_stage, false)
 
 
 func _build() -> void:
@@ -88,18 +106,18 @@ func _build() -> void:
 	_box = MoonBox.new()
 	add_child(_box)
 	_box.build(fx)
-	_box.visible = false
+	_set_node_active(_box, false)
 	_flight = MoonFlight.new()
 	_flight.position = Vector3(float(_t.flight_x), 0, 0)
 	add_child(_flight)
 	_flight.build(_t)
-	_flight.visible = false
+	_set_node_active(_flight, false)
 	_flight.moment.connect(_on_moment)
 	_stage = MoonStage.new()
 	_stage.position = Vector3(0, float(_t.stage_y), 0)
 	add_child(_stage)
 	_stage.build(main)
-	_stage.visible = false
+	_set_node_active(_stage, false)
 	_stage.stamp_got.connect(_on_stamp)
 	_stage.departing.connect(_depart.bind(false))
 	_stage.said.connect(_on_stage_said)
@@ -155,6 +173,8 @@ func _watch_idle() -> void:
 		return
 	if idle >= float(_t.warn_1) and _warned < 1:
 		_warned = 1
+		_want_built = true
+		call_deferred(&"_build")
 		_ui.tag(1, tr("MOON_TAG_1"), tr("MOON_TAG_1_SMALL"))
 		main._say(main._line("MOON_G_WARN1"))
 		_play("m_tape_measure")
@@ -186,6 +206,7 @@ func go(reason := "idle") -> bool:
 		return false
 	_want_built = true
 	_build()
+	_box.reset()
 	_gentle = bool(main.data.tuning.fx.reduced_motion)
 	_flight.gentle = _gentle
 	active = true
@@ -244,7 +265,7 @@ func _run(gen: int, reason: String) -> void:
 	_wrap.queue_free()
 	_wrap = null
 	# --- carried
-	_box.visible = true
+	_set_node_active(_box, true)
 	_set_camera(_box.camera, null)
 	main.sound.muffle(true)
 	phase = &"carry"
@@ -297,7 +318,7 @@ func _start_flight(gen: int) -> void:
 	if not await _wait(gen, 0.4):
 		return
 	main.events.tell(&"moon_launch", main.elf.global_position)
-	_flight.visible = true
+	_set_node_active(_flight, true)
 	_flight.reset()
 	_flight_t = 0.0
 	_cuts.clear()
@@ -485,11 +506,11 @@ func _land(gen: int) -> void:
 	_ui.black(1.0, 0.25)
 	if not await _wait(gen, 0.35):
 		return
-	_flight.visible = false
-	_stage.visible = true
+	_set_node_active(_flight, false)
+	_set_node_active(_stage, true)
 	_stage.reset()
 	var spawn := _stage.to_global(_stage.spawn)
-	_box.visible = true
+	_set_node_active(_box, true)
 	_box.global_transform = Transform3D(Basis.IDENTITY, spawn)
 	_box.look = Vector2.ZERO
 	_set_camera(_box.camera, _stage.env)
@@ -517,7 +538,7 @@ func _land(gen: int) -> void:
 	elf.pace = float(_t.pace)
 	elf.frozen = false
 	_set_camera(elf.camera, _stage.env)
-	_box.visible = false
+	_set_node_active(_box, false)
 	phase = &"moon"
 	_moon_t = 0.0
 	_ui.objective(_stage.visible_hint(), 0, int(_t.stamps))
@@ -595,7 +616,7 @@ func _depart(forced: bool) -> void:
 		return
 	_wrap.queue_free()
 	_wrap = null
-	_box.visible = true
+	_set_node_active(_box, true)
 	var seat := _stage.seat_position()
 	_ride = (Vector3(-0.6, 1.1, -0.8)).normalized() * float(_t.ride_speed)
 	_ride_t = 0.0
@@ -623,8 +644,8 @@ func _go_home(gen: int) -> void:
 	_ui.black(1.0, 0.3)
 	if not await _wait(gen, 0.35):
 		return
-	_stage.visible = false
-	_flight.visible = true
+	_set_node_active(_stage, false)
+	_set_node_active(_flight, true)
 	_clock = 0.0
 	_flight.reset(true)
 	_set_camera(_box.camera, _flight.env)
@@ -651,8 +672,8 @@ func _fall(gen: int) -> void:
 	_ui.black(1.0, 0.25)
 	if not await _wait(gen, 0.3):
 		return
-	_flight.visible = false
-	_box.visible = false
+	_set_node_active(_flight, false)
+	_set_node_active(_box, false)
 	var elf := main.elf
 	var hatch := Room.BELT + Vector3(-Conveyor.LENGTH / 2.0 + 0.2, 2.5, 0)
 	elf.global_position = hatch
@@ -726,12 +747,9 @@ func _restore(at_home: bool) -> void:
 	main.magic.process_mode = Node.PROCESS_MODE_INHERIT
 	main.sound.muffle(main.hud.popup.visible and main.hud.popup.event.get("id", "") != "wellness")
 	_ui.clear()
-	for n: Node3D in [_box, _flight, _stage]:
-		if n != null:
-			n.visible = false
+	_hide_sets()
 	if _box != null:
-		_box.forced = false
-		_box.want = false
+		_box.reset()
 	phase = &""
 	active = false
 	_saved = {}

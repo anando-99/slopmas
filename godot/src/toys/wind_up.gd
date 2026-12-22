@@ -13,6 +13,12 @@ var rng := RandomNumberGenerator.new()
 var _t: Dictionary
 var _g: Dictionary                 ## data.tuning.gifts.toys
 var _hop := 0.0
+var _active: Array[Part] = []
+
+
+func _track(p: Part) -> void:
+	if not _active.has(p):
+		_active.append(p)
 
 
 func setup(d: GameData, ev: Events) -> void:
@@ -27,6 +33,7 @@ func wind(p: Part) -> void:
 	if p.toy == "" or p.is_present() or p.crank_left > 0.0:
 		return
 	p.crank_left = _t.crank_time
+	_track(p)
 	events.tell(&"wound", p.global_position, {"part": p})
 
 
@@ -74,6 +81,7 @@ func _start(p: Part) -> void:
 			p.plan = {"eaten": [] as Array[String]}
 			p.axis_lock_angular_x = true       # a flat disc stays flat
 			p.axis_lock_angular_z = true
+	_track(p)
 	events.tell(&"alive", p.global_position, {"part": p})
 
 
@@ -83,11 +91,24 @@ func _fizzle(p: Part, why: String) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _active.is_empty():
+		return
 	_hop += delta
 	var hop_now := _hop >= float(_t.hop_every)
 	if hop_now:
 		_hop = 0.0
-	for p: Part in get_tree().get_nodes_in_group(&"parts"):
+	var i := _active.size() - 1
+	while i >= 0:
+		var p := _active[i]
+		if not is_instance_valid(p) or p.is_queued_for_deletion():
+			_active.remove_at(i)
+			i -= 1
+			continue
+		if p.crank_left <= 0.0 and not p.is_running():
+			_active.remove_at(i)
+			i -= 1
+			continue
+		i -= 1
 		if p.crank_left > 0.0:
 			p.crank_left -= delta
 			if p.crank_left <= 0.0:

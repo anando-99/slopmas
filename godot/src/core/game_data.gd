@@ -9,6 +9,7 @@ var tuning: Dictionary
 var parts: Dictionary
 var toys: Dictionary
 var memos: Array
+var _recipes := {}
 
 
 static func load_all() -> GameData:
@@ -62,9 +63,12 @@ func toy_of_base(part_id: String) -> String:
 
 ## How many of each part a finished toy has, base included.
 func recipe(toy_id: String) -> Dictionary:
+	if _recipes.has(toy_id):
+		return _recipes[toy_id] as Dictionary
 	var need := {toys[toy_id].base: 1}
 	for s: Dictionary in toys[toy_id].sockets:
 		need[s.part] = int(need.get(s.part, 0)) + 1
+	_recipes[toy_id] = need
 	return need
 
 

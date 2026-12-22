@@ -41,6 +41,21 @@ func _init() -> void:
 	add_child(_mouth)
 
 
+const PREWARM := [
+	"santa_snore", "santa_creak", "power_down", "santa_step", "santa_step_2", "santa_dust",
+	"santa_roar", "santa_crash", "santa_grunt", "santa_lift", "music_santa_wind", "santa_whoosh",
+	"santa_hohoho", "music_santa_cell", "santa_bars", "santa_keys", "santa_drip", "santa_chains",
+	"santa_thud", "santa_slot", "santa_crunch_0", "santa_crunch_1", "santa_crunch_2",
+]
+
+
+func prewarm() -> void:
+	for n: String in PREWARM:
+		stream(n)
+	for i in SYLLABLES:
+		stream("gib_%d" % i)
+
+
 func stream(n: String) -> AudioStream:
 	if not _cache.has(n):
 		var path := DIR + n + ".wav"

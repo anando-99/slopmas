@@ -78,9 +78,17 @@ func setup(m: Main, vid: String, hud: VillainUi, d: VillainDoor) -> void:
 	_build()
 
 
+static var _scenes := {}
+
+
 ## The model with every material swapped for a toon one, glowing where the name says _glow.
 static func load_model(file: String) -> Node3D:
-	var n: Node3D = (load(MODELS % file) as PackedScene).instantiate()
+	var path := MODELS % file
+	var scene := _scenes.get(path) as PackedScene
+	if scene == null:
+		scene = load(path) as PackedScene
+		_scenes[path] = scene
+	var n: Node3D = scene.instantiate()
 	for mi in n.find_children("*", "MeshInstance3D", true, false):
 		var mesh := (mi as MeshInstance3D).mesh
 		for s in mesh.get_surface_count():

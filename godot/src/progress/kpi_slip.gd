@@ -15,7 +15,7 @@ var _rows: VBoxContainer
 var _kit: Label
 var _bonus: Control
 var _bonus_text: Label
-var _shown := {}                   ## KPI id -> row
+var _shown := {}                   ## KPI id -> {row, fill, track, num, box, text}
 var _ghosts: Array[Array] = []     ## [row, seconds left]
 var _tick := 0.0
 var _last_kit := ""
@@ -91,26 +91,30 @@ func refresh() -> void:
 	for s: Dictionary in _kpis.active:
 		live.append(s.id)
 		if not _shown.has(s.id):
-			var row := _row(s)
+			var entry: Dictionary = _row(s)
+			var row: Control = entry.row
 			_rows.add_child(row)
-			_shown[s.id] = row
+			_shown[s.id] = entry
 			if not _main.data.tuning.fx.reduced_motion:           # not a slide: the container owns where a row sits
 				row.modulate.a = 0.0
 				row.create_tween().tween_property(row, "modulate:a", 1.0, 0.3)
 				Ui.pop(row, 0.9, 0.3)
 	for id: String in _shown.keys():
 		if not live.has(id):
-			var row: Control = _shown[id]
+			var entry: Dictionary = _shown[id]
+			var row: Control = entry.row
 			_shown.erase(id)
 			if row.has_meta(&"done"):
 				_ghosts.append([row, GHOST])
 			else:
 				row.queue_free()
-	_head.text = tr("PG_KS_HEAD") if _kpis.finished < int(_main.data.tuning.progress.kpi.slots) else tr("PG_KS_OT")
+	var head_text := tr("PG_KS_HEAD") if _kpis.finished < int(_main.data.tuning.progress.kpi.slots) else tr("PG_KS_OT")
+	if _head.text != head_text:
+		_head.text = head_text
 	_update()
 
 
-func _row(s: Dictionary) -> Control:
+func _row(s: Dictionary) -> Dictionary:
 	var d: Dictionary = s.def
 	var row := PanelContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -155,38 +159,47 @@ func _row(s: Dictionary) -> Control:
 	num.custom_minimum_size.x = 64
 	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	h.add_child(num)
-	return row
+	return {"row": row, "fill": fill, "track": track, "num": num, "box": box, "text": l}
 
 
 func _update() -> void:
 	if _kpis == null:
 		return
 	for s: Dictionary in _kpis.active:
-		var row: Control = _shown.get(s.id)
-		if row == null:
+		var found: Variant = _shown.get(s.id)
+		if found == null:
 			continue
-		var fill := row.find_child("Fill", true, false) as ColorRect
-		var track := row.find_child("Track", true, false) as ColorRect
+		var entry: Dictionary = found
+		var fill: ColorRect = entry.fill
+		var track: ColorRect = entry.track
+		var num: Label = entry.num
 		fill.size.x = track.size.x * _kpis.part(s)
-		(row.find_child("Num", true, false) as Label).text = _kpis.progress_text(s)
+		var pt := _kpis.progress_text(s)
+		if num.text != pt:
+			num.text = pt
 	var slots := int(_main.data.tuning.progress.kpi.slots)
-	_count.text = "%d/%d" % [mini(_kpis.finished, slots), slots] if _kpis.finished < slots else "%d" % _kpis.finished
+	var ct := "%d/%d" % [mini(_kpis.finished, slots), slots] if _kpis.finished < slots else "%d" % _kpis.finished
+	if _count.text != ct:
+		_count.text = ct
 	var kit := ""
 	if _progress.perks.left.slippers > 0 or _progress.perks.left.pen > 0 or _progress.perks.intern.max_trips > 0:
 		kit = tr("PG_KS_KIT").format({"a": _progress.perks.left.slippers, "b": _progress.perks.left.pen, "c": maxi(0, _progress.perks.intern.max_trips - _progress.perks.intern.trips)})
 	if kit != _last_kit:
 		_last_kit = kit
-		_kit.text = kit
+		if _kit.text != kit:
+			_kit.text = kit
 	_kit.visible = kit != ""
 
 
 ## A tick, a stamp slammed on the row, the money flying off it.
 func stamp(s: Dictionary, pay: int) -> void:
-	var row: Control = _shown.get(s.id)
-	if row == null:
+	var found: Variant = _shown.get(s.id)
+	if found == null:
 		return
+	var entry: Dictionary = found
+	var row: Control = entry.row
 	row.set_meta(&"done", true)
-	var box := row.find_child("Box", true, false) as Control
+	var box: Control = entry.box
 	box.set_meta(&"on", true)
 	box.queue_redraw()
 	var stamp_c := Desk.stamp(tr("PG_KS_DONE"), 34, Desk.STAMP_GREEN, -0.18)
@@ -197,8 +210,11 @@ func stamp(s: Dictionary, pay: int) -> void:
 	stamp_c.reset_size()
 	stamp_c.position = Vector2(row.size.x - stamp_c.size.x - 70.0, 4.0)
 	Desk.slam(stamp_c, bool(_main.data.tuning.fx.reduced_motion), 0.14)
-	(row.find_child("Text", true, false) as Label).add_theme_color_override(&"font_color", Color("5b5368"))
-	(row.find_child("Num", true, false) as Label).text = tr("PG_KS_REWARD").format({"n": pay})
+	(entry.text as Label).add_theme_color_override(&"font_color", Color("5b5368"))
+	var num: Label = entry.num
+	var rew := tr("PG_KS_REWARD").format({"n": pay})
+	if num.text != rew:
+		num.text = rew
 	_main.events.message.emit(tr("PG_KS_MSG").format({"text": tr("PG_K_" + String(s.id)).format({"n": int(s.def.get("shown_n", s.n))}), "n": pay}), 2.2)
 	if not _main.data.tuning.fx.reduced_motion:
 		Ui.pop(_root, 1.04, 0.25)
@@ -221,12 +237,16 @@ func bonus(n: int) -> void:
 func _process(delta: float) -> void:
 	if _kpis == null:
 		return
-	for g in _ghosts.duplicate():
-		g[1] -= delta
-		if g[1] <= 0.0:
-			_ghosts.erase(g)
-			if is_instance_valid(g[0]):
-				(g[0] as Control).queue_free()
+	if not _ghosts.is_empty():
+		for i in range(_ghosts.size() - 1, -1, -1):
+			var g: Array = _ghosts[i]
+			var left := float(g[1]) - delta
+			g[1] = left
+			if left <= 0.0:
+				var c: Variant = g[0]
+				_ghosts.remove_at(i)
+				if is_instance_valid(c):
+					(c as Control).queue_free()
 	_tick -= delta
 	if _tick <= 0.0:
 		_tick = 0.2

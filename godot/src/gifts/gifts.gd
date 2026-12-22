@@ -46,11 +46,15 @@ var _shake_px := 0.0
 var _last_dir := 0.0
 var _latch_t := 0.0
 var _chew := 0.0
+var _personality_keys: Array = []
+
+static var _pool_counts := {}
 
 
 func setup(m: Main) -> void:
 	main = m
 	_g = m.data.tuning.gifts
+	_personality_keys = _g.personalities.keys()
 	_rng = m.rng
 	var w := m.wind_up
 	w.factory = m.factory
@@ -151,8 +155,7 @@ func soul_of(p: Part) -> GiftSoul:
 
 
 func _make(p: Part) -> GiftSoul:
-	var kinds: Array = _g.personalities.keys()
-	var s := GiftSoul.new(p, kinds[_rng.randi_range(0, kinds.size() - 1)])
+	var s := GiftSoul.new(p, _personality_keys[_rng.randi_range(0, _personality_keys.size() - 1)])
 	s.bites = _rng.randf() < float(_g.personalities[s.kind].bites)
 	_souls[p] = s
 	return s
@@ -200,16 +203,19 @@ func _bubble(line: String, kind: String, who: Node3D, offset: Vector3) -> GiftBu
 ## A random line from GIFT_<KIND>_<WHAT>_1.. that isn't the one it said last.
 func _line(kind: String, what: String) -> String:
 	var pool := "GIFT_%s_%s" % [kind.to_upper(), what]
-	var options: Array[String] = []
-	var i := 1
-	while tr("%s_%d" % [pool, i]) != "%s_%d" % [pool, i]:
-		options.append("%s_%d" % [pool, i])
-		i += 1
-	if options.is_empty():
+	var count: int = _pool_counts.get(pool, -1)
+	if count < 0:
+		count = 0
+		while tr("%s_%d" % [pool, count + 1]) != "%s_%d" % [pool, count + 1]:
+			count += 1
+		_pool_counts[pool] = count
+	if count <= 0:
 		return ""
-	if options.size() > 1:
-		options.erase(_last_lines.get(pool, ""))
-	var pick := options[_rng.randi_range(0, options.size() - 1)]
+	var last: String = _last_lines.get(pool, "")
+	var pick_idx := _rng.randi_range(1, count)
+	if count > 1 and "%s_%d" % [pool, pick_idx] == last:
+		pick_idx = (pick_idx % count) + 1
+	var pick := "%s_%d" % [pool, pick_idx]
 	_last_lines[pool] = pick
 	return tr(pick)
 
@@ -297,13 +303,14 @@ func _physics_process(delta: float) -> void:
 	_clock += delta
 	if not _working():
 		return
-	for p: Variant in _souls.keys():
-		var s: GiftSoul = _souls[p]
-		if not s.valid():
-			if latched != s:
-				_souls.erase(p)
-			continue
-		_tick_soul(s, delta)
+	if not _souls.is_empty():
+		for p: Variant in _souls.keys():
+			var s: GiftSoul = _souls[p]
+			if not s.valid():
+				if latched != s:
+					_souls.erase(p)
+				continue
+			_tick_soul(s, delta)
 	_chatter(delta)
 	_gang(delta)
 	if latched != null:
@@ -687,16 +694,24 @@ func _chatter(delta: float) -> void:
 			elif not s.told.has("chute") and held.global_position.distance_to(main.room.chute_mouth) < float(t.chute_near):
 				s.told["chute"] = true
 				_speak(s, "CHUTE", true)
+	if _souls.size() < 2:
+		return
 	var souls: Array[GiftSoul] = []
 	for s: GiftSoul in _souls.values():
 		if s.valid() and s.mood != GiftSoul.Mood.ATTACK and not s.part.covered:
 			souls.append(s)
+	var near_sq := float(t.near) * float(t.near)
+	var argue_gap := float(t.argue_gap)
 	for i in souls.size():
+		var a := souls[i]
+		var pa := a.part.global_position
+		var id_a := a.part.get_instance_id()
 		for j in range(i + 1, souls.size()):
-			var a := souls[i]
 			var b := souls[j]
-			var key := "%d_%d" % [a.part.get_instance_id(), b.part.get_instance_id()]
-			if a.part.global_position.distance_to(b.part.global_position) < float(t.near) and _clock - float(_argued.get(key, -99.0)) > float(t.argue_gap):
+			if pa.distance_squared_to(b.part.global_position) >= near_sq:
+				continue
+			var key: int = (id_a << 32) ^ b.part.get_instance_id()
+			if _clock - float(_argued.get(key, -99.0)) > argue_gap:
 				_argued[key] = _clock
 				if _speak(a, "NEAR", true):
 					var ws: WeakRef = weakref(self)

@@ -16,6 +16,7 @@ var _wait: Array[Dictionary] = []  ## {left, pool}
 var _idle := 3.0
 var _viewers := 12.0
 var _crowd := 12.0
+var _last_viewers := -1
 var _count: Label
 var _pin: PanelContainer
 var _pin_text: Label
@@ -95,7 +96,12 @@ func _process(delta: float) -> void:
 	visible = on
 	_viewers = lerpf(_viewers, _crowd, 1.0 - exp(-1.5 * delta))
 	_crowd = lerpf(_crowd, 12.0, 0.01 * delta)
-	_count.text = tr("UI_WATCHING").format({"n": _commas(int(_viewers))})
+	var v_int := int(_viewers)
+	if v_int != _last_viewers:
+		_last_viewers = v_int
+		var s := tr("UI_WATCHING").format({"n": _commas(v_int)})
+		if _count.text != s:
+			_count.text = s
 	_idle -= delta
 	if _idle <= 0.0:
 		_idle = _rng.randf_range(4.0, 8.0)
@@ -107,11 +113,15 @@ func _process(delta: float) -> void:
 	if _pin_next <= 0.0:
 		_pin_next = _rng.randf_range(45.0, 80.0)
 		pin()
-	for w in _wait.duplicate():
-		w.left -= delta
-		if w.left <= 0.0:
-			_wait.erase(w)
-			_post(line.call(w.pool))
+	if not _wait.is_empty():
+		for i in range(_wait.size() - 1, -1, -1):
+			var w: Dictionary = _wait[i]
+			var left := float(w.left) - delta
+			w.left = left
+			if left <= 0.0:
+				var pool := String(w.pool)
+				_wait.remove_at(i)
+				_post(line.call(pool))
 
 
 static func _commas(n: int) -> String:

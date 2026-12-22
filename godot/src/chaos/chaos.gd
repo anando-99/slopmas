@@ -117,16 +117,18 @@ func by_id(id: String) -> Dictionary:
 
 func _physics_process(delta: float) -> void:
 	_clock += delta
-	for c in _coming.duplicate():
-		c.left -= delta
-		if c.left <= 0.0:
-			_coming.erase(c)
+	for i in range(_coming.size() - 1, -1, -1):
+		var c: Dictionary = _coming[i]
+		c.left = float(c.left) - delta
+		if float(c.left) <= 0.0:
+			_coming.remove_at(i)
 			_begin(c.event)
-	for id: String in _active.keys():
-		_active[id] -= delta
-		if _active[id] <= 0.0:
-			_active.erase(id)
-			_end(id)
+	if not _active.is_empty():
+		for id: String in _active.keys():
+			_active[id] = float(_active[id]) - delta
+			if float(_active[id]) <= 0.0:
+				_active.erase(id)
+				_end(id)
 	if is_on("ducks"):
 		_ducks -= delta
 		if _ducks <= 0.0 and _conveyor.loose_parts() < 60:

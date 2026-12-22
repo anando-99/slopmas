@@ -40,6 +40,8 @@ const RIBBON := 0.07
 
 static var _shader: Shader
 static var _mats := {}
+static var _pool_counts := {}
+static var _bow_ring: TorusMesh
 
 
 static func count() -> int:
@@ -69,9 +71,15 @@ static func tag_text(rng: RandomNumberGenerator) -> String:
 
 
 static func _pick(pool: String, rng: RandomNumberGenerator) -> String:
-	var n := 0
-	while TranslationServer.translate("%s_%d" % [pool, n + 1]) != "%s_%d" % [pool, n + 1]:
-		n += 1
+	var key := "%s_%s" % [TranslationServer.get_locale(), pool]
+	var n: int
+	if _pool_counts.has(key):
+		n = int(_pool_counts[key])
+	else:
+		n = 0
+		while TranslationServer.translate("%s_%d" % [pool, n + 1]) != "%s_%d" % [pool, n + 1]:
+			n += 1
+		_pool_counts[key] = n
 	return TranslationServer.translate("%s_%d" % [pool, rng.randi_range(1, maxi(n, 1))]) if n > 0 else ""
 
 
@@ -82,7 +90,7 @@ static func dress(look: Node3D, box: AABB, design: int, tag: String) -> void:
 	var c := box.get_center()
 	var h := box.size / 2.0
 	var w := clampf(minf(box.size.x, box.size.z) * 0.16, 0.05, 0.1)
-	var cube := BoxMesh.new()
+	var cube := Toon.unit_box()
 	var up := 0.024
 	Toon.blob(look, cube, Vector3(box.size.x + 0.05, 0.016, w), c + Vector3(0, h.y + up, 0), ribbon)
 	Toon.blob(look, cube, Vector3(w, 0.02, box.size.z + 0.05), c + Vector3(0, h.y + up + 0.004, 0), ribbon)
@@ -92,10 +100,12 @@ static func dress(look: Node3D, box: AABB, design: int, tag: String) -> void:
 	var k := clampf(minf(box.size.x, box.size.z) * 1.1, 0.45, 1.3)
 	var at := c + Vector3(0, h.y + up + 0.015, 0)      # the bow's pieces are direct children of the look, so the gold highlight finds them
 	var bow_color := Color(d[5])
-	var ring := TorusMesh.new()
-	ring.inner_radius = 0.03
-	ring.outer_radius = 0.07
-	var ball := SphereMesh.new()
+	if _bow_ring == null:
+		_bow_ring = TorusMesh.new()
+		_bow_ring.inner_radius = 0.03
+		_bow_ring.outer_radius = 0.07
+	var ring := _bow_ring
+	var ball := Toon.unit_sphere()
 	for s: float in [-1.0, 1.0]:
 		var loop := Toon.blob(look, ring, Vector3(k, k, k * 0.55), at + Vector3(s * 0.085 * k, 0.05 * k, 0), bow_color)
 		loop.rotation = Vector3(PI / 2.0, 0, s * 0.45)

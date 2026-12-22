@@ -112,9 +112,10 @@ func _dress(id: String) -> void:
 	_foot_box.add_theme_stylebox_override(&"panel", Ui.box(Color(look.foot), 8, 4, 10))
 	_text.custom_minimum_size.y = 74.0 if id == "survey" else 0.0
 	var t := _k("TITLE")
+	_art.queue_redraw()
 	_title.add_theme_font_size_override(&"font_size", clampi(int(1.7 * w / maxf(t.length(), 1.0)), 32, 56))
-	_title.text = t
-	_text.text = _k("TEXT")
+	_set_text(_title, t)
+	_set_text(_text, _k("TEXT"))
 	match id:
 		"ad":
 			_art.texts = {"badge": _k("BADGE"), "fine": _k("FINE"), "ticker": _k("TICKER"), "hey": _k("HEY")}
@@ -214,6 +215,11 @@ func _process(delta: float) -> void:
 		close()
 
 
+static func _set_text(l: Label, s: String) -> void:
+	if l.text != s:
+		l.text = s
+
+
 func _show() -> void:
 	_art.age = _age
 	_art.presses = _presses
@@ -221,33 +227,33 @@ func _show() -> void:
 		"ad":                      # the countdown gets to 1, thinks about it, and starts again at 3
 			var n := ceili(float(event.after) / 2.0 - _age) if _age < float(event.after) / 2.0 else ceili(float(event.after) - _age)
 			var ready := _age >= float(event.after)
-			_foot.text = _k("WAIT").format({"n": n}) if not ready else _k("SKIP")
+			_set_text(_foot, _k("WAIT").format({"n": n}) if not ready else _k("SKIP"))
 			_bar.value = 100.0 * _age / float(event.seconds)
 			if ready != _ready_look:
 				_ready_look = ready
 				_foot_box.add_theme_stylebox_override(&"panel", Ui.box(Ui.GOOD if ready else Color(LOOK.ad.foot), 8, 4, 10))
 		"cookies":
-			_foot.text = _k(str(mini(_presses + 1, 3)))
+			_set_text(_foot, _k(str(mini(_presses + 1, 3))))
 			_art.frac = clampf(_age / float(event.seconds) + _presses * 0.12, 0.0, 1.0)
 		"update":
 			_bar.value = minf(99.0, _age * 60.0 - _presses * 8.0)
-			_foot.text = _k("FOOT").format({"n": int(_bar.value)})
+			_set_text(_foot, _k("FOOT").format({"n": int(_bar.value)}))
 			_art.frac = _age / float(event.seconds)
 			_art.texts.eta = tr("PP_update_ETA_%d" % clampi(1 + int(_art.frac * 5.0), 1, 5))
 		"captcha":
-			_foot.text = _k("FOOT").format({"n": _presses, "of": int(event.presses)})
+			_set_text(_foot, _k("FOOT").format({"n": _presses, "of": int(event.presses)}))
 		"reply_all":
-			_foot.text = _k("FOOT").format({"n": _mails.size()})
+			_set_text(_foot, _k("FOOT").format({"n": _mails.size()}))
 			_art.count = _mails.size()
 		"tos":
 			_bar.value = 100.0 * _presses / float(event.presses)
-			_foot.text = _k("FOOT").format({"n": 1 + _presses * 187, "of": 4096})
+			_set_text(_foot, _k("FOOT").format({"n": 1 + _presses * 187, "of": 4096}))
 		"survey":
-			_text.text = _k("Q_%d" % (1 + mini(_presses, 2))).split("\n")[0]
-			_foot.text = _k("FOOT").format({"n": mini(_presses + 1, int(event.presses)), "of": int(event.presses)})
+			_set_text(_text, _k("Q_%d" % (1 + mini(_presses, 2))).split("\n")[0])
+			_set_text(_foot, _k("FOOT").format({"n": mini(_presses + 1, int(event.presses)), "of": int(event.presses)}))
 		"wellness":
 			_bar.value = 50.0 + 50.0 * sin(_age * 1.6 - 1.5)
-			_foot.text = _k("IN") if cos(_age * 1.6 - 1.5) > 0.0 else _k("OUT")
+			_set_text(_foot, _k("IN") if cos(_age * 1.6 - 1.5) > 0.0 else _k("OUT"))
 
 
 # ---------------------------------------------------------------- reply-all storm

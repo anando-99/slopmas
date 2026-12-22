@@ -66,10 +66,8 @@ func build() -> void:
 	for s: float in [-1.0, 1.0]:
 		Toon.blob(_peek, SphereMesh.new(), Vector3(0.09, 0.07, 0.07), Vector3(0.0, 2.0, 0.5 + s * 0.16), Color("ffd21a"), 2.0)
 		Toon.blob(_peek, SphereMesh.new(), Vector3(0.025, 0.05, 0.02), Vector3(0.07, 2.0, 0.5 + s * 0.16), Color("120808"))
-		var horn := Toon.blob(_peek, CylinderMesh.new(), Vector3(0.05, 0.3, 0.05), Vector3(0.0, 2.45, 0.5 + s * 0.34), Color("ece1c4"))
+		var horn := Toon.blob(_peek, Toon.unit_cone(), Vector3(0.05, 0.3, 0.05), Vector3(0.0, 2.45, 0.5 + s * 0.34), Color("ece1c4"))
 		horn.rotation.x = s * -0.35
-		var cone := horn.mesh as CylinderMesh
-		cone.top_radius = 0.0
 
 
 func _block(size: Vector3, at: Vector3, color: Color, shadow := true) -> void:

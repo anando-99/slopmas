@@ -18,6 +18,12 @@ var _steam: CPUParticles3D
 var _time := 0.0
 var _moving := 0.0
 
+static var _ball: SphereMesh
+static var _cube: BoxMesh
+static var _tube: CylinderMesh
+static var _puff: SphereMesh
+static var _steam_mat: StandardMaterial3D
+
 
 ## Build it for a present. The box is the present's own collision box.
 static func make(p: Part) -> GiftFace:
@@ -30,42 +36,56 @@ static func make(p: Part) -> GiftFace:
 
 
 func _build() -> void:
+	if _ball == null:
+		_ball = SphereMesh.new()
+	if _cube == null:
+		_cube = BoxMesh.new()
+	if _tube == null:
+		_tube = CylinderMesh.new()
+	if _steam_mat == null:
+		_steam_mat = StandardMaterial3D.new()
+		_steam_mat.albedo_color = Color(1, 1, 1, 0.75)
+		_steam_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_steam_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		_steam_mat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA      # a puff in your eye must not fill the screen
+		_steam_mat.distance_fade_min_distance = 0.7
+		_steam_mat.distance_fade_max_distance = 1.5
+	if _puff == null:
+		_puff = SphereMesh.new()
+		_puff.radius = 0.03
+		_puff.height = 0.06
+		_puff.material = _steam_mat
 	position = _box.get_center()
 	_face = Node3D.new()
 	add_child(_face)
 	_face.visible = false
-	var ball := SphereMesh.new()
 	for s: float in [-1.0, 1.0]:
-		Toon.blob(_face, ball, Vector3(0.14, 0.15, 0.06), Vector3(s * 0.12, 0.08, 0), Color.WHITE)
-		var pupil := Toon.blob(_face, ball, Vector3(0.06, 0.07, 0.05), Vector3(s * 0.12, 0.08, 0.03), Color("141414"))
+		Toon.blob(_face, _ball, Vector3(0.14, 0.15, 0.06), Vector3(s * 0.12, 0.08, 0), Color.WHITE)
+		var pupil := Toon.blob(_face, _ball, Vector3(0.06, 0.07, 0.05), Vector3(s * 0.12, 0.08, 0.03), Color("141414"))
 		pupil.set_meta(&"rest", pupil.position)
 		_pupils.append(pupil)
-		var brow := Toon.blob(_face, BoxMesh.new(), Vector3(0.16, 0.035, 0.03), Vector3(s * 0.12, 0.2, 0.02), Color("1a1018"))
+		var brow := Toon.blob(_face, _cube, Vector3(0.16, 0.035, 0.03), Vector3(s * 0.12, 0.2, 0.02), Color("1a1018"))
 		brow.rotation.z = s * 0.45       # inner ends down: angry, not worried
-	_mouth = Toon.blob(_face, ball, Vector3(0.3, 0.1, 0.06), Vector3(0, -0.1, 0), Color("3a0a14"))
-	Toon.blob(_mouth, BoxMesh.new(), Vector3(0.7, 0.25, 0.5), Vector3(0, 0.35, 0.5), Color("fdf6dc"))
+	_mouth = Toon.blob(_face, _ball, Vector3(0.3, 0.1, 0.06), Vector3(0, -0.1, 0), Color("3a0a14"))
+	Toon.blob(_mouth, _cube, Vector3(0.7, 0.25, 0.5), Vector3(0, 0.35, 0.5), Color("fdf6dc"))
 	_limbs = Node3D.new()
 	add_child(_limbs)
 	_limbs.visible = false
-	var tube := CylinderMesh.new()
 	for s: float in [-1.0, 1.0]:
 		var leg := Node3D.new()
 		leg.position = Vector3(s * _box.size.x * 0.25, -_box.size.y / 2.0 + 0.02, 0)
 		_limbs.add_child(leg)
-		Toon.blob(leg, tube, Vector3(0.07, 0.14, 0.07), Vector3(0, -0.06, 0), Color("fdf6dc"))
-		Toon.blob(leg, ball, Vector3(0.1, 0.06, 0.15), Vector3(0, -0.13, 0.03), Color("c8232c"))
+		Toon.blob(leg, _tube, Vector3(0.07, 0.14, 0.07), Vector3(0, -0.06, 0), Color("fdf6dc"))
+		Toon.blob(leg, _ball, Vector3(0.1, 0.06, 0.15), Vector3(0, -0.13, 0.03), Color("c8232c"))
 		_legs.append(leg)
 		var fist := Node3D.new()
 		fist.position = Vector3(s * (_box.size.x / 2.0 + 0.02), 0, 0)
 		_limbs.add_child(fist)
-		Toon.blob(fist, tube, Vector3(0.05, 0.14, 0.05), Vector3(s * 0.06, 0, 0.0), Color("fdf6dc")).rotation.z = PI / 2.0
-		Toon.blob(fist, ball, Vector3(0.11, 0.11, 0.11), Vector3(s * 0.14, 0, 0.0), Color("f2bd9c"))
+		Toon.blob(fist, _tube, Vector3(0.05, 0.14, 0.05), Vector3(s * 0.06, 0, 0.0), Color("fdf6dc")).rotation.z = PI / 2.0
+		Toon.blob(fist, _ball, Vector3(0.11, 0.11, 0.11), Vector3(s * 0.14, 0, 0.0), Color("f2bd9c"))
 		_fists.append(fist)
 	_steam = CPUParticles3D.new()
-	var puff := SphereMesh.new()
-	puff.radius = 0.03
-	puff.height = 0.06
-	_steam.mesh = puff
+	_steam.mesh = _puff
 	_steam.amount = 10
 	_steam.lifetime = 1.1
 	_steam.direction = Vector3.UP
@@ -75,18 +95,11 @@ func _build() -> void:
 	_steam.gravity = Vector3(0, 0.3, 0)
 	_steam.scale_amount_min = 0.5
 	_steam.scale_amount_max = 1.2
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(1, 1, 1, 0.75)
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA      # a puff in your eye must not fill the screen
-	mat.distance_fade_min_distance = 0.7
-	mat.distance_fade_max_distance = 1.5
-	puff.material = mat
 	_steam.emitting = false
 	_steam.position = Vector3(0, _box.size.y / 2.0 + 0.15, 0)
 	add_child(_steam)
 	_layout()
+	set_process(false)
 
 
 ## Face on the side of the box that looks most at `dir` (world), in quarter turns.
@@ -127,6 +140,7 @@ func set_stage(n: int) -> void:
 	_face.visible = n >= 2
 	_limbs.visible = n >= 3
 	_steam.emitting = n >= 2
+	set_process(n >= 2)
 	if n >= 2:
 		_pop(_face)
 	if n >= 3:
@@ -149,7 +163,9 @@ func moving(secs: float) -> void:
 
 ## A complaint form, held up in front of a present that came back out of the chute.
 func hold_form(text: String) -> void:
-	var sheet := Toon.blob(self, BoxMesh.new(), Vector3(0.3, 0.4, 0.008), Vector3(0, _box.size.y / 2.0 + 0.3, _box.size.z / 2.0), Color("fbfbf2"))
+	if _cube == null:
+		_cube = BoxMesh.new()
+	var sheet := Toon.blob(self, _cube, Vector3(0.3, 0.4, 0.008), Vector3(0, _box.size.y / 2.0 + 0.3, _box.size.z / 2.0), Color("fbfbf2"))
 	sheet.rotation.x = -0.15
 	var l := Label3D.new()
 	l.text = text

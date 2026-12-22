@@ -11,6 +11,8 @@ var _coins := 0
 var _things: Array[Dictionary] = []    ## {lane, z from 1 (far) to 0 (here), kind}
 var _next := 0.0
 var _rng := RandomNumberGenerator.new()
+var _road_poly := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
+var _hat_poly := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
 
 
 ## The picture is drawn once and shown on the wall and in the corner.
@@ -33,13 +35,15 @@ func _process(delta: float) -> void:
 		var gap := _rng.randi_range(-1, 1)
 		for lane in [-1, 0, 1]:
 			_things.append({"lane": lane, "z": 1.0, "kind": "coin" if lane == gap else ("box" if _rng.randf() < 0.7 else "train")})
-	for t in _things.duplicate():
-		t.z -= delta * 0.62
-		if t.kind == "coin" and t.z < 0.34:
-			_want = t.lane
-		if t.z <= 0.04:
+	for i in range(_things.size() - 1, -1, -1):
+		var t: Dictionary = _things[i]
+		var z := float(t.z) - delta * 0.62
+		t.z = z
+		if t.kind == "coin" and z < 0.34:
+			_want = int(t.lane)
+		if z <= 0.04:
 			_coins += int(t.kind == "coin")
-			_things.erase(t)
+			_things.remove_at(i)
 	_lane = move_toward(_lane, _want, delta * 7.0)
 	queue_redraw()
 
@@ -54,7 +58,11 @@ func _draw() -> void:
 	draw_circle(Vector2(215, 50), 26, Color("fff3a0"))
 	for i in 4:
 		draw_circle(Vector2(30 + i * 75, 165), 46, Color("eaf6ff"))
-	draw_colored_polygon([_at(-1.6, 1), _at(1.6, 1), _at(1.9, -0.1), _at(-1.9, -0.1)], Color("b98a5a"))
+	_road_poly[0] = _at(-1.6, 1)
+	_road_poly[1] = _at(1.6, 1)
+	_road_poly[2] = _at(1.9, -0.1)
+	_road_poly[3] = _at(-1.9, -0.1)
+	draw_colored_polygon(_road_poly, Color("b98a5a"))
 	draw_rect(Rect2(0, 350, SIZE.x, 50), Color("b98a5a"))
 	for i in 9:
 		var z := fmod(i / 9.0 - _time * 0.62 / 1.0 + 100.0, 1.0)
@@ -80,6 +88,9 @@ func _draw() -> void:
 		draw_circle(me + Vector2(side * 9, -2 + sin(_time * 22.0) * 6.0 * side), 7, Color("3a2415"))
 	draw_circle(me - Vector2(0, 26), 19, Color("3fae49"))
 	draw_circle(me - Vector2(0, 52), 14, Color("f6c9a0"))
-	draw_colored_polygon([me + Vector2(-15, -58), me + Vector2(15, -58), me + Vector2(8 * sin(_time * 9.0), -92)], Color("e0202e"))
+	_hat_poly[0] = me + Vector2(-15, -58)
+	_hat_poly[1] = me + Vector2(15, -58)
+	_hat_poly[2] = me + Vector2(8 * sin(_time * 9.0), -92)
+	draw_colored_polygon(_hat_poly, Color("e0202e"))
 	draw_string(Ui.BOLD, Vector2(12, 34), "%06d" % int(_time * 670.0), HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color.WHITE)
 	draw_string(Ui.BOLD, Vector2(12, 62), "x%d" % _coins, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("ffd21a"))

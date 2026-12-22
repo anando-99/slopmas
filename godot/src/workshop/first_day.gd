@@ -116,10 +116,41 @@ func next_target() -> Vector3:
 	var held := _main.magic.held
 	if _main.wrapping.toy != null:
 		return _top(_main.wrapping.toy)
-	var present := _best(func(p: Part) -> bool: return p.is_present())
+	var elf_pos := _main.elf.global_position
+	var present: Part = null
+	var present_d := INF
+	var done: Part = null
+	var done_d := INF
+	var started: Part = null
+	var started_d := INF
+	var base: Part = null
+	var base_d := INF
+	var best_loose := {}
+	var best_loose_d := {}
+	for p: Part in get_tree().get_nodes_in_group(&"parts"):
+		if p.hinged_to != null or p.is_queued_for_deletion():
+			continue
+		var d := -1.0 if p == held else p.global_position.distance_squared_to(elf_pos)
+		if p.is_present():
+			if d < present_d:
+				present_d = d
+				present = p
+		elif p.toy != "":
+			if d < base_d:
+				base_d = d
+				base = p
+			if p.global_position.z > -2.4 and d < started_d:
+				started_d = d
+				started = p
+			if d < done_d and _is_complete(p):
+				done_d = d
+				done = p
+		elif p.is_loose_part():
+			if d < float(best_loose_d.get(p.id, INF)):
+				best_loose_d[p.id] = d
+				best_loose[p.id] = p
 	if present != null:
 		return _main.room.chute_mouth + Vector3(0, 0.75, 0) if held == present else _top(present)
-	var done := _best(func(p: Part) -> bool: return p.toy != "" and not p.is_present() and (p.facts().missing as Dictionary).is_empty())
 	if done != null:
 		if held == done:
 			return Room.TABLE + Vector3(0, 0.5, 0)
@@ -127,9 +158,7 @@ func next_target() -> Vector3:
 		if absf(off.x) < Room.TABLE_SIZE.x / 2.0 and absf(off.z) < Room.TABLE_SIZE.y / 2.0:
 			return _main.room.roll.global_position + Vector3(0, 0.25, 0)
 		return _top(done)
-	var started := _best(func(p: Part) -> bool: return p.toy != "" and not p.is_present() and p.global_position.z > -2.4)
 	if started == null:
-		var base := _best(func(p: Part) -> bool: return p.toy != "")
 		if base == null:
 			return Vector3.INF
 		return Room.STAND + Vector3(0, 0.45, 0) if held == base else _top(base)
@@ -137,23 +166,24 @@ func next_target() -> Vector3:
 		for s: Node in started.get_children():
 			if s is Marker3D and s.is_in_group(&"free_sockets") and s.get_meta(&"part") == held.id:
 				return (s as Marker3D).global_position + Vector3(0, 0.15, 0)
-	var need: Dictionary = started.facts().missing
-	var part := _best(func(p: Part) -> bool: return p.is_loose_part() and need.has(p.id))
+	var recipe: Dictionary = _main.data.recipe(started.toy)
+	var part: Part = null
+	var part_d := INF
+	for pid: String in recipe:
+		if int(recipe[pid]) > int(started.kinds.get(pid, 0)) and best_loose.has(pid):
+			var ld := float(best_loose_d[pid])
+			if ld < part_d:
+				part_d = ld
+				part = best_loose[pid] as Part
 	return _top(part) if part != null and held != part else Vector3.INF
 
 
-## The nearest part that fits, the one in your hands first.
-func _best(fits: Callable) -> Part:
-	var best: Part = null
-	var best_d := INF
-	for p: Part in get_tree().get_nodes_in_group(&"parts"):
-		if p.hinged_to != null or p.is_queued_for_deletion() or not fits.call(p):
-			continue
-		var d := -1.0 if p == _main.magic.held else p.global_position.distance_to(_main.elf.global_position)
-		if d < best_d:
-			best = p
-			best_d = d
-	return best
+func _is_complete(p: Part) -> bool:
+	var recipe: Dictionary = _main.data.recipe(p.toy)
+	for pid: String in recipe:
+		if int(recipe[pid]) > int(p.kinds.get(pid, 0)):
+			return false
+	return true
 
 
 func _top(p: Part) -> Vector3:

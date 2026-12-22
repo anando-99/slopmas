@@ -3,6 +3,7 @@ extends Node3D
 ## Gretchen from HR, on a wall screen. Her mouth moves while her voice plays. Design: funny-sound.md, performance-review.md
 
 const CALM := Color("9fc2b4")
+const GRETCHEN_LAYER := 1 << 18
 
 var talking := false
 var _mouth: MeshInstance3D
@@ -17,7 +18,9 @@ var _screen: StandardMaterial3D
 
 func _ready() -> void:
 	Toon.blob(self, BoxMesh.new(), Vector3(1.9, 1.35, 0.12), Vector3(0, 0, -0.08), Color("3a3d42"))
-	_screen = Toon.blob(self, BoxMesh.new(), Vector3(1.7, 1.15, 0.02), Vector3(0, 0, -0.01), CALM, 0.35).material_override
+	var scr := Toon.blob(self, BoxMesh.new(), Vector3(1.7, 1.15, 0.02), Vector3(0, 0, -0.01), CALM, 0.35)
+	_screen = Toon.mat(CALM, 0.35, true)
+	scr.material_override = _screen
 	for x: float in [-0.55, 0.55]:
 		Toon.blob(self, BoxMesh.new(), Vector3(0.06, 1.0, 0.06), Vector3(x * 1.75, -0.1, -0.03), Color("d0202a"))
 	_face = Node3D.new()
@@ -45,6 +48,8 @@ func _ready() -> void:
 		Toon.blob(_shades, BoxMesh.new(), Vector3(0.06, 0.03, 0.01), Vector3(x - 0.05, 0.07, 0.232), Color.WHITE)
 	Toon.blob(_shades, BoxMesh.new(), Vector3(0.6, 0.03, 0.04), Vector3(0, 0.1, 0.21), Color("0c0c10"))
 	_shades.position.y = 1.5
+	for mi in find_children("*", "MeshInstance3D", true, false):
+		(mi as MeshInstance3D).layers = 1 | GRETCHEN_LAYER
 
 
 func cool() -> void:

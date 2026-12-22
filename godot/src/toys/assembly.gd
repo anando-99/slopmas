@@ -8,6 +8,7 @@ var events: Events
 var clock := 0.0
 var help := 1.0                    ## how forgiving snapping is; more on the first morning
 var _t: Dictionary
+var _touched: Array[Part] = []
 
 
 func setup(d: GameData, ev: Events) -> void:
@@ -18,25 +19,63 @@ func setup(d: GameData, ev: Events) -> void:
 
 func _physics_process(delta: float) -> void:
 	clock += delta
-	for s: Marker3D in get_tree().get_nodes_in_group(&"free_sockets"):
-		_try_socket(s)
+	var i := _touched.size() - 1
+	while i >= 0:
+		var p := _touched[i]
+		if not is_instance_valid(p) or p.is_queued_for_deletion() or p.touched_until < clock or not p.is_loose_part():
+			_touched.remove_at(i)
+		i -= 1
+	if _touched.is_empty():
+		return
+	var sockets := get_tree().get_nodes_in_group(&"free_sockets")
+	if sockets.is_empty():
+		return
+	for node: Node in sockets:
+		if is_instance_valid(node) and node.is_in_group(&"free_sockets"):
+			_try_socket_with(node as Marker3D, _touched)
 
 
 ## Mark a part as being handled: only such parts snap, so the belt can't build toys by itself.
 func touch(p: Part) -> void:
 	p.touched_until = clock + float(_t.touch_time)
+	if not _touched.has(p):
+		_touched.append(p)
 
 
 func _try_socket(s: Marker3D) -> void:
 	var toy := s.get_parent() as Part
 	if toy.covered or toy.is_present():
 		return
+	var snap_d := float(_t.snap_distance) * help
+	var snap_d_sq := snap_d * snap_d
+	var max_angle := deg_to_rad(float(_t.snap_angle) * minf(help, 1.5))
+	var part_id: String = s.get_meta(&"part")
+	var s_pos := s.global_position
 	for p: Part in get_tree().get_nodes_in_group(&"parts"):
-		if p.touched_until < clock or p.id != s.get_meta(&"part") or not p.is_loose_part():
+		if p.touched_until < clock or p.id != part_id or not p.is_loose_part():
 			continue
-		if p.global_position.distance_to(s.global_position) > float(_t.snap_distance) * help:
+		if p.global_position.distance_squared_to(s_pos) > snap_d_sq:
 			continue
-		if _angle_off(p, s) <= deg_to_rad(float(_t.snap_angle) * minf(help, 1.5)):
+		if _angle_off(p, s) <= max_angle:
+			_attach(toy, p, s)
+			return
+
+
+func _try_socket_with(s: Marker3D, candidates: Array[Part]) -> void:
+	var toy := s.get_parent() as Part
+	if toy.covered or toy.is_present():
+		return
+	var snap_d := float(_t.snap_distance) * help
+	var snap_d_sq := snap_d * snap_d
+	var max_angle := deg_to_rad(float(_t.snap_angle) * minf(help, 1.5))
+	var part_id: String = s.get_meta(&"part")
+	var s_pos := s.global_position
+	for p: Part in candidates:
+		if not is_instance_valid(p) or p.is_queued_for_deletion() or p.touched_until < clock or p.id != part_id or not p.is_loose_part():
+			continue
+		if p.global_position.distance_squared_to(s_pos) > snap_d_sq:
+			continue
+		if _angle_off(p, s) <= max_angle:
 			_attach(toy, p, s)
 			return
 
@@ -173,17 +212,39 @@ func _place_for(p: Part, best_d: float) -> Marker3D:
 	return best
 
 
-## Turn a floating part's wanted orientation towards the nearest socket it fits. Returns the new orientation.
-func assist(p: Part, wanted: Basis, delta: float) -> Basis:
+## Single-pass lookup for magnet, home toy, and orientation assist sockets while holding a loose part.
+func nearby_sockets(p: Part) -> Dictionary:
+	var out := {"magnet": null, "home": null, "assist": null}
 	if not p.is_loose_part():
-		return wanted
-	var best: Marker3D = null
-	var best_d: float = float(_t.assist_distance) * help
+		return out
+	var mag_d := float(_t.magnet) * help
+	var mag_d_sq := mag_d * mag_d
+	var home_d := float(_t.home_distance)
+	var home_d_sq := home_d * home_d
+	var ast_d := float(_t.assist_distance) * help
+	var ast_d_sq := ast_d * ast_d
+	var p_pos := p.global_position
+	var p_id := p.id
 	for s: Marker3D in get_tree().get_nodes_in_group(&"free_sockets"):
-		var d := p.global_position.distance_to(s.global_position)
-		if s.get_meta(&"part") == p.id and d < best_d:
-			best = s
-			best_d = d
+		if s.get_meta(&"part") != p_id:
+			continue
+		var d_sq := p_pos.distance_squared_to(s.global_position)
+		var toy := s.get_parent() as Part
+		if not toy.covered:
+			if d_sq < mag_d_sq:
+				mag_d_sq = d_sq
+				out["magnet"] = s
+			if d_sq < home_d_sq:
+				home_d_sq = d_sq
+				out["home"] = toy
+		if d_sq < ast_d_sq:
+			ast_d_sq = d_sq
+			out["assist"] = s
+	return out
+
+
+## Turn a floating part's wanted orientation towards a pre-found socket.
+func assist_socket(p: Part, best: Marker3D, wanted: Basis, delta: float) -> Basis:
 	if best == null:
 		return wanted
 	var from := wanted.y.normalized()
@@ -199,3 +260,22 @@ func assist(p: Part, wanted: Basis, delta: float) -> Basis:
 	# nearly right counts as right, so looking around doesn't knock a straight part crooked again
 	var step := angle if angle < deg_to_rad(_t.assist_lock) else minf(angle, deg_to_rad(_t.assist_rate) * delta)
 	return Basis(axis.normalized(), step) * wanted
+
+
+## Turn a floating part's wanted orientation towards the nearest socket it fits. Returns the new orientation.
+func assist(p: Part, wanted: Basis, delta: float) -> Basis:
+	if not p.is_loose_part():
+		return wanted
+	var best: Marker3D = null
+	var best_d := float(_t.assist_distance) * help
+	var best_d_sq := best_d * best_d
+	var p_pos := p.global_position
+	var p_id := p.id
+	for s: Marker3D in get_tree().get_nodes_in_group(&"free_sockets"):
+		if s.get_meta(&"part") != p_id:
+			continue
+		var d_sq := p_pos.distance_squared_to(s.global_position)
+		if d_sq < best_d_sq:
+			best = s
+			best_d_sq = d_sq
+	return assist_socket(p, best, wanted, delta)

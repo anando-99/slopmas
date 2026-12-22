@@ -23,6 +23,7 @@ var _notes: Array[Control] = []
 var _letter: Button                ## the resignation letter
 var _letter_paper: Control
 var _letter_label: Label
+var _last_mouse := Vector2(-1e9, -1e9)
 
 
 func _init(menu: Menu) -> void:
@@ -352,8 +353,12 @@ func tick(delta: float) -> void:
 		l.scale = Vector2.ONE * (1.0 + (0.0 if m.still() else 0.1 * pulse * (1.0 + 0.2 * (i % 2))))
 		l.rotation = sway + (0.0 if m.still() else (-1 if i % 2 == 0 else 1) * fall * 0.6 * minf(1.0, fall * 7.0 - i * 0.5))
 		l.position.y = _base[i] + (0.0 if m.still() else pow(clampf(fall * 7.0 - i, 0.0, 1.0), 2.0) * 900.0)
-	for e in _eyes:
-		e.queue_redraw()
+	if _stage != null:
+		var mouse := _stage.get_global_mouse_position()
+		if mouse != _last_mouse:
+			_last_mouse = mouse
+			for e in _eyes:
+				e.queue_redraw()
 	_tag_left -= delta
 	if _tag_left <= 0.0:
 		_tag_left = 6.5

@@ -9,6 +9,29 @@ static func count(main: Main) -> int:
 	return names(main).size()
 
 
+## Zero-allocation check for whether any headline trouble is currently running.
+static func has_headline(main: Main, headline_ids: Array) -> bool:
+	if main.shift.state != Shift.State.WORKING:
+		return false
+	for id: String in main.chaos._active:
+		if headline_ids.has(id):
+			return true
+	if main.hud.popup.visible and headline_ids.has(String(main.hud.popup.event.get("id", ""))):
+		return true
+	for f in main.features:
+		if f is Villains:
+			if not (f as Villains).live.is_empty():
+				return true
+		elif f is Punish:
+			var p := f as Punish
+			if p.wheel.busy():
+				return true
+			for id: String in p.effects.active:
+				if headline_ids.has(id):
+					return true
+	return false
+
+
 static func names(main: Main) -> Array[String]:
 	var out: Array[String] = []
 	if main.shift.state != Shift.State.WORKING:

@@ -48,7 +48,7 @@ func _first_person() -> void:
 	var mit := _worn("mittens")
 	var slv := _worn("sleeves")
 	var sleeve := Toon.mat(Props.color(String(slv.get("sleeve", def.sleeve))), float(slv.get("glow", 0.0)))
-	var mitten := Toon.mat(Props.color(String(mit.get("mitten", def.mitten))), float(mit.get("glow", 0.0)))
+	var mitten := Toon.mat(Props.color(String(mit.get("mitten", def.mitten))), float(mit.get("glow", 0.0)), true)
 	var cuff := Toon.mat(Props.color(String(mit.get("cuff", def.cuff))), float(mit.get("glow", 0.0)) * 0.6)
 	for a: Dictionary in _main.elf._arms:
 		(a.sleeve as MeshInstance3D).material_override = sleeve

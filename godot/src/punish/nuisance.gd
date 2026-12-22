@@ -282,4 +282,5 @@ func _resume_music() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	tick(delta)
+	if not _on.is_empty():
+		tick(delta)

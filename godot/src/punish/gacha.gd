@@ -33,6 +33,8 @@ var _say: Label3D
 var _age := 0.0
 var _jolt := 0.0
 
+static var _capsule_pm: PhysicsMaterial
+
 
 func setup(main: Main, punish: Punish) -> void:
 	_main = main
@@ -172,9 +174,11 @@ func _drop() -> void:
 	_capsule.collision_layer = 0
 	_capsule.collision_mask = Part.WORLD
 	_capsule.mass = 0.3
-	_capsule.physics_material_override = PhysicsMaterial.new()
-	_capsule.physics_material_override.bounce = 0.55
-	_capsule.physics_material_override.friction = 0.4
+	if _capsule_pm == null:
+		_capsule_pm = PhysicsMaterial.new()
+		_capsule_pm.bounce = 0.55
+		_capsule_pm.friction = 0.4
+	_capsule.physics_material_override = _capsule_pm
 	var cs := CollisionShape3D.new()
 	var ball := SphereShape3D.new()
 	ball.radius = 0.1
@@ -262,4 +266,5 @@ func clear() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	tick(delta)
+	if state != S.IDLE or _jolt > 0.0:
+		tick(delta)

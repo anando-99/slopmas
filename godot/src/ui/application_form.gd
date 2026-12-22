@@ -21,6 +21,8 @@ var _sign_line: Control
 var _sign_t := -1.0
 var _dodges := 0
 var _sign_button: Button
+var _last_tall_val := -1.0
+var _last_tall_cm := -1
 
 
 func _init(menu: Menu) -> void:
@@ -295,10 +297,19 @@ func _photo_box(to: Control) -> void:
 func tick(delta: float) -> void:
 	if _tall == null:
 		return
-	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and absf(_tall.value - 91.0) > 0.05:
 		_tall.value = lerpf(_tall.value, 91.0, 1.0 - exp(-3.0 * delta))   # gravity, but for your self-esteem
-	_tall_text.text = m.tr("FORM_CM").format({"n": int(_tall.value)}) if _tall.value > 93.0 else m.tr("FORM_SHORT")
-	_figure.scale = Vector2.ONE * clampf(_tall.value / 170.0 * 0.72, 0.3, 0.88)
+		if absf(_tall.value - 91.0) <= 0.05:
+			_tall.value = 91.0
+	if _tall.value != _last_tall_val:
+		_last_tall_val = _tall.value
+		var cm := int(_tall.value) if _tall.value > 93.0 else -1
+		if cm != _last_tall_cm:
+			_last_tall_cm = cm
+			var s := m.tr("FORM_CM").format({"n": cm}) if cm >= 0 else m.tr("FORM_SHORT")
+			if _tall_text.text != s:
+				_tall_text.text = s
+		_figure.scale = Vector2.ONE * clampf(_tall.value / 170.0 * 0.72, 0.3, 0.88)
 	if _sign_t >= 0.0 and _sign_t < 1.0:
 		_sign_t = minf(1.0, _sign_t + delta / 0.9)
 		_sign_line.queue_redraw()

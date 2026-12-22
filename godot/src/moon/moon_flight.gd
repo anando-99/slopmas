@@ -23,6 +23,8 @@ var _yard: Node3D
 var _earth: Node3D
 var _air: MeshInstance3D
 var _moon: Node3D
+var _moon_mouth: Node3D
+var _kev_arm: Node3D
 var _moon_at := Vector3.ZERO
 var _aurora: Array[MeshInstance3D] = []
 var _clouds: Node3D
@@ -32,9 +34,12 @@ var _fired := {}
 var _mute := false
 var _time := 0.0
 var _waves: Array[Node3D] = []
+var _wave_arms: Array[Node3D] = []
 var _earth_c := Vector3.ZERO
 var _rocket_flame: Node3D
 var _cam := Vector3.ZERO
+
+static var _cloud_mat: StandardMaterial3D
 
 
 func build(tuning: Dictionary) -> void:
@@ -238,6 +243,7 @@ void fragment() {
 		e.position = muzzle + Vector3(cos(a) * 3.4, 0.4, sin(a) * 3.4)
 		e.look_at(_yard.to_global(muzzle + Vector3(0, -2.0, 0)), Vector3.UP)
 		_waves.append(e)
+		_wave_arms.append(e.get_node("arm") as Node3D)
 
 
 ## A little elf: green, hatted, sees you off.
@@ -292,6 +298,7 @@ func _make_moon() -> void:
 	add_child(_moon)
 	_moon.position = _moon_at
 	_moon.look_at(to_global(_moon_at + _dirs[_dirs.size() - 1]), Vector3.UP)
+	_moon_mouth = MoonKit.part(_moon, "mouth")
 
 
 func _make_clouds() -> void:
@@ -299,7 +306,9 @@ func _make_clouds() -> void:
 	add_child(_clouds)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 90210
-	var mat := Toon.mat(Color("e4eaf8"), 0.25)
+	var sp := Toon.unit_sphere()
+	if _cloud_mat == null:
+		_cloud_mat = Toon.mat(Color("e4eaf8"), 0.25)
 	for i in 46:
 		var tau := rng.randf_range(0.5, 3.4)
 		var at := position_at(_count + _tube + tau)
@@ -307,9 +316,8 @@ func _make_clouds() -> void:
 		at += side * rng.randf_range(70.0, 330.0)
 		for k in 3:
 			var m := MeshInstance3D.new()
-			var sp := SphereMesh.new()
 			m.mesh = sp
-			m.material_override = mat
+			m.material_override = _cloud_mat
 			var rad := rng.randf_range(40.0, 110.0)
 			m.scale = Vector3(rad, rad * 0.55, rad)
 			m.position = at + Vector3(rng.randf_range(-70, 70), rng.randf_range(-12, 12), rng.randf_range(-70, 70))
@@ -352,6 +360,7 @@ func _make_company() -> void:
 	MoonKit.text3d(kev, tr("MOON_KEVIN_HI"), Vector3(0, 3.6, -0.4), 90, Color.WHITE, 0.012)
 	kev.rotation_degrees = Vector3(0, 0, 0)
 	kev.scale = Vector3.ONE * 2.2
+	_kev_arm = MoonKit.part(kev, "arm")
 	_company(&"kevin", kev, tau0 + float(_t.look_back_at) + 5.4, tau0 + float(_t.look_back_at) + 8.6, Vector3(40, -6, -30), Vector3(-24, 10, -20), 0.0)
 	var gifts := Node3D.new()
 	for i in 6:
@@ -389,28 +398,23 @@ func update(ft: float, cam := Vector3.ZERO) -> void:
 			# facing the box, a little turned, rocking gently
 			n.basis = basis * Basis(Vector3.UP, float(c.yaw)) * Basis(Vector3.BACK, sin(ft * float(c.spin) * 2.0) * 0.3)
 	# waving elves, a waving Kevin, eyes that follow the box
-	for e in _waves:
-		var arm := e.get_node("arm") as Node3D
-		arm.rotation.z = -1.9 + sin(ft * 7.0 + e.position.x) * 0.5
-	var kev: Node3D = null
+	for i in _waves.size():
+		_wave_arms[i].rotation.z = -1.9 + sin(ft * 7.0 + _waves[i].position.x) * 0.5
+	if _kev_arm != null:
+		for c: Dictionary in _comp:
+			if c.id == &"kevin" and (c.node as Node3D).visible:
+				_kev_arm.rotation.z = sin(ft * 9.0) * 0.6
+				break
 	for c: Dictionary in _comp:
-		if c.id == &"kevin" and c.node.visible:
-			kev = c.node
-	if kev != null:
-		var arm := MoonKit.part(kev, "arm")
-		if arm != null:
-			arm.rotation.z = sin(ft * 9.0) * 0.6
-	for c: Dictionary in _comp:
-		if c.id == &"gifts" and c.node.visible:
-			for g in c.node.get_children():
+		if c.id == &"gifts" and (c.node as Node3D).visible:
+			for g in (c.node as Node3D).get_children():
 				MoonKit.look_eyes(g as Node3D, to_global(at))
 	# the moon's face
 	var near := clampf(inverse_lerp(float(_t.look_forward_at) + float(_t.turn_time), _fly, tau), 0.0, 1.0)
 	MoonKit.look_eyes(_moon, to_global(at), 0.16)
-	var mouth := MoonKit.part(_moon, "mouth")
-	if mouth != null:
+	if _moon_mouth != null:
 		var open := smoothstep(0.62, 0.95, near)
-		mouth.scale = Vector3(1.0 + open * 0.5, 1.0 + open * 3.0, 1.0 + open * 1.5)
+		_moon_mouth.scale = Vector3(1.0 + open * 0.5, 1.0 + open * 3.0, 1.0 + open * 1.5)
 	# one-shot moments, for sound and captions
 	for k: Array in [[&"count", 0.0], [&"count_2", 1.0], [&"count_1", 2.0], [&"count_0", _count - 0.5], [&"launch", _count], [&"exit_tube", _count + _tube], [&"sleigh", _count + _tube + float(_t.look_back_at) + 0.8],
 			[&"satellite", _count + _tube + float(_t.look_back_at) + 3.8], [&"kevin", _count + _tube + float(_t.look_back_at) + 6.2],
@@ -445,7 +449,6 @@ func home_pose(u: float) -> Transform3D:
 func update_home(u: float) -> void:
 	var at := home_pose(u).origin
 	MoonKit.look_eyes(_moon, to_global(at), 0.16)
-	var mouth := MoonKit.part(_moon, "mouth")
-	if mouth != null:
-		mouth.scale = Vector3.ONE
+	if _moon_mouth != null:
+		_moon_mouth.scale = Vector3.ONE
 	_sky.set_shader_parameter(&"space", 1.0 - smoothstep(0.7, 1.0, u))

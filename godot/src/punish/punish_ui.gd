@@ -21,6 +21,7 @@ var _cone: ColorRect
 var lanes: Lanes
 var _status: Control
 var _status_rows: VBoxContainer
+var _rows := {}                  ## label -> {row, ring, label}
 var _spans := {}                 ## punishment -> the longest it has been seen to run, for the ring
 var _toast: Control
 var _toast_title: Label
@@ -134,30 +135,53 @@ func chill(on: bool) -> void:
 
 ## What is happening to you, one line each, e.g. "CONE OF SHAME 14": a ring counts the seconds down.
 func status(lines: Array[String]) -> void:
-	for c in _status_rows.get_children():
-		_status_rows.remove_child(c)
-		c.queue_free()
 	_status.visible = not lines.is_empty()
+	if lines.is_empty():
+		for rec: Dictionary in _rows.values():
+			(rec.row as Control).visible = false
+		_spans.clear()
+		return
 	var seen := {}
+	var order := 0
 	for l in lines:
 		var parts := l.rsplit(" ", true, 1)
 		var secs := parts[1].to_int() if parts.size() == 2 and parts[1].is_valid_int() else -1
 		var label := parts[0].strip_edges() if secs >= 0 else l
 		seen[label] = true
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override(&"separation", 10)
+		var rec: Dictionary
+		if _rows.has(label):
+			rec = _rows[label]
+		else:
+			var row := HBoxContainer.new()
+			row.add_theme_constant_override(&"separation", 10)
+			var ring := Gauges.Ring.new()
+			row.add_child(ring)
+			var t := Ui.label(label, 32, Ui.INK, Ui.BOLD)
+			t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			row.add_child(t)
+			_status_rows.add_child(row)
+			rec = {"row": row, "ring": ring, "label": t}
+			_rows[label] = rec
+		var row_node := rec.row as HBoxContainer
+		row_node.visible = true
+		_status_rows.move_child(row_node, order)
+		order += 1
+		var ring_node := rec.ring as Gauges.Ring
 		if secs >= 0:
 			_spans[label] = maxi(int(_spans.get(label, 0)), secs)
-			var ring := Gauges.Ring.new()
-			ring.set_state(secs, _spans[label], Desk.STAMP_RED)
-			row.add_child(ring)
-		var t := Ui.label(label, 32, Ui.INK, Ui.BOLD)
-		t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		row.add_child(t)
-		_status_rows.add_child(row)
-	for k: String in _spans.keys():
+			ring_node.visible = true
+			ring_node.set_state(secs, int(_spans[label]), Desk.STAMP_RED)
+		else:
+			ring_node.visible = false
+		(rec.label as Label).text = label
+	for k: String in _rows.keys():
 		if not seen.has(k):
-			_spans.erase(k)
+			var stale := _rows[k].row as Control
+			stale.visible = false
+	if not _spans.is_empty():
+		for k: String in _spans.keys():
+			if not seen.has(k):
+				_spans.erase(k)
 
 
 func toast(title: String, text: String, desc := "") -> void:

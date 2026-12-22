@@ -30,6 +30,8 @@ var _sun: DirectionalLight3D
 var _lamps: Array[OmniLight3D] = []
 var _tubes: StandardMaterial3D
 var _bulbs: Array[StandardMaterial3D] = []
+var _paper_mat: ShaderMaterial
+var _window_mat: ShaderMaterial
 var _ball: MeshInstance3D
 var _shutter: StaticBody3D
 var _pupils: Array[MeshInstance3D] = []
@@ -46,11 +48,13 @@ func build() -> void:
 	var beige := Color("cfc6ae")
 	box(Vector3(HALF.x * 2, 0.2, HALF.y * 2), Vector3(0, -0.1, 0), Color("8f8a80"))
 	var tiles := _decor(Vector3(HALF.x * 2, 0.01, HALF.y * 2), Vector3(0, 0.004, 0), Color.WHITE)
+	tiles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	tiles.material_override = Toon.shader("shader_type spatial; varying vec3 p; void vertex() { p = VERTEX; } void fragment() { vec2 g = floor(p.xz / 0.8); float c = mod(g.x + g.y, 2.0); vec2 e = abs(fract(p.xz / 0.8) - 0.5); ALBEDO = mix(vec3(0.5, 0.07, 0.09), vec3(0.78, 0.72, 0.6), c) * (max(e.x, e.y) > 0.485 ? 0.7 : 1.0); ROUGHNESS = 0.25; SPECULAR = 0.6; }")
 	for z: float in [-HALF.y, HALF.y]:
 		box(Vector3(HALF.x * 2, 3.4, 0.2), Vector3(0, 1.7, z + signf(z) * 0.1), beige)
 		_paper(Vector3(HALF.x * 2, 3.4, 0.02), Vector3(0, 1.7, z - signf(z) * 0.005))
-		_decor(Vector3(HALF.x * 2, 0.1, 0.05), Vector3(0, 1.1, z - signf(z) * 0.02), Color("f5f0e0"))
+		var dado := _decor(Vector3(HALF.x * 2, 0.1, 0.05), Vector3(0, 1.1, z - signf(z) * 0.02), Color("f5f0e0"))
+		dado.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	box(Vector3(0.2, 3.4, HALF.y * 2), Vector3(-HALF.x - 0.1, 1.7, 0), beige)
 	_paper(Vector3(0.02, 3.4, HALF.y * 2), Vector3(-HALF.x + 0.005, 1.7, 0))
 	# right wall, with a hole for the chute
@@ -66,10 +70,13 @@ func build() -> void:
 	box(Vector3(0.9, 0.05, 0.3), STAND + Vector3(0, 0.025, 0), Color("e0d6ad"))
 	for x: float in [-1.0, 1.0]:   # candy stripe along the bench edge
 		for i in 22:
-			_decor(Vector3(0.2, 0.102, 0.02), Vector3(BENCH.x - 4.1 + i * 0.39, BENCH.y - 0.05, BENCH.z + x * (BENCH_SIZE.y / 2.0)), Color("f5f0e0") if i % 2 else Color("d0202a"))
+			var stripe := _decor(Vector3(0.2, 0.102, 0.02), Vector3(BENCH.x - 4.1 + i * 0.39, BENCH.y - 0.05, BENCH.z + x * (BENCH_SIZE.y / 2.0)), Color("f5f0e0") if i % 2 else Color("d0202a"))
+			stripe.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	box(Vector3(TABLE_SIZE.x, 0.55, TABLE_SIZE.y), TABLE - Vector3(0, 0.275, 0), Color("2e8b57"))
-	_decor(Vector3(0.22, 0.004, TABLE_SIZE.y), TABLE + Vector3(0, 0.003, 0), Color("f2c21a"))
-	_decor(Vector3(TABLE_SIZE.x, 0.004, 0.22), TABLE + Vector3(0, 0.004, 0), Color("f2c21a"))
+	var rib_x := _decor(Vector3(0.22, 0.004, TABLE_SIZE.y), TABLE + Vector3(0, 0.003, 0), Color("f2c21a"))
+	rib_x.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var rib_z := _decor(Vector3(TABLE_SIZE.x, 0.004, 0.22), TABLE + Vector3(0, 0.004, 0), Color("f2c21a"))
+	rib_z.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var ceiling := box(Vector3(HALF.x * 2, 0.05, HALF.y * 2), Vector3(0, 3.42, 0), Color("b9b5a6"))
 	(ceiling.get_child(1) as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # the sun still has to get in
 	_chute()
@@ -86,8 +93,11 @@ func build() -> void:
 
 ## Wallpaper above, candy stripes below.
 func _paper(size: Vector3, at: Vector3) -> void:
+	if _paper_mat == null:
+		_paper_mat = Toon.shader("shader_type spatial; varying vec3 p; void vertex() { p = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; } void fragment() { float u = p.x + p.z; vec3 c; if (p.y < 1.1) { c = mix(vec3(0.72, 0.13, 0.16), vec3(0.93, 0.89, 0.8), step(0.5, fract((u + p.y * 0.6) * 1.6))); } else { vec2 q = fract(vec2(u, p.y) * 1.7 + vec2(0.0, floor(mod(u * 1.7, 2.0)) * 0.5)) - 0.5; float a = atan(q.y, q.x); float flake = step(length(q), 0.17 * (0.45 + 0.55 * abs(cos(a * 3.0)))); c = mix(vec3(0.36, 0.55, 0.52), vec3(0.47, 0.66, 0.62), flake); } ALBEDO = c; ROUGHNESS = 0.9; }")
 	var m := _decor(size, at, Color.WHITE)
-	m.material_override = Toon.shader("shader_type spatial; varying vec3 p; void vertex() { p = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; } void fragment() { float u = p.x + p.z; vec3 c; if (p.y < 1.1) { c = mix(vec3(0.72, 0.13, 0.16), vec3(0.93, 0.89, 0.8), step(0.5, fract((u + p.y * 0.6) * 1.6))); } else { vec2 q = fract(vec2(u, p.y) * 1.7 + vec2(0.0, floor(mod(u * 1.7, 2.0)) * 0.5)) - 0.5; float a = atan(q.y, q.x); float flake = step(length(q), 0.17 * (0.45 + 0.55 * abs(cos(a * 3.0)))); c = mix(vec3(0.36, 0.55, 0.52), vec3(0.47, 0.66, 0.62), flake); } ALBEDO = c; ROUGHNESS = 0.9; }")
+	m.material_override = _paper_mat
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func box(size: Vector3, at: Vector3, color: Color) -> StaticBody3D:
@@ -182,8 +192,10 @@ func _light() -> void:
 	_sun.rotation_degrees = Vector3(-62, 28, 0)
 	_sun.shadow_enabled = true
 	_sun.shadow_blur = 1.6
+	_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	_sun.directional_shadow_max_distance = 22.0
 	add_child(_sun)
-	_tubes = _mat(Color("f4faff"), 1.6)
+	_tubes = Toon.mat(Color("f4faff"), 1.6, true)
 	for x: float in [-3.6, 0.0, 3.6]:   # fluorescent tubes
 		var tube := _decor(Vector3(1.8, 0.06, 0.2), Vector3(x, 3.2, -0.6), Color.WHITE)
 		tube.material_override = _tubes
@@ -399,23 +411,28 @@ func _festive() -> void:
 
 func _bulb(at: Vector3, i: int) -> void:
 	if _bulbs.size() < 5:
-		_bulbs.append(_mat([Color("ff3b4a"), Color("33e06a"), Color("ffd91a"), Color("3d9bff"), Color("ff7ad1")][_bulbs.size()], 2.0))
+		_bulbs.append(Toon.mat([Color("ff3b4a"), Color("33e06a"), Color("ffd91a"), Color("3d9bff"), Color("ff7ad1")][_bulbs.size()], 2.0, true))
 	var b := Toon.blob(self, SphereMesh.new(), Vector3(0.09, 0.13, 0.09), at, Color.WHITE)
 	b.material_override = _bulbs[i % _bulbs.size()] if _bulbs.size() == 5 else _bulbs[-1]
 	b.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func _window(at: Vector3, yaw: float) -> void:
+	if _window_mat == null:
+		_window_mat = Toon.shader("shader_type spatial; render_mode unshaded; float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); } void fragment() { vec2 u = fract(UV * vec2(3.0, 2.0)) * vec2(1.5, 1.1); vec3 c = mix(vec3(0.1, 0.14, 0.36), vec3(0.02, 0.03, 0.12), 1.0 - u.y); float w = sin(u.x * 5.0 + TIME * 0.4) * 0.12 + 0.42; c += vec3(0.1, 0.9, 0.5) * smoothstep(0.22, 0.0, abs(u.y - w)) * 0.45; c = mix(c, vec3(1.0, 0.96, 0.8), step(distance(u, vec2(1.15, 0.28)), 0.1)); c = mix(c, vec3(0.85, 0.9, 1.0), step(0.86 + 0.07 * sin(u.x * 4.0), u.y)); for (int i = 0; i < 3; i++) { float k = float(i + 1); vec2 q = vec2(u.x + sin(TIME * 0.5 + k) * 0.05, u.y - TIME * (0.07 + 0.04 * k)) * (5.0 + 2.0 * k); vec2 f = fract(q) - 0.5; float r = h(floor(q) + k * 17.0); c = mix(c, vec3(1.0), step(length(f - (r - 0.5) * 0.6), 0.07) * step(0.4, r)); } ALBEDO = c * 1.1; }")
 	var turned := Basis(Vector3.UP, yaw)
 	var glass := _decor(Vector3(1.5, 1.1, 0.03), at, Color.WHITE)
 	glass.rotation.y = yaw
-	glass.material_override = Toon.shader("shader_type spatial; render_mode unshaded; float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); } void fragment() { vec2 u = fract(UV * vec2(3.0, 2.0)) * vec2(1.5, 1.1); vec3 c = mix(vec3(0.1, 0.14, 0.36), vec3(0.02, 0.03, 0.12), 1.0 - u.y); float w = sin(u.x * 5.0 + TIME * 0.4) * 0.12 + 0.42; c += vec3(0.1, 0.9, 0.5) * smoothstep(0.22, 0.0, abs(u.y - w)) * 0.45; c = mix(c, vec3(1.0, 0.96, 0.8), step(distance(u, vec2(1.15, 0.28)), 0.1)); c = mix(c, vec3(0.85, 0.9, 1.0), step(0.86 + 0.07 * sin(u.x * 4.0), u.y)); for (int i = 0; i < 3; i++) { float k = float(i + 1); vec2 q = vec2(u.x + sin(TIME * 0.5 + k) * 0.05, u.y - TIME * (0.07 + 0.04 * k)) * (5.0 + 2.0 * k); vec2 f = fract(q) - 0.5; float r = h(floor(q) + k * 17.0); c = mix(c, vec3(1.0), step(length(f - (r - 0.5) * 0.6), 0.07) * step(0.4, r)); } ALBEDO = c * 1.1; }")
+	glass.material_override = _window_mat
+	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for b: Array in [[Vector3(1.66, 0.09, 0.08), Vector3(0, 0.58, 0)], [Vector3(1.8, 0.1, 0.16), Vector3(0, -0.59, 0)], [Vector3(0.09, 1.2, 0.08), Vector3(0.78, 0, 0)], [Vector3(0.09, 1.2, 0.08), Vector3(-0.78, 0, 0)], [Vector3(0.05, 1.1, 0.07), Vector3.ZERO], [Vector3(1.5, 0.05, 0.07), Vector3.ZERO]]:
 		_decor(b[0], at + turned * (b[1] as Vector3), Color("f5f0e0")).rotation.y = yaw
 
 
 func _poster(text: String, at: Vector3, yaw: float, size: Vector2, back: Color, ink: Color) -> void:
-	_decor(Vector3(size.x, size.y, 0.02), at, back).rotation.y = yaw
+	var card := _decor(Vector3(size.x, size.y, 0.02), at, back)
+	card.rotation.y = yaw
+	card.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var l := sign_text(text, at + Basis(Vector3.UP, yaw) * Vector3(0, 0, 0.025), yaw, 44, ink)
 	l.width = size.x / l.pixel_size * 0.92
 	l.font = Ui.BOLD

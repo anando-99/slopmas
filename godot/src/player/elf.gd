@@ -75,7 +75,7 @@ func _make_arm(side: float) -> Dictionary:
 	ball.radius = 0.07
 	ball.height = 0.14
 	mitten.mesh = ball
-	mitten.material_override = _mat(Color(0.9, 0.12, 0.15))
+	mitten.material_override = Toon.mat(Color(0.9, 0.12, 0.15), 0.0, true)
 	var thumb := MeshInstance3D.new()
 	var tip := SphereMesh.new()
 	tip.radius = 0.028

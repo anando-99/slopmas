@@ -47,6 +47,7 @@ void fragment() {
 }"""
 
 static var _sheet_shader: Shader
+static var _stamp_shader: Shader
 
 
 ## A piece of paper that fits its content. `style`: ruled, ring (coffee), fold, margin, width, border, shadow.
@@ -122,9 +123,11 @@ static func stamp(text: String, size := 64, color := STAMP_RED, tilt := -0.12) -
 	var l := Ui.label(text, size, color, Ui.BOLD)
 	l.name = "Text"
 	p.add_child(l)
+	if _stamp_shader == null:
+		_stamp_shader = Shader.new()
+		_stamp_shader.code = "shader_type canvas_item; float h(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 45758.5); } void fragment() { vec4 c = texture(TEXTURE, UV) * COLOR; vec2 s = floor(FRAGCOORD.xy / 3.0); c.a *= h(s) > 0.1 ? 0.95 : 0.35; COLOR = c; }"
 	var worn := ShaderMaterial.new()
-	worn.shader = Shader.new()
-	worn.shader.code = "shader_type canvas_item; float h(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 45758.5); } void fragment() { vec4 c = texture(TEXTURE, UV) * COLOR; vec2 s = floor(FRAGCOORD.xy / 3.0); c.a *= h(s) > 0.1 ? 0.95 : 0.35; COLOR = c; }"
+	worn.shader = _stamp_shader
 	l.material = worn
 	p.rotation = tilt
 	return p

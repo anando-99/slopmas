@@ -33,6 +33,7 @@ var _popups := 0
 var _bubbles := {}
 var _supplied := [false, false, false]
 var _ms_news: Array[Dictionary] = []
+var _live_buf := {}
 
 
 func setup(m: Main) -> void:
@@ -243,8 +244,15 @@ func _on_counted() -> void:
 
 func _live() -> Dictionary:
 	var s := main.shift
-	return {"elapsed": s.elapsed, "left": s.time_left(), "late": s.time_left() <= float(main.data.tuning.shift.last_call), "memo": not s.rule_in_force().is_empty(),
-		"buzz": main.elf._buzz > 0.0, "accepted": int(s.stats.accepted), "quota": s.quota}
+	var left := s.time_left()
+	_live_buf["elapsed"] = s.elapsed
+	_live_buf["left"] = left
+	_live_buf["late"] = left <= float(main.data.tuning.shift.last_call)
+	_live_buf["memo"] = not s.rule_in_force().is_empty()
+	_live_buf["buzz"] = main.elf._buzz > 0.0
+	_live_buf["accepted"] = int(s.stats.accepted)
+	_live_buf["quota"] = s.quota
+	return _live_buf
 
 
 func _on_popup(id: String) -> void:
@@ -364,7 +372,12 @@ func _physics_process(delta: float) -> void:
 			_milestones()
 	if armed and working and not main.shift.mine:
 		_stamps(kpis.tick(delta, main.aura.combo, _live()))
-		if not kpis.active.filter(func(s: Dictionary) -> bool: return s.void).is_empty():
+		var any_void := false
+		for s: Dictionary in kpis.active:
+			if s.void:
+				any_void = true
+				break
+		if any_void:
 			for s in kpis.refill():
 				_supply_toy(s)
 			slip.refresh()

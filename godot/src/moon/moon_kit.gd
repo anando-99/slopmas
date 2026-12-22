@@ -7,12 +7,15 @@ const SOUNDS := "res://assets/audio/"
 const GRAVITY_FALL := 9.8
 
 static var _wavs := {}
+static var _scenes := {}
 
 
 ## A model from assets/models/moon with every surface remade in the toon look. `tint` recolours materials by name.
 ## Nodes called glow_* shine. Nodes called inside*/tube* show their back faces.
 static func model(file: String, tint := {}, shine := 2.4) -> Node3D:
-	var root := (load(DIR + file + ".glb") as PackedScene).instantiate() as Node3D
+	if not _scenes.has(file):
+		_scenes[file] = load(DIR + file + ".glb") as PackedScene
+	var root := (_scenes[file] as PackedScene).instantiate() as Node3D
 	_dress(root, tint, shine)
 	return root
 
@@ -27,7 +30,7 @@ static func _dress(n: Node, tint: Dictionary, shine: float) -> void:
 			var c := old.albedo_color if old != null else Color.WHITE
 			if old != null and tint.has(old.resource_name):
 				c = tint[old.resource_name]
-			var m := Toon.mat(c, shine if glow else 0.0)
+			var m := Toon.mat(c, shine if glow else 0.0, glow or both)
 			if glow:
 				m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 				m.albedo_color = c.lightened(0.2)
@@ -111,15 +114,22 @@ static func flat(c: Color, alpha := 1.0) -> StandardMaterial3D:
 
 ## Where the pupils look: both move toward `at` (world), inside a small circle, on a model made by giftie() or moon_ball().
 static func look_eyes(root: Node3D, at: Vector3, reach := 0.04) -> void:
-	for s: String in ["l", "r"]:
-		var pupil := part(root, "pupil_" + s)
-		if pupil == null:
+	var eyes: Array
+	if root.has_meta(&"_eyes"):
+		eyes = root.get_meta(&"_eyes") as Array
+	else:
+		eyes = [part(root, "pupil_l"), part(root, "pupil_r")]
+		root.set_meta(&"_eyes", eyes)
+	var to := root.to_local(at).normalized()
+	var off := Vector3(to.x, to.y, 0.0).limit_length(1.0) * reach
+	for entry: Variant in eyes:
+		var pupil := entry as Node3D
+		if pupil == null or not is_instance_valid(pupil):
 			continue
 		if not pupil.has_meta(&"rest"):
 			pupil.set_meta(&"rest", pupil.position)
 		var rest: Vector3 = pupil.get_meta(&"rest")
-		var to := root.to_local(at).normalized()
-		pupil.position = rest + Vector3(to.x, to.y, 0.0).limit_length(1.0) * reach
+		pupil.position = rest + off
 
 
 ## A smooth number from 0 to 1 between two times.

@@ -6,6 +6,8 @@ extends Control
 const SKIN := Color("f6c9a0")
 const BROWN := Color("3a2415")
 
+static var _boxes := {}
+
 var kind := ""
 var s := 1.0
 var t := 0.0             ## time or amount, whatever the figure animates with
@@ -74,7 +76,12 @@ static func _rect(ci: CanvasItem, r: Rect2, fill: Color, pen: bool) -> void:
 
 
 static func box(ci: CanvasItem, r: Rect2, fill: Color, w := 4.0, round_by := 8) -> void:
-	ci.draw_style_box(Ui.box(fill, 0, int(w), round_by), r)
+	var key := "%x_%d_%d" % [fill.to_rgba32(), int(w), round_by]
+	var sb: StyleBoxFlat = _boxes.get(key)
+	if sb == null:
+		sb = Ui.box(fill, 0, int(w), round_by)
+		_boxes[key] = sb
+	ci.draw_style_box(sb, r)
 
 
 ## Our elf, from the runner: green body, red hat. Kevin is the same with a blue shirt, a gold badge and a smirk.

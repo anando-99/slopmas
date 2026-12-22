@@ -2,12 +2,17 @@ class_name Comedy
 extends Node3D
 ## Every action gets a silly visible reaction. Listens to Events and changes nothing in the game. Design: comedy-effects.md
 
+static var _box_mesh: BoxMesh
+static var _particle_mat: StandardMaterial3D
+static var _ramps := {}
+
 var elf: Elf
 var gretchen: Gretchen
 var room: Room
 var _t: Dictionary
 var _data: GameData
-var _puffs: Array[Node3D] = []
+var _pool: Array[CPUParticles3D] = []
+var _pool_idx := 0
 
 
 func setup(data: GameData, ev: Events, e: Elf, g: Gretchen, r: Room) -> void:
@@ -16,6 +21,30 @@ func setup(data: GameData, ev: Events, e: Elf, g: Gretchen, r: Room) -> void:
 	elf = e
 	gretchen = g
 	room = r
+	if _box_mesh == null:
+		_box_mesh = BoxMesh.new()
+		_box_mesh.size = Vector3(0.05, 0.05, 0.012)
+		_particle_mat = StandardMaterial3D.new()
+		_particle_mat.vertex_color_use_as_albedo = true
+		_particle_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		_box_mesh.material = _particle_mat
+	var cap := maxi(1, int(_t.max_effects))
+	for i in cap:
+		var c := CPUParticles3D.new()
+		c.mesh = _box_mesh
+		c.one_shot = true
+		c.explosiveness = 1.0
+		c.lifetime = 1.4
+		c.direction = Vector3.UP
+		c.spread = 75.0
+		c.angular_velocity_min = -500.0
+		c.angular_velocity_max = 500.0
+		c.gravity = Vector3(0, -5.0, 0)
+		c.scale_amount_min = 0.6
+		c.scale_amount_max = 1.5
+		c.emitting = false
+		add_child(c)
+		_pool.append(c)
 	ev.happened.connect(_on_event)
 
 
@@ -152,39 +181,39 @@ func _close_eyes(p: Part) -> void:
 		eyes.queue_free()
 
 
-## A one-shot burst of coloured bits.
-func burst(where: Vector3, count: int, colors: Array, speed: float) -> void:
-	_puffs = _puffs.filter(func(n: Variant) -> bool: return is_instance_valid(n))
-	if _puffs.size() >= int(_t.max_effects):
-		_puffs.pop_front().queue_free()
-	var c := CPUParticles3D.new()
-	var m := BoxMesh.new()
-	m.size = Vector3(0.05, 0.05, 0.012)
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	m.material = mat
-	c.mesh = m
+static func _ramp(colors: Array) -> Gradient:
+	var key := ""
+	for col: Color in colors:
+		key += "%x_" % col.to_rgba32()
+	if _ramps.has(key):
+		return _ramps[key] as Gradient
 	var g := Gradient.new()
 	g.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
-	g.offsets = range(colors.size()).map(func(i: int) -> float: return float(i) / colors.size())
-	g.colors = colors
-	c.color_initial_ramp = g
+	var offsets := PackedFloat32Array()
+	var cols := PackedColorArray()
+	var n := colors.size()
+	offsets.resize(n)
+	cols.resize(n)
+	for i in n:
+		offsets[i] = float(i) / float(n)
+		cols[i] = colors[i] as Color
+	g.offsets = offsets
+	g.colors = cols
+	_ramps[key] = g
+	return g
+
+
+## A one-shot burst of coloured bits.
+func burst(where: Vector3, count: int, colors: Array, speed: float) -> void:
+	if _pool.is_empty():
+		return
+	var c := _pool[_pool_idx]
+	_pool_idx = (_pool_idx + 1) % _pool.size()
+	c.emitting = false
+	c.color_initial_ramp = _ramp(colors)
 	c.amount = count
-	c.one_shot = true
-	c.explosiveness = 1.0
-	c.lifetime = 1.4
-	c.direction = Vector3.UP
-	c.spread = 75.0
 	c.initial_velocity_min = speed * 0.4
 	c.initial_velocity_max = speed
-	c.angular_velocity_min = -500.0
-	c.angular_velocity_max = 500.0
-	c.gravity = Vector3(0, -5.0, 0)
-	c.scale_amount_min = 0.6
-	c.scale_amount_max = 1.5
-	add_child(c)
 	c.global_position = where
+	c.restart()
 	c.emitting = true
-	c.finished.connect(c.queue_free)
-	_puffs.append(c)

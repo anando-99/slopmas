@@ -29,6 +29,8 @@ var _until_gun := 0                ## parts left until the next gun
 var _first_two: Array[String] = ["train", "jack"]
 var _stripes: ShaderMaterial
 var _scroll := 0.0
+var _guns: Array[String] = []
+var _junk: Array[String] = []
 
 
 func setup(factory: PartFactory, ev: Events, rng: RandomNumberGenerator) -> void:
@@ -36,6 +38,14 @@ func setup(factory: PartFactory, ev: Events, rng: RandomNumberGenerator) -> void
 	_events = ev
 	_rng = rng
 	_t = factory.data.tuning.conveyor
+	_guns.clear()
+	_junk.clear()
+	for id: String in _factory.data.parts:
+		var pd: Dictionary = _factory.data.parts[id]
+		if pd.get("gun", false):
+			_guns.append(id)
+		elif pd.get("junk", false):
+			_junk.append(id)
 	_belt = StaticBody3D.new()
 	_belt.collision_layer = Part.WORLD
 	_belt.physics_material_override = PhysicsMaterial.new()
@@ -69,6 +79,22 @@ func setup(factory: PartFactory, ev: Events, rng: RandomNumberGenerator) -> void
 	mouth.position = Vector3(LENGTH / 2.0 + 0.3, TOP + 0.2, 0)
 	mouth.body_entered.connect(_eat)
 	add_child(mouth)
+	var wake := Area3D.new()
+	wake.collision_layer = 0
+	wake.collision_mask = Part.LAYER
+	var ws := CollisionShape3D.new()
+	var wb := BoxShape3D.new()
+	wb.size = Vector3(LENGTH + 0.5, 1.1, WIDTH + 0.3)
+	ws.shape = wb
+	wake.add_child(ws)
+	wake.position = Vector3(0, TOP + 0.45, 0)
+	wake.body_entered.connect(func(body: Node3D) -> void:
+		if body is Part:
+			(body as Part).set_on_belt(true))
+	wake.body_exited.connect(func(body: Node3D) -> void:
+		if body is Part:
+			(body as Part).set_on_belt(false))
+	add_child(wake)
 
 
 ## `on_day` decides which toys are in the mix. A toy's first day starts with that toy.
@@ -119,6 +145,7 @@ func _physics_process(delta: float) -> void:
 		bag = fill_bag()
 	var at_cap := loose_parts() >= int(_t.cap)
 	if at_cap and bag.back() != _extra:
+		_next = 0.25
 		return
 	_next = _t.mine_interval if mine else lerpf(_t.interval_start, _t.interval_end, progress)
 	var id: String = bag.pop_back() if at_cap else next_part()
@@ -143,11 +170,7 @@ func next_part() -> String:
 
 
 func _gun_ids() -> Array[String]:
-	var out: Array[String] = []
-	for id: String in _factory.data.parts:
-		if _factory.data.parts[id].get("gun", false):
-			out.append(id)
-	return out
+	return _guns
 
 
 func _roll_gun_gap() -> int:
@@ -175,8 +198,8 @@ func fill_bag() -> Array[String]:
 	for part: String in need:
 		for i in int(need[part]):
 			out.append(part)
-	var junk: Array = _factory.data.parts.keys().filter(func(id: String) -> bool: return _factory.data.parts[id].get("junk", false) and not _factory.data.parts[id].get("gun", false))
-	out.append(junk[_rng.randi_range(0, junk.size() - 1)])
+	if not _junk.is_empty():
+		out.append(_junk[_rng.randi_range(0, _junk.size() - 1)])
 	if _extra != "":
 		out.append(_extra)
 	for i in range(out.size() - 1, 0, -1):

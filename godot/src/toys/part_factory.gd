@@ -6,6 +6,9 @@ const MODELS := "res://assets/models/gifts/%s.glb"      ## one model per part id
 
 static var _cache := {}            ## part id -> [{name, mesh, xform, mats}], built once
 static var _toon := {}             ## colour -> shared Toon material
+static var _phys_mats := {}        ## friction_bounce -> shared PhysicsMaterial
+static var _shapes := {}           ## kind_size -> shared Shape3D
+static var _meshes := {}           ## kind_size -> shared primitive Mesh
 
 var data: GameData
 var events: Events
@@ -35,10 +38,8 @@ func make(part_id: String, at: Vector3) -> Part:
 	p.contact_monitor = true
 	p.max_contacts_reported = 8
 	p.mass = d.mass
-	p.can_sleep = false            # a sleeping part would not ride the belt
-	p.physics_material_override = PhysicsMaterial.new()
-	p.physics_material_override.friction = d.get("friction", 0.8)
-	p.physics_material_override.bounce = 0.15
+	p.can_sleep = true             # Conveyor's belt-wake Area3D keeps parts on the belt awake
+	p.physics_material_override = _phys_mat(float(d.get("friction", 0.8)), 0.15)
 	p.add_to_group(&"parts")
 	var cs := CollisionShape3D.new()
 	cs.shape = _shape(d.shape, d.size)
@@ -51,6 +52,8 @@ func make(part_id: String, at: Vector3) -> Part:
 		p.head = look
 	if d.get("slippery", false):
 		p.add_to_group(&"slippery")
+	if part_id == "fish":
+		p.add_to_group(&"fish")
 	p.setup(data, events, part_id)
 	if p.toy != "":
 		for s: Dictionary in data.toys[p.toy].sockets:
@@ -145,28 +148,50 @@ func _socket(s: Dictionary) -> Marker3D:
 	return m
 
 
+static func _phys_mat(friction: float, bounce: float) -> PhysicsMaterial:
+	var key := "%d_%d" % [int(roundf(friction * 1000.0)), int(roundf(bounce * 1000.0))]
+	if _phys_mats.has(key):
+		return _phys_mats[key] as PhysicsMaterial
+	var pm := PhysicsMaterial.new()
+	pm.friction = friction
+	pm.bounce = bounce
+	_phys_mats[key] = pm
+	return pm
+
+
 static func _shape(kind: String, size: Array) -> Shape3D:
+	var key := "%s_%s" % [kind, str(size)]
+	if _shapes.has(key):
+		return _shapes[key] as Shape3D
+	var sh: Shape3D
 	match kind:
 		"box":
 			var b := BoxShape3D.new()
 			b.size = GameData.vec(size)
-			return b
+			sh = b
 		"cylinder":
 			var c := CylinderShape3D.new()
 			c.radius = size[0]
 			c.height = size[1]
-			return c
-	var s := SphereShape3D.new()
-	s.radius = size[0]
-	return s
+			sh = c
+		_:
+			var s := SphereShape3D.new()
+			s.radius = size[0]
+			sh = s
+	_shapes[key] = sh
+	return sh
 
 
 static func _mesh(kind: String, size: Array) -> Mesh:
+	var key := "%s_%s" % [kind, str(size)]
+	if _meshes.has(key):
+		return _meshes[key] as Mesh
+	var m: Mesh
 	match kind:
 		"box":
 			var b := BoxMesh.new()
 			b.size = GameData.vec(size)
-			return b
+			m = b
 		"cylinder", "cone":
 			var c := CylinderMesh.new()
 			c.bottom_radius = size[0]
@@ -174,10 +199,13 @@ static func _mesh(kind: String, size: Array) -> Mesh:
 			c.height = size[1]
 			c.radial_segments = 20
 			c.rings = 1
-			return c
-	var s := SphereMesh.new()
-	s.radius = size[0]
-	s.height = size[0] * 2.0
-	s.radial_segments = 20
-	s.rings = 10
-	return s
+			m = c
+		_:
+			var s := SphereMesh.new()
+			s.radius = size[0]
+			s.height = size[0] * 2.0
+			s.radial_segments = 20
+			s.rings = 10
+			m = s
+	_meshes[key] = m
+	return m

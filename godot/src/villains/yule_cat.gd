@@ -241,12 +241,13 @@ func _shove(p: Part) -> void:
 func _find_fish() -> Part:
 	var best: Part = null
 	var best_d := INF
-	for p: Part in get_tree().get_nodes_in_group(&"parts"):
-		if p.id == "fish" and p.hinged_to == null and not p.covered and not p.is_queued_for_deletion() and p.global_position.y < 2.6 and p.global_position.x < 6.0:
+	for p: Part in get_tree().get_nodes_in_group(&"fish"):
+		if p.hinged_to == null and not p.covered and not p.is_queued_for_deletion() and p.global_position.y < 2.6 and p.global_position.x < 6.0:
 			var d := flat_to(p.global_position)
 			if d < best_d:
 				best_d = d
 				best = p
+	_fish = best
 	return best
 
 

@@ -263,7 +263,7 @@ func stick(at: Vector3, normal: Vector3, text: String) -> Node3D:
 	var quad := QuadMesh.new()
 	quad.size = Vector2(0.34, 0.34)
 	q.mesh = quad
-	var m := Toon.mat(Color("fff27a"))
+	var m := Toon.mat(Color("fff27a"), 0.0, true)
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	q.material_override = m
 	q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -303,21 +303,25 @@ func stick_where_looking() -> bool:
 func tick(delta: float) -> void:
 	_upset = maxf(0.0, _upset - delta)
 	_jar_gap = maxf(0.0, _jar_gap - delta)
-	for p in _pending.duplicate():
-		p.left -= delta
-		if p.left <= 0.0:
-			_pending.erase(p)
-			if _auto():
-				send_back(p.facts, p.get("paper", 0))
+	if not _pending.is_empty():
+		for i in range(_pending.size() - 1, -1, -1):
+			var p: Dictionary = _pending[i]
+			p.left = float(p.left) - delta
+			if float(p.left) <= 0.0:
+				_pending.remove_at(i)
+				if _auto():
+					send_back(p.facts, int(p.get("paper", 0)))
 	if not _auto():
 		return
 	_since_start += delta
-	for s in _static_left.duplicate():
-		s[0] -= delta
-		if s[0] <= 0.0:
-			_static_left.erase(s)
-			var spot: Array = NOTE_SPOTS[s[1]]
-			stick(spot[0], spot[1], _main._line("PU_NOTE"))
+	if not _static_left.is_empty():
+		for i in range(_static_left.size() - 1, -1, -1):
+			var s: Array = _static_left[i]
+			s[0] = float(s[0]) - delta
+			if float(s[0]) <= 0.0:
+				_static_left.remove_at(i)
+				var spot: Array = NOTE_SPOTS[int(s[1])]
+				stick(spot[0], spot[1], _main._line("PU_NOTE"))
 	_next_note -= delta
 	if _next_note <= 0.0:
 		_next_note = _main.rng.randf_range(float(_t.note_every_min), float(_t.note_every_max))

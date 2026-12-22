@@ -66,6 +66,20 @@ var _form := ReviewForm.new()
 var _flash: ColorRect
 var _bored: Control
 var _closeup: SubViewport
+var _was_late := -1
+var _last_day_mode := -1
+var _last_day := -1
+var _last_clock_mode := -1
+var _last_clock_min := -1
+var _last_quota_mode := -1
+var _last_acc := -1
+var _last_quota := -1
+var _last_writeups := -1
+var _last_aura := -(1 << 30)
+var _last_rank := -1
+var _last_pinned_id := ""
+var _last_subtitle_ratio := -1.0
+var _last_closeup_mode := SubViewport.UPDATE_DISABLED
 
 
 ## `show` is the runner channel, `face` the world spot of Gretchen's screen.
@@ -312,11 +326,13 @@ func _make_speech(face: Vector3) -> void:
 	tv.add_child(hole)
 	_closeup = SubViewport.new()
 	_closeup.size = Vector2i(176, 128)
-	_closeup.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+	_closeup.positional_shadow_atlas_size = 0
+	_closeup.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	hole.add_child(_closeup)
 	var cam := Camera3D.new()
 	cam.fov = 40.0
-	cam.cull_mask = 0xFFFFF & ~Toon.INK_LAYER
+	cam.cull_mask = Gretchen.GRETCHEN_LAYER
+	cam.far = 2.5
 	_closeup.add_child(cam)
 	cam.position = face + Vector3(0, 0, 1.75)
 	var cap := Ui.label(tr("UI_CALL_NAME"), 24, Color.WHITE, Ui.BOLD)
@@ -392,31 +408,85 @@ func show_shift(s: Shift, aura: Aura, career: Career) -> void:
 	_flame.still = _fx.reduced_motion
 	_card.visible = not review
 	var over: Dictionary = card_hook.call() if card_hook.is_valid() else {}
-	_day.text = over.get("day", tr("HUD_MINE") if s.mine else tr("DAY_%d" % career.day))
-	_clock.text = over.get("clock", s.clock_text() if working else tr("UI_CLOCK_WAIT"))
+	if over.has("day"):
+		_last_day_mode = 2
+		_set_text(_day, String(over.day))
+	elif s.mine:
+		if _last_day_mode != 1:
+			_last_day_mode = 1
+			_set_text(_day, tr("HUD_MINE"))
+	elif _last_day_mode != 0 or career.day != _last_day:
+		_last_day_mode = 0
+		_last_day = career.day
+		_set_text(_day, tr("DAY_%d" % career.day))
+	if over.has("clock"):
+		_last_clock_mode = 2
+		_set_text(_clock, String(over.clock))
+	elif working:
+		var minutes := int(540.0 + s.progress() * 480.0)
+		if _last_clock_mode != 1 or minutes != _last_clock_min:
+			_last_clock_mode = 1
+			_last_clock_min = minutes
+			_set_text(_clock, s.clock_text())
+	elif _last_clock_mode != 0:
+		_last_clock_mode = 0
+		_set_text(_clock, tr("UI_CLOCK_WAIT"))
 	var late: bool = over.get("late", working and s.time_left() <= 30.0)
-	_clock.add_theme_color_override(&"font_color", Desk.STAMP_RED if late else Ui.INK)
+	if int(late) != _was_late:
+		_was_late = int(late)
+		_clock.add_theme_color_override(&"font_color", Desk.STAMP_RED if late else Ui.INK)
 	_holes.set_state(40 if review else (int(float(over.get("bar", s.progress())) * 40.0) if working else 0), late)
-	_card.rotation = sin(Time.get_ticks_msec() * 0.018) * 0.012 if late and not _fx.reduced_motion else 0.0
+	var card_rot := sin(Time.get_ticks_msec() * 0.018) * 0.012 if late and not _fx.reduced_motion else 0.0
+	if _card.rotation != card_rot:
+		_card.rotation = card_rot
 	_quota_box.visible = working
-	_quota_head.text = over.get("quota_head", tr("HUD_COAL") if s.mine else tr("HUD_QUOTA"))
-	_quota_num.text = over.get("quota_num", "%d / %d" % [s.stats.accepted, s.quota])
+	if over.has("quota_head"):
+		_last_quota_mode = 2
+		_set_text(_quota_head, String(over.quota_head))
+	elif s.mine:
+		if _last_quota_mode != 1:
+			_last_quota_mode = 1
+			_set_text(_quota_head, tr("HUD_COAL"))
+	elif _last_quota_mode != 0:
+		_last_quota_mode = 0
+		_set_text(_quota_head, tr("HUD_QUOTA"))
+	if over.has("quota_num"):
+		_last_acc = -1
+		_set_text(_quota_num, String(over.quota_num))
+	else:
+		var acc := int(s.stats.accepted)
+		if acc != _last_acc or s.quota != _last_quota:
+			_last_acc = acc
+			_last_quota = s.quota
+			_set_text(_quota_num, "%d / %d" % [acc, s.quota])
 	_presents.visible = not over.has("quota_num")
 	_presents.set_state(mini(int(s.stats.accepted), s.quota), s.quota)
 	_pinned.visible = working and not s.memo.is_empty()
 	if _pinned.visible:
-		_pinned_text.text = tr("MEMO_%s_SHORT" % s.memo.id)
+		var mid := String(s.memo.id)
+		if mid != _last_pinned_id:
+			_last_pinned_id = mid
+			_set_text(_pinned_text, tr("MEMO_%s_SHORT" % mid))
 	_writeups.visible = working and career.writeups > 0 and over.is_empty()
-	_writeups_text.text = tr("HUD_WRITEUPS").format({"n": career.writeups, "of": 3})
+	if _writeups.visible and career.writeups != _last_writeups:
+		_last_writeups = career.writeups
+		_set_text(_writeups_text, tr("HUD_WRITEUPS").format({"n": career.writeups, "of": 3}))
 	_slip.visible = working
 	_aura_shown = lerpf(_aura_shown, aura.total, 0.12)
 	if absf(_aura_shown - aura.total) < 1.0:
 		_aura_shown = aura.total
-	_aura.text = _commas(int(_aura_shown))
-	_rank.text = tr("AURA_RANK_%d" % aura.rank())
+	var aura_i := int(_aura_shown)
+	if aura_i != _last_aura:
+		_last_aura = aura_i
+		_set_text(_aura, _commas(aura_i))
+	var r := aura.rank()
+	if r != _last_rank:
+		_last_rank = r
+		_set_text(_rank, tr("AURA_RANK_%d" % r))
 	_flame_box.visible = working and aura.combo > 1
-	_flame.sigma = 8 if main == null else int(main.data.tuning.aura.sigma_at)
-	_flame.set_state(aura.combo, aura.left / (10.0 if main == null else float(main.data.tuning.aura.window)), aura.left)
+	if _flame_box.visible:
+		_flame.sigma = 8 if main == null else int(main.data.tuning.aura.sigma_at)
+		_flame.set_state(aura.combo, aura.left / (10.0 if main == null else float(main.data.tuning.aura.window)), aura.left)
 	_update_note(s, working)
 
 
@@ -438,7 +508,7 @@ func _update_note(s: Shift, working: bool) -> void:
 			if line[1] != _goal_seen:
 				_goal_seen = line[1]
 				_goal_since = tc
-			_note_foot.text = GoalNote.foot(state)
+			_set_text(_note_foot, GoalNote.foot(state))
 			if tc - _goal_since > 0.45 or _note_body == "":
 				head = line[0]
 				body = line[1]
@@ -449,13 +519,13 @@ func _update_note(s: Shift, working: bool) -> void:
 
 func _set_note(head: String, body: String) -> void:
 	if body == _note_body:
-		_note_head.text = head
+		_set_text(_note_head, head)
 		return
 	var first := _note_body == ""
 	_note_body = body
 	if first or _fx.reduced_motion:
-		_note_head.text = head
-		_note_text.text = body
+		_set_text(_note_head, head)
+		_set_text(_note_text, body)
 		return
 	if _peel != null:
 		_peel.kill()
@@ -480,6 +550,11 @@ func _set_note(head: String, body: String) -> void:
 
 func combo_left(_part: float) -> void:
 	pass   # the fire reads the aura itself in show_shift
+
+
+static func _set_text(l: Label, s: String) -> void:
+	if l.text != s:
+		l.text = s
 
 
 static func _commas(n: int) -> String:
@@ -561,9 +636,10 @@ func _input(event: InputEvent) -> void:
 
 ## Her words, in her call.
 func subtitle(text: String) -> void:
-	_subtitle.text = text
+	_set_text(_subtitle, text)
 	_subtitle_left = 2.2 + text.length() * 0.055
 	_subtitle_age = 0.0
+	_last_subtitle_ratio = -1.0
 
 
 func hush() -> void:
@@ -656,7 +732,18 @@ func close_review() -> void:
 
 
 func _process(delta: float) -> void:
-	_subtitle_left -= delta
-	_subtitle_age += delta
-	_speech.visible = _subtitle_left > 0.0 and not _form.visible
-	_subtitle.visible_ratio = 1.0 if _fx.reduced_motion else minf(1.0, _subtitle_age * 60.0 / maxf(1.0, _subtitle.text.length()))
+	if _subtitle_left > 0.0:
+		_subtitle_left -= delta
+		_subtitle_age += delta
+	var show_speech := visible and _subtitle_left > 0.0 and not _form.visible
+	if _speech.visible != show_speech:
+		_speech.visible = show_speech
+	var mode := SubViewport.UPDATE_WHEN_VISIBLE if show_speech else SubViewport.UPDATE_DISABLED
+	if mode != _last_closeup_mode:
+		_last_closeup_mode = mode
+		_closeup.render_target_update_mode = mode
+	if show_speech:
+		var ratio := 1.0 if _fx.reduced_motion else minf(1.0, _subtitle_age * 60.0 / maxf(1.0, _subtitle.text.length()))
+		if ratio != _last_subtitle_ratio:
+			_last_subtitle_ratio = ratio
+			_subtitle.visible_ratio = ratio

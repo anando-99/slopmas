@@ -18,6 +18,8 @@ const NOTE_FIGURE := {"rejected": "sad", "glue": "glue", "wasted": "skull", "dro
 const PHOTO_FIGURE := {"banana": "banana", "bite": "gift", "moon": "moon", "reject": "sad", "crash": "bolt", "bonk": "star",
 	"kevin": "kevin", "drop": "gift", "none": "star"}
 
+static var _pool_counts := {}
+
 var typing := false                  ## the show is running; one press ends it
 var context := {}                    ## from main: {career, aura, before, save}
 var data: GameData
@@ -228,9 +230,12 @@ func setup(game: GameData) -> void:
 
 
 func _pick(prefix: String) -> String:
-	var n := 0
-	while tr("%s_%d" % [prefix, n + 1]) != "%s_%d" % [prefix, n + 1]:
-		n += 1
+	var n: int = _pool_counts.get(prefix, -1)
+	if n < 0:
+		n = 0
+		while tr("%s_%d" % [prefix, n + 1]) != "%s_%d" % [prefix, n + 1]:
+			n += 1
+		_pool_counts[prefix] = n
 	return tr("%s_%d" % [prefix, _rng.randi_range(1, maxi(n, 1))])
 
 

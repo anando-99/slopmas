@@ -139,9 +139,11 @@ func register(plays: Dictionary, memes: Dictionary, loose: Array) -> void:
 ## Every sound file the game uses.
 static func names() -> Array[String]:
 	var out: Array[String] = []
+	var seen := {}
 	for list: Array in [LOOSE, BOOK, FINE, PLAYS.values(), more_plays.values(), more_loose] + MEMES.values() + more_memes.values():
 		for n: String in list:
-			if not out.has(n):
+			if not seen.has(n):
+				seen[n] = true
 				out.append(n)
 	for t: String in TRACKS:
 		out.append("music_" + t)

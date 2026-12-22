@@ -34,6 +34,7 @@ var _passing: Part = null
 var _ghosting: Part = null         ## the held part that passes through the bench while it is being pulled into its place, see _ghost
 var _outline: ShaderMaterial
 var _dot: MeshInstance3D
+var _ray := PhysicsRayQueryParameters3D.new()
 
 
 func setup(data: GameData, ev: Events, cam: Camera3D, asm: Assembly, wrap: Wrapping, wu: WindUp) -> void:
@@ -44,6 +45,7 @@ func setup(data: GameData, ev: Events, cam: Camera3D, asm: Assembly, wrap: Wrapp
 	assembly = asm
 	wrapping = wrap
 	wind_up = wu
+	_ray.collision_mask = Part.LAYER | Machine.LAYER
 	# the mesh again, pushed out from its centre and inside out, plus a soft glow on top
 	var sh := Shader.new()
 	sh.code = "shader_type spatial; render_mode unshaded, cull_front; void vertex() { VERTEX += normalize(VERTEX) * 0.03; } void fragment() { ALBEDO = vec3(1.0, 0.85, 0.2); }"
@@ -206,8 +208,9 @@ func _look() -> void:
 
 func _direct_hit() -> Node3D:
 	var from := camera.global_position
-	var q := PhysicsRayQueryParameters3D.create(from, from - camera.global_basis.z * float(_t.reach), Part.LAYER | Machine.LAYER)
-	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	_ray.from = from
+	_ray.to = from - camera.global_basis.z * float(_t.reach)
+	var hit := get_world_3d().direct_space_state.intersect_ray(_ray)
 	if hit.is_empty():
 		return null
 	return (hit.collider as Part).root() if hit.collider is Part else hit.collider
@@ -292,9 +295,10 @@ func _float(delta: float) -> void:
 		return
 	assembly.touch(held)
 	var want := camera.global_position - camera.global_basis.z * _dist
-	var pulled := assembly.magnet(held)
+	var near := assembly.nearby_sockets(held)
+	var pulled := near["magnet"] as Marker3D
 	# the pull only wins while you aim near the socket, so you can always walk off with the part
-	var home := assembly.home_of(held)
+	var home := near["home"] as Part
 	_ghost(held if home != null else null)
 	if pulled != null and want.distance_to(pulled.global_position) < float(_data.tuning.assembly.assist_distance):
 		want = pulled.global_position
@@ -313,7 +317,7 @@ func _float(delta: float) -> void:
 	var force := (offset * float(_t.stiffness) - held.linear_velocity * float(_t.damping)) * held.mass / 1.5 - held.get_gravity() * held.mass
 	held.apply_central_force(force.limit_length(_t.max_force))
 	if not Input.is_action_pressed(&"turn"):
-		var wanted := assembly.assist(held, (camera.global_basis * _rel).orthonormalized(), delta)
+		var wanted := assembly.assist_socket(held, near["assist"] as Marker3D, (camera.global_basis * _rel).orthonormalized(), delta)
 		_rel = (camera.global_basis.inverse() * wanted).orthonormalized()
 	# steer the spin directly: a torque spring blows up on light parts
 	var dq := Quaternion((camera.global_basis * _rel).orthonormalized()) * Quaternion(held.global_basis.orthonormalized()).inverse()

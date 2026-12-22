@@ -3,6 +3,12 @@ extends Node3D
 ## A craft-shop googly eye: the pupil lags behind whatever the toy does. Design: comedy-effects.md
 
 const R := 0.1
+
+static var _white_mesh: SphereMesh
+static var _pupil_mesh: SphereMesh
+static var _white_mat: StandardMaterial3D
+static var _pupil_mat: StandardMaterial3D
+
 var _pupil: MeshInstance3D
 var _off := Vector2(0, -0.4)
 var _vel := Vector2.ZERO
@@ -11,24 +17,31 @@ var _last_v := Vector3.ZERO
 
 
 func _ready() -> void:
-	_ball(R, 0.04, Color.WHITE, 0.0)
-	_pupil = _ball(R * 0.5, 0.04, Color(0.05, 0.05, 0.05), 0.012)
+	if _white_mesh == null:
+		_white_mesh = SphereMesh.new()
+		_white_mesh.radius = R
+		_white_mesh.height = R * 2.0
+		_pupil_mesh = SphereMesh.new()
+		_pupil_mesh.radius = R * 0.5
+		_pupil_mesh.height = R
+		_white_mat = StandardMaterial3D.new()
+		_white_mat.albedo_color = Color.WHITE
+		_white_mat.roughness = 0.2
+		_pupil_mat = StandardMaterial3D.new()
+		_pupil_mat.albedo_color = Color(0.05, 0.05, 0.05)
+		_pupil_mat.roughness = 0.2
+	_ball(_white_mesh, _white_mat, 0.04 / R, 0.0)
+	_pupil = _ball(_pupil_mesh, _pupil_mat, 0.04 / (R * 0.5), 0.012)
 	_last = global_position
 	scale = Vector3.ONE * 0.01
 	create_tween().tween_property(self, "scale", Vector3.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
-func _ball(r: float, depth: float, color: Color, z: float) -> MeshInstance3D:
+func _ball(mesh: SphereMesh, mat: StandardMaterial3D, depth_scale: float, z: float) -> MeshInstance3D:
 	var m := MeshInstance3D.new()
-	var s := SphereMesh.new()
-	s.radius = r
-	s.height = r * 2.0
-	m.mesh = s
-	m.scale.z = depth / r
+	m.mesh = mesh
+	m.scale.z = depth_scale
 	m.position.z = z
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = color
-	mat.roughness = 0.2
 	m.material_override = mat
 	add_child(m)
 	return m

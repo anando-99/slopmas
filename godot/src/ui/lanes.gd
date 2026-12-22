@@ -26,6 +26,20 @@ var _blocks: Array[Rect2] = []
 var _floaters := {}
 var _frame := -1
 var _seq := 0
+var _order_seq := 0
+var _dirty := true
+var _gliding := false
+var _prev_screen := Vector2.ZERO
+var _prev_moon := false
+var _prev_solids: Array[Rect2] = []
+var _prev_slot_vis: Array[bool] = []
+var _prev_slot_sizes: Array[Vector2] = []
+var _prev_slot_mins: Array[Vector2] = []
+var _prev_slot_pivots: Array[Vector2] = []
+var _prev_slot_rots: Array[float] = []
+var _prev_slot_prios: Array[int] = []
+var _solids_buf: Array[Rect2] = []
+var _by := {}
 
 
 class Slot:
@@ -84,23 +98,27 @@ func add(c: Control, lane: StringName, parent: Node, prio := 5, opt := {}) -> Co
 	s.moon = opt.get("moon", false)
 	s.modal = opt.get("modal", false)
 	s.on_show = opt.get("on_show", Callable())
-	s.order = _slots.size()
+	_order_seq += 1
+	s.order = _order_seq
 	if lane == &"centre":
 		c.visible = false
 	_slots.append(s)
+	_dirty = true
 	return s.holder
 
 
 ## A thing that is not in a lane but takes room (a window, the memo, a form). Lanes keep out of its way.
 func solid(c: Control) -> void:
 	_solids.append(c)
+	_dirty = true
 
 
 func drop(c: Control) -> void:
-	for s in _slots.duplicate():
-		if s.c == c:
-			s.holder.queue_free()
-			_slots.erase(s)
+	for i in range(_slots.size() - 1, -1, -1):
+		if _slots[i].c == c:
+			_slots[i].holder.queue_free()
+			_slots.remove_at(i)
+			_dirty = true
 
 
 ## Show a centre item for `seconds`. It waits its turn; a more important one goes first.
@@ -149,7 +167,58 @@ static func _ghost(n: Node) -> void:
 func _process(delta: float) -> void:
 	screen = get_viewport().get_visible_rect().size
 	_tick(delta)
+	if not _needs_layout():
+		if _gliding:
+			_apply(false, delta)
+		return
 	layout(Vector2.ZERO, false, delta)
+
+
+func _needs_layout() -> bool:
+	if _dirty or screen != _prev_screen or moon != _prev_moon:
+		return true
+	var n := _slots.size()
+	if n != _prev_slot_vis.size():
+		return true
+	for i in n:
+		var s := _slots[i]
+		var w := _wants(s)
+		if w != _prev_slot_vis[i] or s.prio != _prev_slot_prios[i]:
+			return true
+		if w:
+			var c := s.c
+			if c.size != _prev_slot_sizes[i] or c.get_combined_minimum_size() != _prev_slot_mins[i] or c.pivot_offset != _prev_slot_pivots[i] or float(c.get_meta(&"rest_rot", c.rotation)) != _prev_slot_rots[i]:
+				return true
+	_fill_live_solids(_solids_buf)
+	if _solids_buf.size() != _prev_solids.size():
+		return true
+	for i in _solids_buf.size():
+		if _solids_buf[i] != _prev_solids[i]:
+			return true
+	return false
+
+
+func _save_layout_state(live_solids: Array[Rect2]) -> void:
+	_dirty = false
+	_prev_screen = screen
+	_prev_moon = moon
+	_prev_solids.assign(live_solids)
+	var n := _slots.size()
+	_prev_slot_vis.resize(n)
+	_prev_slot_sizes.resize(n)
+	_prev_slot_mins.resize(n)
+	_prev_slot_pivots.resize(n)
+	_prev_slot_rots.resize(n)
+	_prev_slot_prios.resize(n)
+	for i in n:
+		var s := _slots[i]
+		var c := s.c
+		_prev_slot_vis[i] = _wants(s)
+		_prev_slot_sizes[i] = c.size
+		_prev_slot_mins[i] = c.get_combined_minimum_size()
+		_prev_slot_pivots[i] = c.pivot_offset
+		_prev_slot_rots[i] = float(c.get_meta(&"rest_rot", c.rotation))
+		_prev_slot_prios[i] = s.prio
 
 
 ## Decide who is live in the centre and run their clocks.
@@ -191,28 +260,31 @@ func layout(size := Vector2.ZERO, snap := true, delta := 0.0) -> void:
 		s.shown = false
 		if s.modal and _wants(s):
 			modal = true
-	var by := {}
-	for k: StringName in LANES:
-		by[k] = []
+	if _by.is_empty():
+		for k: StringName in LANES:
+			_by[k] = []
+	else:
+		for k: StringName in LANES:
+			(_by[k] as Array).clear()
 	for s in _slots:
 		if _wants(s) and (not modal or s.modal):
 			if s.modal:
 				_centre_modal(s)
 			else:
-				by[s.lane].append(s)
-	var live_solids := _live_solids()
-	var tl := _stack(by[&"tl"], Rect2(M, M, SIDE_W, (screen.y - 2.0 * M) * 0.42), &"tl")
+				(_by[s.lane] as Array).append(s)
+	_fill_live_solids(_solids_buf)
+	var tl := _stack(_by[&"tl"], Rect2(M, M, SIDE_W, (screen.y - 2.0 * M) * 0.42), &"tl")
 	var tr_rect := Rect2(screen.x - M - SIDE_W, M, SIDE_W, (screen.y - 2.0 * M) * 0.58)
-	var trb := _stack(by[&"tr"], tr_rect, &"tr")
+	var trb := _stack(_by[&"tr"], tr_rect, &"tr")
 	var edge_top := trb.end.y + GAP if trb.size.y > 0.0 else M
-	_stack(by[&"edge"], Rect2(screen.x - M - SIDE_W, edge_top, SIDE_W, screen.y - M - edge_top), &"edge")
+	_stack(_by[&"edge"], Rect2(screen.x - M - SIDE_W, edge_top, SIDE_W, screen.y - M - edge_top), &"edge")
 	var chat_top := tl.end.y + GAP if tl.size.y > 0.0 else M
-	_stack(by[&"chat"], Rect2(M, chat_top, CHAT_W, screen.y - M - chat_top), &"chat")
+	_stack(_by[&"chat"], Rect2(M, chat_top, CHAT_W, screen.y - M - chat_top), &"chat")
 	var mid_x := M + SIDE_W + GAP
 	var mid_w := screen.x - 2.0 * mid_x
 	var up := Rect2(mid_x, M, mid_w, screen.y / 2.0 - AIM - M)
 	var down := Rect2(mid_x, screen.y / 2.0 + AIM, mid_w, screen.y / 2.0 - AIM - M)
-	for sol in live_solids:
+	for sol in _solids_buf:
 		if sol.position.x < up.end.x and sol.end.x > up.position.x:
 			if sol.position.y < up.end.y:
 				up.size.y = maxf(0.0, sol.position.y - GAP - up.position.y)
@@ -220,18 +292,19 @@ func layout(size := Vector2.ZERO, snap := true, delta := 0.0) -> void:
 				var d := sol.end.y + GAP - down.position.y
 				down.position.y += d
 				down.size.y = maxf(0.0, down.size.y - d)
-	_stack(by[&"centre"], up, &"centre")
-	_stack(by[&"desk"], down, &"desk")
+	_stack(_by[&"centre"], up, &"centre")
+	_stack(_by[&"desk"], down, &"desk")
 	for s in _slots:       # whatever still sits under a window goes away
 		if s.shown and not s.modal:
-			for sol in live_solids:
+			for sol in _solids_buf:
 				if sol.grow(6.0).intersects(s.rect):
 					s.shown = false
 	_blocks.clear()
 	for s in _slots:
 		if s.shown:
 			_blocks.append(s.rect)
-	_blocks.append_array(live_solids)
+	_blocks.append_array(_solids_buf)
+	_save_layout_state(_solids_buf)
 	_apply(snap, delta)
 
 
@@ -241,44 +314,59 @@ func _wants(s: Slot) -> bool:
 	return s.moon or not moon
 
 
-func _live_solids() -> Array[Rect2]:
-	var out: Array[Rect2] = []
+func _fill_live_solids(out: Array[Rect2]) -> void:
+	out.clear()
 	for c in _solids:
 		if is_instance_valid(c) and c.is_visible_in_tree() and c.modulate.a > 0.1:
 			out.append(Rect2(c.global_position, c.size))
+
+
+func _live_solids() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	_fill_live_solids(out)
 	return out
 
 
 ## Stack `items` in `rect`. Everything scales down together; if that is not enough the least important is tucked.
 func _stack(items: Array, rect: Rect2, lane: StringName) -> Rect2:
 	var used := Rect2(rect.position, Vector2.ZERO)
-	var shown: Array = items.duplicate()
-	shown.sort_custom(func(a: Slot, b: Slot) -> bool: return a.order < b.order)
-	for s: Slot in shown:
+	if items.is_empty():
+		return used
+	var shown: Array = items
+	var extents: Array[Rect2] = []
+	extents.resize(shown.size())
+	for i in shown.size():
+		var s: Slot = shown[i]
 		var c := s.c
 		var m := c.get_combined_minimum_size()
 		if c.size != m:
 			c.reset_size()
+		extents[i] = _extent(c)
 	var scale := 1.0
 	while not shown.is_empty():
 		var total := GAP * (shown.size() - 1)
 		var widest := 1.0
-		for s: Slot in shown:
-			total += _extent(s.c).size.y
-			widest = maxf(widest, _extent(s.c).size.x)
+		for i in shown.size():
+			var bb := extents[i]
+			total += bb.size.y
+			widest = maxf(widest, bb.size.x)
 		scale = minf(1.0, minf(rect.size.y / maxf(total, 1.0), rect.size.x / widest))
 		if scale >= MIN_SCALE or shown.size() == 1 and scale >= 0.4:
 			break
+		var weakest_i := 0
 		var weakest: Slot = shown[0]
-		for s: Slot in shown:
+		for i in range(1, shown.size()):
+			var s: Slot = shown[i]
 			if s.prio < weakest.prio or (s.prio == weakest.prio and s.order > weakest.order):
 				weakest = s
-		shown.erase(weakest)
+				weakest_i = i
+		shown.remove_at(weakest_i)
+		extents.remove_at(weakest_i)
 	if shown.is_empty() or rect.size.y <= 0.0:
 		return used
 	var heights := 0.0
-	for s: Slot in shown:
-		heights += _extent(s.c).size.y * scale
+	for i in shown.size():
+		heights += extents[i].size.y * scale
 	heights += GAP * scale * (shown.size() - 1)
 	var align: int = LANES[lane][0]
 	var grows_up: bool = LANES[lane][1]
@@ -288,8 +376,9 @@ func _stack(items: Array, rect: Rect2, lane: StringName) -> Rect2:
 	elif grows_up:
 		y = rect.end.y - heights
 	var first := true
-	for s: Slot in shown:
-		var bb := _extent(s.c)
+	for i in shown.size():
+		var s: Slot = shown[i]
+		var bb := extents[i]
 		var sz := bb.size * scale
 		var x := rect.position.x
 		if align == 1:
@@ -330,16 +419,25 @@ static func _extent(c: Control) -> Rect2:
 
 
 func _apply(snap: bool, delta: float) -> void:
+	_gliding = false
 	for s in _slots:
-		s.holder.visible = s.shown
+		if s.holder.visible != s.shown:
+			s.holder.visible = s.shown
 		if not s.shown:
 			s.was = false
 			continue
-		s.holder.scale = Vector2.ONE * s.scale
+		var target_scale := Vector2.ONE * s.scale
+		if s.holder.scale != target_scale:
+			s.holder.scale = target_scale
 		if snap or still or not s.was:
 			s.holder.position = s.at
 		else:
-			s.holder.position = s.holder.position.lerp(s.at, 1.0 - exp(-16.0 * delta))
+			var next := s.holder.position.lerp(s.at, 1.0 - exp(-16.0 * delta))
+			if next.distance_squared_to(s.at) < 0.01:
+				s.holder.position = s.at
+			else:
+				s.holder.position = next
+				_gliding = true
 		s.was = true
 
 
@@ -363,32 +461,62 @@ func place(id: Variant, want: Rect2) -> Rect2:
 		_frame = f
 		_floaters.clear()
 	var safe := Rect2(Vector2(M, M), screen - Vector2(M, M) * 2.0)
-	var wall: Array[Rect2] = _blocks.duplicate()
-	wall.append(Rect2(screen / 2.0 - Vector2.ONE * AIM, Vector2.ONE * AIM * 2.0))
+	var max_pos := (safe.end - want.size).max(safe.position)
+	var clamped := Rect2(want.position.clamp(safe.position, max_pos), want.size)
+	var grown: Array[Rect2] = []
+	for b in _blocks:
+		grown.append(b.grow(8.0))
+	grown.append(Rect2(screen / 2.0 - Vector2.ONE * AIM, Vector2.ONE * AIM * 2.0).grow(8.0))
 	for k: Variant in _floaters:
 		if k != id:
-			wall.append(_floaters[k])
-	var xs: Array[float] = [want.position.x]
-	var ys: Array[float] = [want.position.y]
-	for b in wall:
-		var g := b.grow(GAP)
-		xs.append_array([g.position.x - want.size.x, g.end.x])
-		ys.append_array([g.position.y - want.size.y, g.end.y])
-	var best := want
-	var best_score := INF
-	for x in xs:
-		for y in ys:
-			var t := Rect2(Vector2(x, y).clamp(safe.position, (safe.end - want.size).max(safe.position)), want.size)
-			var hit := 0.0
-			for b in wall:
-				var o := t.intersection(b.grow(8.0))
-				hit += o.size.x * o.size.y
-			var score := hit * 1000.0 + t.position.distance_to(want.position)
-			if score < best_score:
-				best_score = score
-				best = t
-		if best_score < 1.0 + want.size.length() * 0.0 and best_score < INF and best_score < 2.0:
+			grown.append((_floaters[k] as Rect2).grow(8.0))
+	var blocked := false
+	for g in grown:
+		if clamped.intersects(g):
+			blocked = true
 			break
-	var r := best
-	_floaters[id] = r
-	return r
+	if not blocked:
+		_floaters[id] = clamped
+		return clamped
+	var pad := GAP - 8.0
+	var xs: Array[float] = [clamped.position.x]
+	var ys: Array[float] = [clamped.position.y]
+	var x_set := {clamped.position.x: true}
+	var y_set := {clamped.position.y: true}
+	for g in grown:
+		for cx: float in [g.position.x - pad - want.size.x, g.end.x + pad]:
+			var tx := clampf(cx, safe.position.x, max_pos.x)
+			if not x_set.has(tx):
+				x_set[tx] = true
+				xs.append(tx)
+		for cy: float in [g.position.y - pad - want.size.y, g.end.y + pad]:
+			var ty := clampf(cy, safe.position.y, max_pos.y)
+			if not y_set.has(ty):
+				y_set[ty] = true
+				ys.append(ty)
+	var best := clamped
+	var best_score := INF
+	for tx in xs:
+		for ty in ys:
+			var pos := Vector2(tx, ty)
+			var dist := pos.distance_to(want.position)
+			if dist >= best_score:
+				continue
+			var t := Rect2(pos, want.size)
+			var hit := 0.0
+			var pruned := false
+			for g in grown:
+				var o := t.intersection(g)
+				hit += o.size.x * o.size.y
+				if hit * 1000.0 + dist >= best_score:
+					pruned = true
+					break
+			if not pruned:
+				var score := hit * 1000.0 + dist
+				if score < best_score:
+					best_score = score
+					best = t
+		if best_score < 2.0:
+			break
+	_floaters[id] = best
+	return best

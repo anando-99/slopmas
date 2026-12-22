@@ -26,6 +26,9 @@ var _b_head: Label
 var _b_line: Label
 var _b_opts: Array[Label] = []
 var _b_bar: ProgressBar
+var _b_fill_good: StyleBoxFlat
+var _b_fill_bad: StyleBoxFlat
+var _b_fill_is_bad := false
 var _b_note: Label
 var _b_open := false
 var _b_ready := false
@@ -97,8 +100,11 @@ func _make_battle() -> void:
 	_b_bar.custom_minimum_size = Vector2(920, 22)
 	_b_bar.show_percentage = false
 	_b_bar.max_value = 1.0
+	_b_fill_good = Ui.box(Ui.GOOD, 2, 4, 4)
+	_b_fill_bad = Ui.box(Ui.BAD, 2, 4, 4)
+	_b_fill_is_bad = false
 	_b_bar.add_theme_stylebox_override(&"background", Ui.box(Color.WHITE, 2, 4, 4))
-	_b_bar.add_theme_stylebox_override(&"fill", Ui.box(Ui.GOOD, 2, 4, 4))
+	_b_bar.add_theme_stylebox_override(&"fill", _b_fill_good)
 	v.add_child(_b_bar)
 	_b_note = Ui.label("", 30, Color("7a2f4f"), Ui.BOLD)
 	_b_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -113,11 +119,12 @@ func _make_battle() -> void:
 
 ## A bubble over someone's head that follows them.
 func say(who: Villain, text: String, secs := 3.0) -> void:
-	for b in _bubbles.duplicate():
+	for i in range(_bubbles.size() - 1, -1, -1):
+		var b: Dictionary = _bubbles[i]
 		if b.who == who:
 			(b.panel as Control).queue_free()
 			(b.tail as Control).queue_free()
-			_bubbles.erase(b)
+			_bubbles.remove_at(i)
 	var panel := Desk.bubble(text)
 	var tail := Desk.bubble_tail()
 	add_child(panel)
@@ -239,12 +246,17 @@ func battle_round(head: String, line: String, answers: Array[String]) -> void:
 		(_b_opts[i].get_parent() as Control).modulate = Color.WHITE
 	_b_note.text = ""
 	_b_bar.value = 1.0
+	_b_fill_is_bad = false
+	_b_bar.add_theme_stylebox_override(&"fill", _b_fill_good)
 	_b_ready = true
 
 
 func battle_time(fraction: float) -> void:
 	_b_bar.value = clampf(fraction, 0.0, 1.0)
-	_b_bar.add_theme_stylebox_override(&"fill", Ui.box(Ui.GOOD if fraction > 0.35 else Ui.BAD, 2, 4, 4))
+	var bad := fraction <= 0.35
+	if bad != _b_fill_is_bad:
+		_b_fill_is_bad = bad
+		_b_bar.add_theme_stylebox_override(&"fill", _b_fill_bad if bad else _b_fill_good)
 
 
 ## Colour the picked answer and say how it went.
@@ -307,14 +319,15 @@ func _process(delta: float) -> void:
 		_sack.color.a = minf(_sack_t * 3.0, 1.0) * (0.86 if reduced_motion else 0.97)
 		if not reduced_motion:
 			_sack_text.position.y = sin(_sack_t * 6.0) * 10.0
-	for b in _bubbles.duplicate():
-		b.left -= delta
-		var panel: Control = b.panel
-		var tail: Control = b.tail
-		if b.left <= 0.0 or not is_instance_valid(b.who) or camera == null:
+	for i in range(_bubbles.size() - 1, -1, -1):
+		var b: Dictionary = _bubbles[i]
+		b.left = float(b.left) - delta
+		var panel := b.panel as Control
+		var tail := b.tail as Control
+		if float(b.left) <= 0.0 or not is_instance_valid(b.who) or camera == null:
 			panel.queue_free()
 			tail.queue_free()
-			_bubbles.erase(b)
+			_bubbles.remove_at(i)
 			continue
 		var at: Vector3 = (b.who as Villain).bubble_point()
 		var behind := camera.is_position_behind(at)

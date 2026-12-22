@@ -111,13 +111,14 @@ func _pay(points: int) -> void:
 func tick(delta: float) -> void:
 	_cool -= delta
 	_trip_gap -= delta
-	for id: String in active.keys():
-		if not active.has(id):
-			continue
-		active[id] -= delta
-		_run(id, delta)
-		if active.has(id) and active[id] <= 0.0:
-			_finish(id)
+	if not active.is_empty():
+		for id: String in active.keys():
+			if not active.has(id):
+				continue
+			active[id] = float(active[id]) - delta
+			_run(id, delta)
+			if active.has(id) and float(active[id]) <= 0.0:
+				_finish(id)
 	if _cool <= 0.0:
 		_cool = 0.5
 		if active.has("cone") and not _main.hud.popup.visible:

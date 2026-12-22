@@ -107,6 +107,23 @@ func slam(seconds: float) -> void:
 	peek = minf(peek, 0.5)
 
 
+## Reset box state so a cached MoonBox can be reused cleanly across shifts.
+func reset() -> void:
+	peek = 0.0
+	forced = false
+	want = false
+	shut_for = 0.0
+	look = Vector2.ZERO
+	_shake = 0.0
+	for v: Variant in _visitors:
+		if is_instance_valid(v):
+			(v as Node).queue_free()
+	_visitors.clear()
+	for c in get_children():
+		if c is Gretchen:
+			c.queue_free()
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	shut_for = maxf(0.0, shut_for - delta)
@@ -122,9 +139,9 @@ func _process(delta: float) -> void:
 	for m in _mats:
 		m.set_shader_parameter(&"open", peek)
 	_shaft.set_shader_parameter(&"amount", 0.16 + 0.3 * peek)
-	for v in _visitors.duplicate():
-		if not is_instance_valid(v):
-			_visitors.erase(v)
+	for i in range(_visitors.size() - 1, -1, -1):
+		if not is_instance_valid(_visitors[i]):
+			_visitors.remove_at(i)
 
 
 ## Something outside, right at the gap: shows up for `seconds`, looking in. `file` is a model; `at` is in the box's space.
