@@ -1,0 +1,632 @@
+{
+ "_doc": "Punish: the wheel, the gacha, achievements, HR's small insults and the extra HR initiatives. Design: design/gdd/punishments.md, chaos.md",
+ "chaos": [
+  {
+   "id": "survey",
+   "day": 0,
+   "seconds": 16.0,
+   "presses": 3,
+   "after": 0.0
+  },
+  {
+   "id": "tos",
+   "day": 1,
+   "seconds": 22.0,
+   "presses": 22,
+   "after": 0.0
+  },
+  {
+   "id": "fake_end",
+   "day": 1,
+   "seconds": 6.0
+  },
+  {
+   "id": "reply_all",
+   "day": 2,
+   "seconds": 26.0,
+   "presses": 99,
+   "after": 0.0
+  },
+  {
+   "id": "mannequin",
+   "day": 2,
+   "seconds": 17.0
+  },
+  {
+   "id": "fire_drill",
+   "day": 2,
+   "seconds": 18.0
+  },
+  {
+   "id": "low_ceiling",
+   "day": 3,
+   "seconds": 14.0
+  },
+  {
+   "id": "bsod",
+   "day": 3,
+   "seconds": 4.0
+  }
+ ],
+ "aura": {
+  "mannequin_moved": -400,
+  "drill_missed": -300,
+  "drill_done": 150,
+  "swore": -50,
+  "wrong_font": 0
+ },
+ "tuning": {
+  "punish": {
+   "aura_high": 10000,
+   "aura_low": -5000,
+   "wheel": {
+    "after_rejects": 2,
+    "cooldown": 75.0,
+    "first_wait": 20.0,
+    "max_per_shift": 3,
+    "roll_in": 1.5,
+    "spin": 5.2,
+    "pause": 0.9,
+    "creep": 0.6,
+    "hold": 1.8,
+    "roll_out": 1.3,
+    "turns": 3,
+    "slots": [
+     {
+      "id": "cone",
+      "weight": 3
+     },
+     {
+      "id": "tiny",
+      "weight": 3
+     },
+     {
+      "id": "ice",
+      "weight": 3
+     },
+     {
+      "id": "lefty",
+      "weight": 3
+     },
+     {
+      "id": "butter",
+      "weight": 3
+     },
+     {
+      "id": "clown",
+      "weight": 3
+     },
+     {
+      "id": "quota",
+      "weight": 2
+     },
+     {
+      "id": "nothing",
+      "weight": 3
+     },
+     {
+      "id": "compliment",
+      "weight": 2
+     },
+     {
+      "id": "moon",
+      "weight": 2,
+      "day": 2
+     },
+     {
+      "id": "kevin",
+      "weight": 2
+     },
+     {
+      "id": "banana",
+      "weight": 2
+     }
+    ]
+   },
+   "effects": {
+    "cone": {
+     "seconds": 20.0
+    },
+    "tiny": {
+     "seconds": 15.0,
+     "size": 0.35,
+     "pace": 0.55,
+     "step": 0.3
+    },
+    "ice": {
+     "seconds": 12.0
+    },
+    "lefty": {
+     "seconds": 10.0
+    },
+    "butter": {
+     "seconds": 20.0,
+     "min": 2.0,
+     "max": 4.5
+    },
+    "clown": {
+     "seconds": 20.0,
+     "trip_chance": 0.15,
+     "trip_gap": 7.0,
+     "trips": 2
+    },
+    "compliment": {
+     "seconds": 7.5,
+     "every": 1.8,
+     "lines": 4
+    },
+    "boots": {
+     "seconds": 30.0,
+     "pace": 1.4
+    },
+    "mitten": {
+     "seconds": 45.0
+    },
+    "repellent": {
+     "seconds": 60.0
+    },
+    "time": {
+     "add": 20.0
+    },
+    "interest": {
+     "aura": -250
+    }
+   },
+   "nuisance": {
+    "mannequin": {
+     "first": 1.5,
+     "freeze": 3.0,
+     "thaw": 2.5,
+     "grace": 0.4,
+     "moved_speed": 0.4
+    },
+    "fire_drill": {
+     "radius": 0.75,
+     "stand": 3.0,
+     "kevin_at": 1.8,
+     "kevin_stays": 3.0
+    },
+    "fake_end": {
+     "joy": 2.8
+    },
+    "low_ceiling": {
+     "crouch": 0.8,
+     "above": 0.28,
+     "pace": 0.85,
+     "speed": 0.9
+    }
+   },
+   "gacha": {
+    "cost": 300,
+    "pity_at": 10,
+    "crank": 0.9,
+    "drop_time": 1.8,
+    "drum": 1.9,
+    "show": 3.2,
+    "items": [
+     {
+      "id": "receipt",
+      "rarity": 4,
+      "kind": "trash",
+      "weight": 3
+     },
+     {
+      "id": "golden_mitten",
+      "rarity": 3,
+      "kind": "boon",
+      "effect": "mitten",
+      "weight": 3
+     },
+     {
+      "id": "toy",
+      "rarity": 3,
+      "kind": "boon",
+      "effect": "toy",
+      "weight": 3
+     },
+     {
+      "id": "boots",
+      "rarity": 2,
+      "kind": "boon",
+      "effect": "boots",
+      "weight": 5
+     },
+     {
+      "id": "time",
+      "rarity": 2,
+      "kind": "boon",
+      "effect": "time",
+      "weight": 5
+     },
+     {
+      "id": "repellent",
+      "rarity": 2,
+      "kind": "boon",
+      "effect": "repellent",
+      "weight": 4
+     },
+     {
+      "id": "curse_tiny",
+      "rarity": 1,
+      "kind": "curse",
+      "effect": "tiny",
+      "weight": 3
+     },
+     {
+      "id": "curse_ice",
+      "rarity": 1,
+      "kind": "curse",
+      "effect": "ice",
+      "weight": 3
+     },
+     {
+      "id": "curse_clown",
+      "rarity": 1,
+      "kind": "curse",
+      "effect": "clown",
+      "weight": 3
+     },
+     {
+      "id": "curse_butter",
+      "rarity": 1,
+      "kind": "curse",
+      "effect": "butter",
+      "weight": 3
+     },
+     {
+      "id": "curse_lefty",
+      "rarity": 1,
+      "kind": "curse",
+      "effect": "lefty",
+      "weight": 2
+     },
+     {
+      "id": "curse_interest",
+      "rarity": 2,
+      "kind": "curse",
+      "effect": "interest",
+      "weight": 2
+     },
+     {
+      "id": "curse_wheel",
+      "rarity": 3,
+      "kind": "curse",
+      "effect": "spin",
+      "weight": 2
+     },
+     {
+      "id": "sock",
+      "rarity": 0,
+      "kind": "trash",
+      "weight": 8
+     },
+     {
+      "id": "coupon",
+      "rarity": 0,
+      "kind": "trash",
+      "weight": 8
+     },
+     {
+      "id": "empty_capsule",
+      "rarity": 0,
+      "kind": "trash",
+      "weight": 8
+     },
+     {
+      "id": "smaller_capsule",
+      "rarity": 1,
+      "kind": "trash",
+      "weight": 6
+     },
+     {
+      "id": "pen",
+      "rarity": 0,
+      "kind": "trash",
+      "weight": 7
+     },
+     {
+      "id": "manual",
+      "rarity": 0,
+      "kind": "trash",
+      "weight": 6
+     },
+     {
+      "id": "candy_cane",
+      "rarity": 0,
+      "kind": "trash",
+      "weight": 6
+     },
+     {
+      "id": "trophy",
+      "rarity": 3,
+      "kind": "trash",
+      "weight": 2
+     },
+     {
+      "id": "lanyard",
+      "rarity": 1,
+      "kind": "trash",
+      "weight": 5
+     },
+     {
+      "id": "air",
+      "rarity": 2,
+      "kind": "trash",
+      "weight": 3
+     },
+     {
+      "id": "kevin_hair",
+      "rarity": 2,
+      "kind": "trash",
+      "weight": 3
+     },
+     {
+      "id": "pamphlet",
+      "rarity": 1,
+      "kind": "trash",
+      "weight": 5
+     }
+    ]
+   },
+   "insults": {
+    "wrong_font_chance": 0.3,
+    "wrong_font_delay": 1.6,
+    "roll_empty_chance": 0.2,
+    "roll_slaps": 2,
+    "roll_first": 25.0,
+    "note_first": 20.0,
+    "note_every_min": 45.0,
+    "note_every_max": 80.0,
+    "max_notes": 14,
+    "static_notes": 6,
+    "static_first": 12.0,
+    "static_gap": 14.0,
+    "anger_window": 8.0,
+    "jar_gap": 3.0
+   },
+   "achievements": [
+    {
+     "id": "breathing",
+     "event": "punched",
+     "n": 1
+    },
+    {
+     "id": "participation",
+     "event": "accepted",
+     "n": 1
+    },
+    {
+     "id": "quota_adjacent",
+     "event": "accepted",
+     "n": 10
+    },
+    {
+     "id": "book",
+     "event": "accepted",
+     "n": 1,
+     "flag": {
+      "book": true
+     }
+    },
+    {
+     "id": "feedback",
+     "event": "rejected",
+     "n": 1
+    },
+    {
+     "id": "grinder",
+     "event": "ground",
+     "n": 100,
+     "sum": "parts"
+    },
+    {
+     "id": "pressed",
+     "event": "pressed",
+     "n": 1
+    },
+    {
+     "id": "poultry",
+     "event": "bitten",
+     "n": 1
+    },
+    {
+     "id": "slip_1",
+     "event": "bananaslip",
+     "n": 1
+    },
+    {
+     "id": "slip_10",
+     "event": "bananaslip",
+     "n": 10
+    },
+    {
+     "id": "heist",
+     "event": "heist",
+     "n": 1
+    },
+    {
+     "id": "bonk",
+     "event": "bonked",
+     "n": 1
+    },
+    {
+     "id": "snatch",
+     "event": "snatched",
+     "n": 1
+    },
+    {
+     "id": "cocoa",
+     "event": "cocoa",
+     "n": 5
+    },
+    {
+     "id": "fish",
+     "event": "fish",
+     "n": 1
+    },
+    {
+     "id": "wheel_1",
+     "event": "consequence",
+     "n": 1
+    },
+    {
+     "id": "wheel_nothing",
+     "event": "consequence",
+     "n": 1,
+     "flag": {
+      "id": "nothing"
+     }
+    },
+    {
+     "id": "wheel_moon",
+     "event": "consequence",
+     "n": 1,
+     "flag": {
+      "id": "moon"
+     }
+    },
+    {
+     "id": "gacha_1",
+     "event": "gacha",
+     "n": 1
+    },
+    {
+     "id": "gacha_10",
+     "event": "gacha",
+     "n": 10
+    },
+    {
+     "id": "receipt",
+     "event": "gacha",
+     "n": 1,
+     "flag": {
+      "id": "receipt"
+     }
+    },
+    {
+     "id": "boon",
+     "event": "gacha",
+     "n": 1,
+     "flag": {
+      "kind": "boon"
+     }
+    },
+    {
+     "id": "wrong_font",
+     "event": "wrong_font",
+     "n": 1
+    },
+    {
+     "id": "slap",
+     "event": "roll_slap",
+     "n": 10
+    },
+    {
+     "id": "swore",
+     "event": "swore",
+     "n": 5
+    },
+    {
+     "id": "crash",
+     "event": "crash",
+     "n": 1
+    },
+    {
+     "id": "reply_all",
+     "event": "popup_closed",
+     "n": 1,
+     "flag": {
+      "id": "reply_all",
+      "how": "done"
+     }
+    },
+    {
+     "id": "tos",
+     "event": "popup_closed",
+     "n": 1,
+     "flag": {
+      "id": "tos",
+      "how": "done"
+     }
+    },
+    {
+     "id": "survey",
+     "event": "popup_closed",
+     "n": 1,
+     "flag": {
+      "id": "survey",
+      "how": "done"
+     }
+    },
+    {
+     "id": "drill",
+     "event": "drill_done",
+     "n": 1
+    },
+    {
+     "id": "mannequin",
+     "event": "mannequin_moved",
+     "n": 1
+    },
+    {
+     "id": "fake_end",
+     "event": "fake_end_over",
+     "n": 1
+    },
+    {
+     "id": "ceiling",
+     "event": "ceiling_bonk",
+     "n": 1
+    },
+    {
+     "id": "met_quota",
+     "event": "shift_over",
+     "n": 1,
+     "flag": {
+      "met": true
+     }
+    },
+    {
+     "id": "aura_high",
+     "event": "never",
+     "n": 1
+    },
+    {
+     "id": "aura_low",
+     "event": "never",
+     "n": 1
+    },
+    {
+     "id": "dry_eyes",
+     "event": "never",
+     "n": 1
+    },
+    {
+     "id": "trigger_happy",
+     "event": "shot",
+     "n": 12
+    },
+    {
+     "id": "shot_hr",
+     "event": "shot_hr",
+     "n": 1
+    },
+    {
+     "id": "light_sleeper",
+     "event": "santa_wakes",
+     "n": 1
+    },
+    {
+     "id": "wall_clause",
+     "event": "santa_breaks_in",
+     "n": 1
+    },
+    {
+     "id": "naughty_wing",
+     "event": "santa_dungeon",
+     "n": 1
+    }
+   ]
+  }
+ }
+}

@@ -46,7 +46,8 @@ func test_loose_part_is_not_a_toy() -> void:
 func test_every_memo_can_be_passed_with_an_accepted_present_and_can_be_broken() -> void:
 	var good := {"wheel_budget": {"wheels": 3, "missing": {"wheel": 1}}, "signs_of_life": {"running": 1}, "tape_austerity": {"tapes": 1},
 			"glue_surplus": {"glued": 1}, "smoke_free": {"chimneys": 0, "missing": {"chimney": 1}}, "inverted_delivery": {"upside_down": 1},
-			"duck_initiative": {"ducks": 1, "glued": 1}, "approachable": {"worst_tilt": 10.0, "sloppiness": 10.0}}
+			"duck_initiative": {"ducks": 1, "glued": 1}, "approachable": {"worst_tilt": 10.0, "sloppiness": 10.0}, "six_seven": {"tapes": 6}, "omega_three": {"fish": 1, "glued": 1},
+			"pipeline": {"pipes": 1, "glued": 1}, "banana_bonus": {"bananas": 1, "glued": 1}}
 	for memo: Dictionary in data.memos:
 		assert_that(_judge(_facts(good[memo.id]), memo).verdict).override_failure_message(memo.id + " can't be passed").is_not_equal(Inspection.REJECTED)
 		assert_str(_judge(_facts(), memo).reason).override_failure_message(memo.id + " can't be broken").is_equal("MEMO")
@@ -55,3 +56,8 @@ func test_every_memo_can_be_passed_with_an_accepted_present_and_can_be_broken() 
 func test_part_banned_by_memo_does_not_count_as_missing() -> void:
 	var memo: Dictionary = data.memos.filter(func(m: Dictionary) -> bool: return m.id == "smoke_free")[0]
 	assert_int(_judge(_facts({"chimneys": 0, "missing": {"chimney": 1}}), memo).score).is_equal(100)
+
+
+func test_the_mine_accepts_coal_and_nothing_else() -> void:
+	assert_that(Inspection.judge_coal({"part": "coal"}).verdict).is_equal(Inspection.BOOK)
+	assert_that(Inspection.judge_coal({"part": "duck"}).verdict).is_equal(Inspection.REJECTED)

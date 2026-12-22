@@ -8,6 +8,7 @@ func _shift() -> Shift:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
 	var s := Shift.new(data, rng)
+	s.plan(2)                      # a full-length day with a quota of 4
 	s.clock_in()
 	return s
 
@@ -50,15 +51,15 @@ func test_quota_is_raised_once_when_met_early() -> void:
 	var s := _shift()
 	for i in 6:
 		s.record(Inspection.COMPLIANT)
-	assert_int(s.quota).is_equal(4)
+	assert_int(s.quota).is_equal(5)
 
 
 func test_quota_is_not_raised_in_the_last_minute() -> void:
 	var s := _shift()
 	_run(s, 365.0)
-	for i in 3:
+	for i in 4:
 		s.record(Inspection.BOOK)
-	assert_int(s.quota).is_equal(3)
+	assert_int(s.quota).is_equal(4)
 
 
 func test_rejected_presents_do_not_count() -> void:
@@ -84,5 +85,25 @@ func test_grades_at_their_limits() -> void:
 
 func test_most_embarrassing_number_is_the_furthest_above_normal() -> void:
 	var normal: Dictionary = data.tuning.review.normal
-	assert_str(Review.most_embarrassing({"rejected": 2, "glue": 9, "wasted": 30, "dropped": 0}, normal)).is_equal("glue")
-	assert_str(Review.most_embarrassing({"rejected": 1, "glue": 0, "wasted": 5, "dropped": 0}, normal)).is_equal("")
+	assert_str(Review.most_embarrassing({"rejected": 2, "glue": 9, "wasted": 30, "dropped": 0, "stolen": 0, "falls": 0}, normal)).is_equal("glue")
+	assert_str(Review.most_embarrassing({"rejected": 1, "glue": 0, "wasted": 5, "dropped": 0, "stolen": 1, "falls": 1}, normal)).is_equal("")
+
+
+func test_mine_shift_is_short_and_has_no_memo_and_no_raise() -> void:
+	var rng := RandomNumberGenerator.new()
+	var s := Shift.new(data, rng)
+	s.plan(3, 0, true)
+	s.clock_in()
+	for i in 12:
+		s.record(Inspection.BOOK)
+	assert_int(s.quota).is_equal(int(data.tuning.shift.mine_quota))
+	_run(s, 89.0)
+	assert_bool(s.memo.is_empty()).is_true()
+	_run(s, 2.0)
+	assert_int(s.state).is_equal(Shift.State.REVIEW)
+
+
+func test_quota_follows_the_day_and_grows_with_the_week() -> void:
+	var s := Shift.new(data, RandomNumberGenerator.new())
+	s.plan(4, 2)
+	assert_int(s.quota).is_equal(int(data.tuning.shift.quotas[4]) + 2)

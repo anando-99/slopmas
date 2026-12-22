@@ -1,0 +1,380 @@
+{
+ "_doc": "Pace: the conductor, fillers, moments. Design: design/gdd/pacing.md",
+ "tuning": {
+  "pace": {
+   "on": true,
+   "_doc": "The conductor. design/gdd/pacing.md. Costs: how heavy a trouble feels. cap = curve(progress) * cap_scale * day_scale.",
+   "cap_scale": 6.0,
+   "day_scale": [
+    0.7,
+    0.85,
+    1.0,
+    1.0,
+    1.2
+   ],
+   "max_major": [
+    2,
+    2,
+    2,
+    2,
+    3
+   ],
+   "calm": 0.09,
+   "calm_cap": 0.2,
+   "peak_at": 0.58,
+   "peak_cap": 1.0,
+   "breather_len": 0.1,
+   "breather_cap": 0.4,
+   "finale": 60.0,
+   "finale_cap": 1.0,
+   "no_new_under": 10.0,
+   "headline_gap": [
+    24.0,
+    22.0,
+    18.0,
+    15.0,
+    12.0
+   ],
+   "repeat_gap": 80.0,
+   "family_gap": 28.0,
+   "min_gap": 6.0,
+   "cost": {
+    "villain": 3,
+    "wheel": 3,
+    "chaos": 2,
+    "window": 2,
+    "kevin": 1,
+    "gift": 2,
+    "effect": 2
+   },
+   "cost_id": {
+    "disco": 1,
+    "ducks": 1,
+    "fake_end": 1,
+    "bsod": 1,
+    "mannequin": 2,
+    "ad": 2,
+    "survey": 1,
+    "cookies": 1
+   },
+   "headline": [
+    "villain",
+    "wheel",
+    "blackout",
+    "fire_drill",
+    "lunch",
+    "gravity",
+    "turbo",
+    "low_ceiling",
+    "reply_all",
+    "tos"
+   ],
+   "family": {
+    "ad": "window",
+    "cookies": "window",
+    "update": "window",
+    "captcha": "window",
+    "survey": "window",
+    "tos": "window",
+    "reply_all": "window",
+    "blackout": "dark",
+    "disco": "dark",
+    "gravity": "physics",
+    "low_ceiling": "physics",
+    "turbo": "belt",
+    "lunch": "belt",
+    "ducks": "ducks"
+   },
+   "kevin_retry": 4.0,
+   "mercy": {
+    "behind": 0.9,
+    "rejects": 2,
+    "cap": 0.55,
+    "gap": 1.5,
+    "help_every": 40.0,
+    "help_first": 25.0,
+    "mistakes": 1,
+    "mistake_after": 0.55,
+    "first_p": 0.2
+   },
+   "pressure": {
+    "ahead": 1.2,
+    "cap": 1.3,
+    "gap": 0.7
+   },
+   "filler": {
+    "quiet": 9.0,
+    "gap": 6.0,
+    "first": 6.0,
+    "load_max": 0
+   },
+   "news": [
+    "clicked",
+    "accepted",
+    "rejected",
+    "stamped",
+    "taped",
+    "paper",
+    "bonked",
+    "snatched",
+    "heist",
+    "stolen",
+    "kevin_slipped",
+    "bananaslip",
+    "memo",
+    "consequence",
+    "sneaking",
+    "bitten",
+    "gift_attack",
+    "gift_calmed",
+    "angry_shipped",
+    "humbug_arrive",
+    "krampus_arrive",
+    "cat_arrive",
+    "mari_arrive",
+    "last_call",
+    "pace_filler",
+    "pace_moment",
+    "pace_help",
+    "alive",
+    "glued",
+    "wound",
+    "lunch",
+    "blackout",
+    "gravity",
+    "turbo"
+   ],
+   "fillers": [
+    {
+     "id": "f01",
+     "kind": "say",
+     "text": "PACE_F01",
+     "secs": 2.8,
+     "sound": "cash"
+    },
+    {
+     "id": "f02",
+     "kind": "say",
+     "text": "PACE_F02",
+     "secs": 2.8,
+     "sound": "v_mid"
+    },
+    {
+     "id": "f03",
+     "kind": "say",
+     "text": "PACE_F03",
+     "secs": 2.8,
+     "sound": "rimshot"
+    },
+    {
+     "id": "f04",
+     "kind": "say",
+     "text": "PACE_F04",
+     "secs": 2.8,
+     "sound": "aww"
+    },
+    {
+     "id": "f05",
+     "kind": "say",
+     "text": "PACE_F05",
+     "secs": 2.8,
+     "sound": "dun"
+    },
+    {
+     "id": "f06",
+     "kind": "say",
+     "text": "PACE_F06",
+     "secs": 2.8,
+     "sound": "laugh"
+    },
+    {
+     "id": "f07",
+     "kind": "say",
+     "text": "PACE_F07",
+     "secs": 2.8,
+     "sound": "v_bruh"
+    },
+    {
+     "id": "f08",
+     "kind": "say",
+     "text": "PACE_F08",
+     "secs": 2.8,
+     "sound": "sad_fart"
+    },
+    {
+     "id": "f09",
+     "kind": "gretchen",
+     "text": "PACE_F09"
+    },
+    {
+     "id": "f10",
+     "kind": "gretchen",
+     "text": "PACE_F10"
+    },
+    {
+     "id": "f11",
+     "kind": "gretchen",
+     "text": "PACE_F11"
+    },
+    {
+     "id": "f12",
+     "kind": "gretchen",
+     "text": "PACE_F12"
+    },
+    {
+     "id": "f13",
+     "kind": "gretchen",
+     "text": "PACE_F13"
+    },
+    {
+     "id": "f14",
+     "kind": "gretchen",
+     "text": "PACE_F14"
+    },
+    {
+     "id": "f15",
+     "kind": "toy",
+     "text": "PACE_F15",
+     "who": "existential"
+    },
+    {
+     "id": "f16",
+     "kind": "toy",
+     "text": "PACE_F16",
+     "who": "needy"
+    },
+    {
+     "id": "f17",
+     "kind": "toy",
+     "text": "PACE_F17",
+     "who": "diva"
+    },
+    {
+     "id": "f18",
+     "kind": "toy",
+     "text": "PACE_F18",
+     "who": "existential"
+    },
+    {
+     "id": "f19",
+     "kind": "toy",
+     "text": "PACE_F19",
+     "who": "gangster"
+    },
+    {
+     "id": "f20",
+     "kind": "toy",
+     "text": "PACE_F20",
+     "who": "influencer"
+    },
+    {
+     "id": "f21",
+     "kind": "dance",
+     "text": "PACE_F21",
+     "secs": 6.0
+    },
+    {
+     "id": "f22",
+     "kind": "dance",
+     "text": "PACE_F22",
+     "secs": 8.0
+    },
+    {
+     "id": "f23",
+     "kind": "shelf",
+     "text": "PACE_F23",
+     "count": 3,
+     "sound": "boom"
+    },
+    {
+     "id": "f24",
+     "kind": "shelf",
+     "text": "PACE_F24",
+     "count": 2,
+     "sound": "bonk"
+    },
+    {
+     "id": "f25",
+     "kind": "cough",
+     "text": "PACE_F25",
+     "sound": "burp"
+    },
+    {
+     "id": "f26",
+     "kind": "cough",
+     "text": "PACE_F26",
+     "sound": "sad_fart"
+    },
+    {
+     "id": "f27",
+     "kind": "package",
+     "text": "PACE_F27",
+     "part": "duck"
+    },
+    {
+     "id": "f28",
+     "kind": "package",
+     "text": "PACE_F28",
+     "part": "pipe"
+    },
+    {
+     "id": "f29",
+     "kind": "chat",
+     "text": "PACE_F29",
+     "pool": "CHAT_HYPE",
+     "n": 4
+    },
+    {
+     "id": "f30",
+     "kind": "chat",
+     "text": "PACE_F30",
+     "pool": "CHAT_KEVIN",
+     "n": 3
+    },
+    {
+     "id": "f31",
+     "kind": "fish",
+     "text": "PACE_F31"
+    },
+    {
+     "id": "f32",
+     "kind": "cocoa",
+     "text": "PACE_F32",
+     "sound": "burp"
+    }
+   ],
+   "moments": {
+    "chain_window": 6.0,
+    "chain_notes": [
+     1.0,
+     1.122,
+     1.26,
+     1.498,
+     1.682,
+     2.0,
+     2.244,
+     2.52
+    ],
+    "chain_max": 8,
+    "far_min": 3.2,
+    "far_xl": 4.4,
+    "far_window": 3.0,
+    "slow": 0.3,
+    "slow_secs": 0.45,
+    "double_window": 20.0,
+    "near_radius": 2.2,
+    "near_window": 3.5,
+    "near_gap": 6.0,
+    "last_secs": 2.2
+   }
+  }
+ },
+ "aura": {
+  "far_shot": 250,
+  "far_shot_xl": 600,
+  "double": 300,
+  "triple": 500,
+  "perfect_toy": 0,
+  "quota_met": 200
+ }
+}

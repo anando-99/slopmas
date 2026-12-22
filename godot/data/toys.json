@@ -7,14 +7,28 @@
 		"wheel": { "mass": 0.3, "tilts": true, "both_ways": true, "friction": 1.2, "shape": "cylinder", "size": [0.16, 0.1], "meshes": [{ "shape": "cylinder", "size": [0.16, 0.1], "color": "262626" }, { "shape": "box", "size": [0.3, 0.104, 0.04], "color": "ffffff" }] },
 		"box": { "mass": 1.5, "shape": "box", "size": [0.6, 0.5, 0.6], "meshes": [{ "shape": "box", "size": [0.6, 0.5, 0.6], "color": "8c33cc" }, { "shape": "box", "size": [0.62, 0.1, 0.62], "pos": [0, 0.02, 0], "color": "33cc66" }] },
 		"spring": { "mass": 0.3, "shape": "cylinder", "size": [0.12, 0.25], "meshes": [{ "shape": "cylinder", "size": [0.1, 0.25], "color": "b3b3bf" }, { "shape": "cylinder", "size": [0.14, 0.03], "pos": [0, -0.08, 0], "color": "e6e6f2" }, { "shape": "cylinder", "size": [0.14, 0.03], "pos": [0, 0, 0], "color": "e6e6f2" }, { "shape": "cylinder", "size": [0.14, 0.03], "pos": [0, 0.08, 0], "color": "e6e6f2" }] },
-		"clown_head": { "mass": 0.5, "tilts": true, "shape": "sphere", "size": [0.2], "meshes": [{ "shape": "sphere", "size": [0.2], "color": "ffe0cc" }, { "shape": "sphere", "size": [0.06], "pos": [0, 0, 0.21], "color": "f21a1a" }, { "shape": "sphere", "size": [0.1], "pos": [-0.19, 0.06, 0], "color": "ff8c1a" }, { "shape": "sphere", "size": [0.1], "pos": [0.19, 0.06, 0], "color": "ff8c1a" }, { "shape": "cone", "size": [0.12, 0.24], "pos": [0, 0.27, 0], "color": "1ab3f2" }] },
+		"clown_head": { "mass": 0.5, "tilts": true, "head": true, "shape": "sphere", "size": [0.2], "meshes": [{ "shape": "sphere", "size": [0.2], "color": "ffe0cc" }, { "shape": "sphere", "size": [0.06], "pos": [0, 0, 0.21], "color": "f21a1a" }, { "shape": "sphere", "size": [0.1], "pos": [-0.19, 0.06, 0], "color": "ff8c1a" }, { "shape": "sphere", "size": [0.1], "pos": [0.19, 0.06, 0], "color": "ff8c1a" }, { "shape": "cone", "size": [0.12, 0.24], "pos": [0, 0.27, 0], "color": "1ab3f2" }] },
 		"lid": { "mass": 0.3, "shape": "box", "size": [0.6, 0.05, 0.6], "meshes": [{ "shape": "box", "size": [0.6, 0.05, 0.6], "color": "33cc66" }, { "shape": "sphere", "size": [0.05], "pos": [0, 0.05, 0], "color": "f2cc1a" }] },
-		"duck": { "mass": 0.3, "junk": true, "shape": "sphere", "size": [0.15], "meshes": [{ "shape": "sphere", "size": [0.15], "color": "ffd91a" }, { "shape": "sphere", "size": [0.1], "pos": [0.09, 0.16, 0], "color": "ffd91a" }, { "shape": "box", "size": [0.1, 0.03, 0.09], "pos": [0.2, 0.14, 0], "color": "ff8019" }, { "shape": "sphere", "size": [0.02], "pos": [0.16, 0.2, 0.06], "color": "111111" }, { "shape": "sphere", "size": [0.02], "pos": [0.16, 0.2, -0.06], "color": "111111" }] },
-		"fish": { "mass": 0.4, "junk": true, "shape": "box", "size": [0.45, 0.18, 0.1], "meshes": [{ "shape": "box", "size": [0.34, 0.18, 0.1], "color": "6699b3" }, { "shape": "box", "size": [0.1, 0.22, 0.04], "pos": [-0.21, 0, 0], "color": "4d7a99" }, { "shape": "sphere", "size": [0.035], "pos": [0.1, 0.03, 0.05], "color": "ffffff" }, { "shape": "sphere", "size": [0.016], "pos": [0.1, 0.015, 0.08], "color": "111111" }, { "shape": "box", "size": [0.02, 0.02, 0.09], "pos": [0.17, -0.05, 0], "color": "b34d4d" }] }
+		"duck": { "mass": 0.3, "junk": true, "land": "quack", "shape": "sphere", "size": [0.15], "meshes": [{ "shape": "sphere", "size": [0.15], "color": "ffd91a" }, { "shape": "sphere", "size": [0.1], "pos": [0.09, 0.16, 0], "color": "ffd91a" }, { "shape": "box", "size": [0.1, 0.03, 0.09], "pos": [0.2, 0.14, 0], "color": "ff8019" }, { "shape": "sphere", "size": [0.02], "pos": [0.16, 0.2, 0.06], "color": "111111" }, { "shape": "sphere", "size": [0.02], "pos": [0.16, 0.2, -0.06], "color": "111111" }] },
+		"fish": { "mass": 0.4, "junk": true, "shape": "box", "size": [0.45, 0.18, 0.1], "meshes": [{ "shape": "box", "size": [0.34, 0.18, 0.1], "color": "6699b3" }, { "shape": "box", "size": [0.1, 0.22, 0.04], "pos": [-0.21, 0, 0], "color": "4d7a99" }, { "shape": "sphere", "size": [0.035], "pos": [0.1, 0.03, 0.05], "color": "ffffff" }, { "shape": "sphere", "size": [0.016], "pos": [0.1, 0.015, 0.08], "color": "111111" }, { "shape": "box", "size": [0.02, 0.02, 0.09], "pos": [0.17, -0.05, 0], "color": "b34d4d" }] },
+		"bear_body": {"mass": 1.4, "shape": "box", "size": [0.5, 0.52, 0.4], "meshes": [{"shape": "sphere", "size": [0.28], "scale": [1, 1.05, 0.88], "color": "a8692f"}, {"shape": "sphere", "size": [0.2], "pos": [0, -0.02, 0.11], "scale": [1, 1.1, 0.8], "color": "e8c48a"}, {"shape": "box", "size": [0.16, 0.07, 0.05], "pos": [0, 0.23, 0.2], "color": "d92626"}]},
+		"bear_head": {"mass": 0.5, "tilts": true, "head": true, "shape": "sphere", "size": [0.2], "meshes": [{"shape": "sphere", "size": [0.21], "color": "a8692f"}, {"shape": "sphere", "size": [0.08], "pos": [-0.16, 0.16, 0], "color": "a8692f"}, {"shape": "sphere", "size": [0.08], "pos": [0.16, 0.16, 0], "color": "a8692f"}, {"shape": "sphere", "size": [0.1], "pos": [0, -0.05, 0.15], "color": "e8c48a"}, {"shape": "sphere", "size": [0.035], "pos": [0, -0.01, 0.24], "color": "1a1a1a"}]},
+		"paw": {"mass": 0.25, "shape": "cylinder", "size": [0.085, 0.26], "meshes": [{"shape": "cylinder", "size": [0.085, 0.24], "color": "a8692f"}, {"shape": "sphere", "size": [0.095], "pos": [0, 0.12, 0], "scale": [1, 0.6, 1], "color": "e8c48a"}]},
+		"tube": {"mass": 1.2, "shape": "cylinder", "size": [0.16, 0.7], "meshes": [{"shape": "cylinder", "size": [0.16, 0.7], "color": "f2f2f2"}, {"shape": "cylinder", "size": [0.167, 0.08], "pos": [0, -0.12, 0], "color": "d92626"}, {"shape": "sphere", "size": [0.08], "pos": [0, 0.14, 0.12], "color": "3db8ff"}, {"shape": "cylinder", "size": [0.11, 0.08], "pos": [0, -0.36, 0], "color": "444a52"}]},
+		"nose": {"mass": 0.3, "tilts": true, "head": true, "shape": "cylinder", "size": [0.13, 0.28], "meshes": [{"shape": "cone", "size": [0.17, 0.32], "pos": [0, 0.02, 0], "color": "d92626"}, {"shape": "sphere", "size": [0.04], "pos": [0, 0.18, 0], "color": "f2cc1a"}]},
+		"fin": {"mass": 0.2, "both_ways": true, "shape": "box", "size": [0.22, 0.26, 0.04], "meshes": [{"shape": "box", "size": [0.22, 0.26, 0.04], "color": "2e9e4f"}, {"shape": "box", "size": [0.06, 0.28, 0.05], "pos": [0.1, 0, 0], "color": "f2cc1a"}]},
+		"goose_body": {"mass": 1.3, "shape": "box", "size": [0.52, 0.34, 0.36], "meshes": [{"shape": "sphere", "size": [0.2], "scale": [1.4, 0.95, 1], "color": "fafafa"}, {"shape": "cone", "size": [0.1, 0.2], "pos": [-0.28, 0.08, 0], "color": "e6e6e6"}, {"shape": "box", "size": [0.14, 0.03, 0.1], "pos": [0.06, -0.17, 0.09], "color": "ff8019"}, {"shape": "box", "size": [0.14, 0.03, 0.1], "pos": [0.06, -0.17, -0.09], "color": "ff8019"}]},
+		"goose_neck": {"mass": 0.4, "tilts": true, "head": true, "shape": "cylinder", "size": [0.08, 0.46], "meshes": [{"shape": "cylinder", "size": [0.055, 0.42], "color": "fafafa"}, {"shape": "sphere", "size": [0.09], "pos": [0.02, 0.23, 0], "color": "fafafa"}, {"shape": "box", "size": [0.15, 0.05, 0.07], "pos": [0.14, 0.21, 0], "color": "ff8019"}, {"shape": "box", "size": [0.02, 0.03, 0.2], "pos": [0.06, 0.29, 0], "color": "1a1a1a"}]},
+		"wing": {"mass": 0.2, "both_ways": true, "shape": "box", "size": [0.3, 0.05, 0.2], "meshes": [{"shape": "box", "size": [0.3, 0.05, 0.2], "color": "dfe6ee"}, {"shape": "box", "size": [0.12, 0.055, 0.14], "pos": [-0.12, 0, 0], "color": "b9c4d1"}]},
+		"banana": {"mass": 0.25, "junk": true, "slippery": true, "friction": 0.1, "shape": "box", "size": [0.34, 0.09, 0.12], "meshes": [{"shape": "box", "size": [0.2, 0.08, 0.1], "color": "ffe135"}, {"shape": "box", "size": [0.1, 0.07, 0.09], "pos": [0.12, 0.035, 0], "color": "ffe135"}, {"shape": "box", "size": [0.1, 0.07, 0.09], "pos": [-0.12, 0.035, 0], "color": "ffe135"}, {"shape": "box", "size": [0.04, 0.05, 0.05], "pos": [0.18, 0.07, 0], "color": "5a4312"}]},
+		"pipe": {"mass": 0.9, "junk": true, "land": "pipe", "shape": "cylinder", "size": [0.06, 0.7], "meshes": [{"shape": "cylinder", "size": [0.055, 0.7], "color": "9aa3ad"}, {"shape": "cylinder", "size": [0.075, 0.08], "pos": [0, 0.31, 0], "color": "6d757e"}, {"shape": "cylinder", "size": [0.075, 0.08], "pos": [0, -0.31, 0], "color": "6d757e"}]},
+		"chicken": {"mass": 0.35, "junk": true, "land": "chicken", "shape": "box", "size": [0.2, 0.42, 0.16], "meshes": [{"shape": "sphere", "size": [0.12], "pos": [0, -0.08, 0], "scale": [0.9, 1.2, 0.8], "color": "ffd24a"}, {"shape": "cylinder", "size": [0.04, 0.2], "pos": [0, 0.1, 0], "color": "ffd24a"}, {"shape": "sphere", "size": [0.065], "pos": [0, 0.2, 0], "color": "ffd24a"}, {"shape": "box", "size": [0.03, 0.07, 0.1], "pos": [0, 0.27, 0], "color": "d92626"}, {"shape": "cone", "size": [0.03, 0.08], "pos": [0, 0.18, 0.08], "color": "ff8019"}]},
+		"toilet": {"mass": 0.8, "junk": true, "land": "flush", "shape": "box", "size": [0.26, 0.34, 0.34], "meshes": [{"shape": "cylinder", "size": [0.13, 0.16], "pos": [0, -0.05, 0.04], "color": "fafafa"}, {"shape": "cylinder", "size": [0.145, 0.03], "pos": [0, 0.04, 0.04], "color": "cfe3f2"}, {"shape": "box", "size": [0.24, 0.2, 0.09], "pos": [0, 0.1, -0.12], "color": "fafafa"}, {"shape": "sphere", "size": [0.07], "pos": [0, 0.1, 0.04], "color": "ffd9b8"}]},
+		"coal": {"mass": 0.5, "land": "pickaxe", "shape": "box", "size": [0.22, 0.2, 0.22], "meshes": [{"shape": "sphere", "size": [0.14], "scale": [1, 0.9, 1.05], "color": "1f1f24"}, {"shape": "box", "size": [0.15, 0.15, 0.16], "pos": [0.03, 0.02, 0], "color": "2b2b33"}]}
 	},
 	"toys": {
 		"train": {
-			"base": "chassis", "behaviour": "drive", "eyes": { "pos": [-0.07, 0.42, 0], "gap": 0.24, "yaw": 90 },
+			"base": "chassis", "day": 0, "behaviour": "drive", "eyes": { "pos": [-0.07, 0.42, 0], "gap": 0.24, "yaw": 90 },
 			"sockets": [
 				{ "part": "cab", "pos": [-0.3, 0.375, 0] },
 				{ "part": "chimney", "pos": [0.4, 0.3, 0] },
@@ -25,11 +39,38 @@
 			]
 		},
 		"jack": {
-			"base": "box", "behaviour": "pop", "eyes": { "pos": [0, 0.1, 0.31], "gap": 0.26, "yaw": 0 },
+			"base": "box", "day": 0, "behaviour": "pop", "eyes": { "pos": [0, 0.1, 0.31], "gap": 0.26, "yaw": 0 },
 			"sockets": [
 				{ "part": "spring", "pos": [0, 0.375, 0] },
 				{ "part": "clown_head", "pos": [0, 0.7, 0] },
 				{ "part": "lid", "pos": [0, 0.55, -0.33], "rot": [-90, 0, 0] }
+			]
+		},
+		"bear": {
+			"base": "bear_body", "day": 1, "behaviour": "dance", "eyes": { "pos": [0, 0.52, 0.2], "gap": 0.17, "yaw": 0 },
+			"sockets": [
+				{ "part": "bear_head", "pos": [0, 0.45, 0] },
+				{ "part": "paw", "pos": [0.35, 0.08, 0.05], "rot": [0, 0, -90] },
+				{ "part": "paw", "pos": [-0.35, 0.08, 0.05], "rot": [0, 0, 90] },
+				{ "part": "paw", "pos": [0.15, -0.17, 0.3], "rot": [90, 0, 0] },
+				{ "part": "paw", "pos": [-0.15, -0.17, 0.3], "rot": [90, 0, 0] }
+			]
+		},
+		"rocket": {
+			"base": "tube", "day": 2, "behaviour": "fly", "eyes": { "pos": [0, 0.14, 0.2], "gap": 0.2, "yaw": 0 },
+			"sockets": [
+				{ "part": "nose", "pos": [0, 0.49, 0] },
+				{ "part": "fin", "pos": [0.27, -0.2, 0] },
+				{ "part": "fin", "pos": [-0.135, -0.2, -0.234], "rot": [0, 120, 0] },
+				{ "part": "fin", "pos": [-0.135, -0.2, 0.234], "rot": [0, 240, 0] }
+			]
+		},
+		"goose": {
+			"base": "goose_body", "day": 3, "behaviour": "chase", "eyes": { "pos": [0.34, 0.56, 0], "gap": 0.17, "yaw": 90 },
+			"sockets": [
+				{ "part": "goose_neck", "pos": [0.24, 0.34, 0] },
+				{ "part": "wing", "pos": [-0.02, 0.04, 0.22], "rot": [90, 0, 0] },
+				{ "part": "wing", "pos": [-0.02, 0.04, -0.22], "rot": [-90, 0, 0] }
 			]
 		}
 	}

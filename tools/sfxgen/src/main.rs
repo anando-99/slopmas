@@ -1,7 +1,17 @@
-//! Generates every sound in Larpmas as 16-bit mono WAV files. Design: design/gdd/funny-sound.md
+//! Generates every sound in SLOPMAS as 16-bit mono WAV files. Design: design/gdd/funny-sound.md
 //! Run: cargo run --manifest-path tools/sfxgen/Cargo.toml -- godot/assets/audio
 use std::f32::consts::TAU;
 use std::{env, fs, path::Path};
+
+mod gifts;
+mod guns;
+mod meme;
+mod punish;
+mod moon;
+mod santa;
+mod songs;
+mod villains;
+mod voice;
 
 const SR: f32 = 44100.0;
 type Buf = Vec<f32>;
@@ -119,40 +129,36 @@ fn syllable(i: u32) -> Buf {
     out
 }
 
-/// Chorus of "Jingle Bells" (1857, public domain) on a tired little office synth.
-fn music() -> Buf {
-    let beat = 0.34;
-    let tune: &[(f32, f32)] = &[
-        (76., 1.), (76., 1.), (76., 2.), (76., 1.), (76., 1.), (76., 2.), (76., 1.), (79., 1.), (72., 1.5), (74., 0.5), (76., 4.),
-        (77., 1.), (77., 1.), (77., 1.5), (77., 0.5), (77., 1.), (76., 1.), (76., 1.), (76., 0.5), (76., 0.5), (76., 1.), (74., 1.), (74., 1.), (76., 1.), (74., 2.), (79., 2.),
-        (76., 1.), (76., 1.), (76., 2.), (76., 1.), (76., 1.), (76., 2.), (76., 1.), (79., 1.), (72., 1.5), (74., 0.5), (76., 4.),
-        (77., 1.), (77., 1.), (77., 1.5), (77., 0.5), (77., 1.), (76., 1.), (76., 1.), (76., 0.5), (76., 0.5), (79., 1.), (79., 1.), (77., 1.), (74., 1.), (72., 4.),
-    ];
-    let chords = [48., 48., 48., 48., 53., 48., 50., 55., 48., 48., 48., 48., 53., 48., 55., 48.];
-    let mut out = vec![0.0; (64.0 * beat * SR) as usize];
-    let len = out.len();
-    let mut r = Rng(9);
-    let mut at = 0.0;
-    for &(p, beats) in tune {
-        let f = note(p) * (1.0 + 0.012 * r.next()); // nobody has tuned it since 1994
-        mix(&mut out, &tone(beats * beat * 0.95, Wave::Square, |t| f * vib(t, 4.0 * beats, 0.008), pluck(1.2)), at * beat, 0.16);
-        at += beats;
-    }
-    for (bar, &c) in chords.iter().enumerate() {
-        for q in 0..4 {
-            let when = (bar * 4 + q) as f32 * beat;
-            if q % 2 == 0 {
-                mix(&mut out, &tone(beat, Wave::Sine, |_| note(c - if q == 2 { 5.0 } else { 0.0 }), pluck(1.5)), when, 0.4);
-            } else {
-                for k in [12., 16., 19.] {
-                    mix(&mut out, &tone(beat * 0.5, Wave::Square, |_| note(c + k), pluck(2.0)), when, 0.05);
-                }
-            }
-            mix(&mut out, &reson(&noise(0.05, 5 + q as u32, |t| (1.0 - t).powi(3)), |_| 7000.0, 2500.0), when, 0.5);
+/// Push a sound until it squares off. Louder, uglier, funnier.
+fn drive(b: &[f32], k: f32) -> Buf {
+    let top = b.iter().fold(1e-6f32, |a, x| a.max(x.abs()));
+    b.iter().map(|x| (x / top * k).tanh() * 0.8).collect()
+}
+
+/// A cheap echoing corridor: four combs and two all-passes. The tail makes the sound `secs` longer.
+fn reverb(b: &[f32], secs: f32, wet: f32) -> Buf {
+    let n = b.len() + (secs * SR) as usize;
+    let mut sum = vec![0.0; n];
+    for d in [1557usize, 1617, 1491, 1422] {
+        let keep = 10f32.powf(-3.0 * d as f32 / SR / secs);
+        let mut line = vec![0.0f32; d];
+        let mut dull = 0.0;
+        for i in 0..n {
+            let y = line[i % d];
+            dull += (y - dull) * 0.6;
+            line[i % d] = b.get(i).copied().unwrap_or(0.0) + dull * keep;
+            sum[i] += y * 0.25;
         }
     }
-    out.truncate(len); // exact length, so it loops
-    out
+    for d in [225usize, 556] {
+        let mut line = vec![0.0f32; d];
+        for (i, x) in sum.iter_mut().enumerate() {
+            let y = line[i % d];
+            line[i % d] = *x + y * 0.5;
+            *x = y - *x * 0.5;
+        }
+    }
+    (0..n).map(|i| b.get(i).copied().unwrap_or(0.0) * (1.0 - wet * 0.5) + sum[i] * wet).collect()
 }
 
 fn all() -> Vec<(String, Buf)> {
@@ -241,19 +247,43 @@ fn all() -> Vec<(String, Buf)> {
     for i in 0..8 {
         add(&format!("gib_{i}"), syllable(i));
     }
-    add("music", music());
+    v.extend(meme::all());
+    v.extend(punish::all());
+    v.extend(moon::all());
+    v.extend(santa::all());
+    v.extend(voice::all());
+    v.extend(villains::all());
+    v.extend(gifts::all());
+    v.extend(guns::all());
+    v.extend(songs::all());
     v
 }
 
-/// Scale to a fixed peak so no file is louder than it should be, and fade the last few samples.
-fn finish(mut b: Buf, peak: f32, looped: bool) -> Vec<i16> {
-    let m = b.iter().fold(1e-6f32, |a, x| a.max(x.abs()));
+/// Loudest tenth of a second, as an average level.
+fn loudness(b: &[f32]) -> f32 {
+    b.chunks(SR as usize / 10).map(|c| (c.iter().map(|x| x * x).sum::<f32>() / (SR / 10.0).min(b.len() as f32)).sqrt()).fold(1e-6, f32::max)
+}
+
+/// Bring a sound to a target loudness without clipping, and fade the last few samples.
+fn finish(mut b: Buf, loud: f32, looped: bool) -> Vec<i16> {
+    let peak = b.iter().fold(1e-6f32, |a, x| a.max(x.abs()));
+    let gain = (loud / loudness(&b)).min(0.89 / peak);
     let n = b.len();
     for (i, x) in b.iter_mut().enumerate() {
         let fade = if looped { 1.0 } else { ((n - i) as f32 / 200.0).min(1.0) };
-        *x = *x / m * peak * fade;
+        *x *= gain * fade;
     }
     b.iter().map(|x| (x * 32767.0) as i16).collect()
+}
+
+/// The punchlines are louder than the setup.
+fn level(name: &str) -> f32 {
+    match name {
+        "boom" | "airhorn" | "pipe" | "explosion" | "dun" | "v_bruh" | "v_no" | "v_kevin" => 0.34,
+        "step" | "ui_tick" | "type" => 0.08,
+        _ if name.starts_with("music") => 0.2,
+        _ => 0.22,
+    }
 }
 
 fn wav(s: &[i16]) -> Vec<u8> {
@@ -281,7 +311,7 @@ fn main() -> std::io::Result<()> {
     let out = env::args().nth(1).unwrap_or_else(|| "godot/assets/audio".into());
     fs::create_dir_all(&out)?;
     for (name, buf) in all() {
-        let s = finish(buf, if name == "music" { 0.5 } else { 0.8 }, name == "music");
+        let s = finish(buf, level(&name), name.starts_with("music"));
         fs::write(Path::new(&out).join(format!("{name}.wav")), wav(&s))?;
         println!("{name}.wav {:.2}s", s.len() as f32 / SR);
     }

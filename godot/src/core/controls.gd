@@ -9,7 +9,7 @@ const KEYS := {
 const MOUSE := {&"use": MOUSE_BUTTON_LEFT, &"throw": MOUSE_BUTTON_RIGHT, &"farther": MOUSE_BUTTON_WHEEL_UP, &"nearer": MOUSE_BUTTON_WHEEL_DOWN}
 const PAD := {
 	&"use": JOY_BUTTON_A, &"throw": JOY_BUTTON_RIGHT_SHOULDER, &"turn": JOY_BUTTON_LEFT_SHOULDER, &"glue": JOY_BUTTON_X,
-	&"wind": JOY_BUTTON_Y, &"stamp": JOY_BUTTON_B, &"farther": JOY_BUTTON_DPAD_UP, &"nearer": JOY_BUTTON_DPAD_DOWN,
+	&"wind": JOY_BUTTON_Y, &"stamp": JOY_BUTTON_B, &"farther": JOY_BUTTON_DPAD_UP, &"nearer": JOY_BUTTON_DPAD_DOWN, &"free_mouse": JOY_BUTTON_START,
 }
 const STICKS := {
 	&"left": [JOY_AXIS_LEFT_X, -1.0], &"right": [JOY_AXIS_LEFT_X, 1.0], &"forward": [JOY_AXIS_LEFT_Y, -1.0], &"back": [JOY_AXIS_LEFT_Y, 1.0],

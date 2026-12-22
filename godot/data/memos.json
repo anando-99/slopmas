@@ -8,6 +8,10 @@
 		{ "id": "smoke_free", "fact": "chimneys", "op": "max", "value": 0, "bans": "chimney" },
 		{ "id": "inverted_delivery", "fact": "upside_down", "op": "min", "value": 1 },
 		{ "id": "duck_initiative", "fact": "ducks", "op": "min", "value": 1, "request": "duck" },
-		{ "id": "approachable", "fact": "sloppiness", "op": "min", "value": 8 }
+		{ "id": "approachable", "fact": "sloppiness", "op": "min", "value": 8 },
+		{ "id": "six_seven", "fact": "tapes", "op": "min", "value": 6 },
+		{ "id": "omega_three", "fact": "fish", "op": "min", "value": 1, "request": "fish" },
+		{ "id": "pipeline", "fact": "pipes", "op": "min", "value": 1, "request": "pipe" },
+		{ "id": "banana_bonus", "fact": "bananas", "op": "min", "value": 1, "request": "banana" }
 	]
 }

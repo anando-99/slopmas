@@ -55,3 +55,11 @@ Listens to: Elf Movement, Elf-Magic Handling, Toy Assembly, Wind-Up Behaviour, C
 
 - Every event in the table plays its sound (automated check that every named file exists).
 - A long Gretchen line can be skipped and its voice stops at once.
+
+## Added 2026-12-20
+
+- Ten tracks, all public-domain tunes: one per weekday, plus title, wellness, mine and ending. The last 30 seconds still speed up.
+- A small speech synth in `tools/sfxgen` says about twenty real words ("bruh", "skill issue", "six seven").
+- **Soundboard**: big moments play one random joke sound on top of the normal one, at most one every 1.2 s so they stay readable.
+- Every file is levelled to the same loudness; punchlines are set louder. A limiter on the output protects ears.
+- Music is muffled while a window is in the way.

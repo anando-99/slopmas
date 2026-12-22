@@ -8,6 +8,7 @@ const CRUMPLE := 0.02              ## paper sits this far off the toy's box
 
 var toy: Part = null               ## the covered toy
 var held_pos := Vector3.ZERO
+var wind_up: WindUp = null         ## finishes a pending crank before sealing the toy
 var _paper: SoftBody3D = null
 var _box: StaticBody3D = null      ## paper collides with this plain box; the toy's exact shape pokes through
 var _bounds := AABB()              ## the toy's box, in the toy's space
@@ -18,7 +19,8 @@ var _t: Dictionary
 var _n := 0
 var _data: GameData
 var _events: Events
-var _material: ShaderMaterial
+var _design := 0                   ## which of GiftPaper's papers this sheet is
+var _rng := RandomNumberGenerator.new()
 var _floor_y := 0.0
 
 
@@ -28,10 +30,7 @@ func setup(data: GameData, ev: Events, table_top: float) -> void:
 	_t = data.tuning.wrap
 	_n = int(_t.points)
 	_floor_y = table_top
-	var sh := Shader.new()
-	sh.code = "shader_type spatial; render_mode cull_disabled; void fragment() { vec3 s = mix(vec3(0.82, 0.08, 0.12), vec3(0.96), step(0.5, fract((UV.x + UV.y) * 7.0))); vec2 d = fract(UV * 9.0) - 0.5; s = mix(s, vec3(0.1, 0.6, 0.25), step(length(d), 0.16)); ALBEDO = FRONT_FACING ? s : vec3(0.86, 0.82, 0.72); ROUGHNESS = 0.85; }"
-	_material = ShaderMaterial.new()
-	_material.shader = sh
+	_rng.randomize()
 
 
 ## Drop a fresh sheet over the toy nearest the middle of the table.
@@ -49,13 +48,15 @@ func pull_sheet() -> void:
 
 func _toy_on_table() -> Part:
 	var best: Part = null
-	var best_d: float = _t.table_radius
+	var best_d := INF
+	var half := Room.TABLE_SIZE / 2.0 + Vector2.ONE * float(_t.table_edge)
 	for p: Part in get_tree().get_nodes_in_group(&"parts"):
 		var r := p.root()
 		if r.is_present() or r.toy == "" or r.global_position.y < _floor_y:
 			continue
-		var d := Vector2(r.global_position.x - global_position.x, r.global_position.z - global_position.z).length()
-		if d < best_d:
+		var off := Vector2(r.global_position.x - global_position.x, r.global_position.z - global_position.z)
+		var d := off.length()
+		if d < best_d and absf(off.x) < half.x and absf(off.y) < half.y:
 			best_d = d
 			best = r
 	return best
@@ -63,6 +64,9 @@ func _toy_on_table() -> Part:
 
 func _cover(p: Part) -> void:
 	_bounds = p.bounds().grow(CRUMPLE)
+	var to_middle := Vector3(global_position.x - p.global_position.x, 0, global_position.z - p.global_position.z)
+	for body: Part in [p] + p.wheels:
+		body.global_position += to_middle
 	p.covered = true
 	for body: Part in [p] + p.wheels:
 		body.freeze = true
@@ -88,7 +92,9 @@ func _drop_sheet() -> void:
 	mesh.subdivide_depth = _n - 2
 	_paper = SoftBody3D.new()
 	_paper.mesh = mesh
-	_paper.material_override = _material
+	_design = _rng.randi_range(0, GiftPaper.count() - 1)
+	_paper.material_override = GiftPaper.material(_design)
+	_events.say("PAPER_NAME_%d" % _design, 1.3)
 	_paper.collision_layer = PAPER_LAYER
 	_paper.collision_mask = Part.WORLD | BOX_LAYER
 	_paper.total_mass = _t.mass
@@ -249,12 +255,15 @@ func stamp() -> Part:
 		return null
 	let_go()
 	var p := toy
+	if p.crank_left > 0.0 and wind_up != null:
+		p.crank_left = 0.0
+		wind_up._start(p)
 	var f := p.facts()
 	f.tapes = _tape.size()
 	f.wrapped = wrapped_percent()
 	var skin := MeshInstance3D.new()
 	skin.mesh = _bake(p)
-	skin.material_override = _material
+	skin.material_override = GiftPaper.material(_design)
 	var look := Node3D.new()
 	look.add_child(skin)
 	p.add_child(look)
@@ -262,6 +271,10 @@ func stamp() -> Part:
 	for b in _bits:
 		b.reparent(look, true)
 	_bits.clear()
+	var tag := GiftPaper.tag_text(_rng)
+	GiftPaper.dress(look, _bounds, _design, tag)
+	p.set_meta(&"paper", _design)
+	p.set_meta(&"tag", tag)
 	_solidify(p)
 	p.sealed_facts = f
 	p.covered = false

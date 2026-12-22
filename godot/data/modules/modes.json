@@ -1,0 +1,1069 @@
+{
+ "_doc": "Overtime, the shift of the day, week themes, orders: design/gdd/modes.md. Text: assets/text/modes.csv",
+ "tuning": {
+  "modes": {
+   "unlock": {
+    "overtime": 1,
+    "daily": 1
+   },
+   "overtime": {
+    "start": 90.0,
+    "ok": 18.0,
+    "book": 28.0,
+    "ramp": 420.0,
+    "max_progress": 1.6,
+    "every": 60.0,
+    "memo_every": 150.0,
+    "sample": 5.0,
+    "track": "4",
+    "day": 4,
+    "table": 5,
+    "end_wait": 1.8,
+    "first_toy": "train",
+    "medals": [
+     [
+      "bronze",
+      10000
+     ],
+     [
+      "silver",
+      30000
+     ],
+     [
+      "gold",
+      70000
+     ],
+     [
+      "platinum",
+      140000
+     ]
+    ],
+    "ladder": [
+     "ducks",
+     "kevin_fast",
+     "disco",
+     "bananas",
+     "twin",
+     "tunnel",
+     "gravity",
+     "turbo",
+     "noodle",
+     "upside"
+    ]
+   },
+   "daily": {
+    "epoch": "2026-12-21",
+    "single_days": 7,
+    "seconds": 240.0,
+    "track": "3",
+    "calendar_days": 28,
+    "goals": [
+     {
+      "type": "ship",
+      "min": 3,
+      "max": 5
+     },
+     {
+      "type": "perfect",
+      "min": 2,
+      "max": 3
+     },
+     {
+      "type": "clean",
+      "min": 3,
+      "max": 4
+     },
+     {
+      "type": "aura",
+      "min": 4000,
+      "max": 9000,
+      "step": 500
+     }
+    ],
+    "easy": [
+     {
+      "type": "ship",
+      "min": 3,
+      "max": 4
+     }
+    ],
+    "prefer": {
+     "silent": {
+      "type": "aura",
+      "min": 3000,
+      "max": 5000,
+      "step": 500
+     }
+    }
+   },
+   "clause": {
+    "from_week": 1
+   },
+   "noise": {
+    "events": [
+     "honked",
+     "bonked",
+     "pressed",
+     "popped",
+     "bitten",
+     "bananaslip"
+    ],
+    "landed_speed": 4.5,
+    "cost": 60,
+    "gap": 0.6
+   },
+   "banana": {
+    "every": 9.0,
+    "cap": 5
+   },
+   "ducks": {
+    "every": 24.0
+   },
+   "parcel": {
+    "color": "d0202a",
+    "ribbon": "f2c21a"
+   },
+   "orders": {
+    "from_day": 1,
+    "chance": 0.5,
+    "at": [
+     0.22,
+     0.55
+    ],
+    "reward": 2500,
+    "list": [
+     {
+      "id": "train_nowheels",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "train"
+       ],
+       [
+        "wheels",
+        "max",
+        0
+       ]
+      ]
+     },
+     {
+      "id": "train_threewheels",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "train"
+       ],
+       [
+        "wheels",
+        "eq",
+        3
+       ]
+      ]
+     },
+     {
+      "id": "train_nochimney",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "train"
+       ],
+       [
+        "chimneys",
+        "max",
+        0
+       ]
+      ]
+     },
+     {
+      "id": "train_nocab",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "train"
+       ],
+       [
+        "missing_cab",
+        "min",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "train_alive",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "train"
+       ],
+       [
+        "running",
+        "min",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "jack_nolid",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "jack"
+       ],
+       [
+        "missing_lid",
+        "min",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "jack_nohead",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "jack"
+       ],
+       [
+        "missing_clown_head",
+        "min",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "jack_nospring",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "jack"
+       ],
+       [
+        "missing_spring",
+        "min",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "jack_crooked",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "jack"
+       ],
+       [
+        "worst_tilt",
+        "min",
+        20
+       ]
+      ]
+     },
+     {
+      "id": "bear_headless",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "bear"
+       ],
+       [
+        "missing_bear_head",
+        "min",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "bear_twopaws",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "bear"
+       ],
+       [
+        "missing_paw",
+        "eq",
+        2
+       ]
+      ]
+     },
+     {
+      "id": "bear_pawless",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "bear"
+       ],
+       [
+        "missing_paw",
+        "eq",
+        4
+       ]
+      ]
+     },
+     {
+      "id": "bear_glued",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "bear"
+       ],
+       [
+        "glued",
+        "min",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "rocket_nofins",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "rocket"
+       ],
+       [
+        "missing_fin",
+        "eq",
+        3
+       ]
+      ]
+     },
+     {
+      "id": "rocket_nonose",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "rocket"
+       ],
+       [
+        "missing_nose",
+        "min",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "rocket_onefin",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "rocket"
+       ],
+       [
+        "missing_fin",
+        "eq",
+        2
+       ]
+      ]
+     },
+     {
+      "id": "rocket_alive",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "rocket"
+       ],
+       [
+        "running",
+        "min",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "goose_wingless",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "goose"
+       ],
+       [
+        "missing_wing",
+        "eq",
+        2
+       ]
+      ]
+     },
+     {
+      "id": "goose_neckless",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "goose"
+       ],
+       [
+        "missing_goose_neck",
+        "min",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "goose_onewing",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "goose"
+       ],
+       [
+        "missing_wing",
+        "eq",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "goose_alive",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "goose"
+       ],
+       [
+        "running",
+        "min",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "any_crooked",
+      "checks": [
+       [
+        "worst_tilt",
+        "min",
+        20
+       ]
+      ]
+     },
+     {
+      "id": "any_glued",
+      "checks": [
+       [
+        "glued",
+        "min",
+        3
+       ]
+      ]
+     },
+     {
+      "id": "any_alive",
+      "checks": [
+       [
+        "running",
+        "min",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "any_tape_six",
+      "checks": [
+       [
+        "tapes",
+        "min",
+        6
+       ]
+      ]
+     },
+     {
+      "id": "any_tape_one",
+      "checks": [
+       [
+        "tapes",
+        "eq",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "any_casual",
+      "checks": [
+       [
+        "wrapped",
+        "max",
+        40
+       ]
+      ]
+     },
+     {
+      "id": "any_upside",
+      "checks": [
+       [
+        "upside_down",
+        "min",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "train_crooked",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "train"
+       ],
+       [
+        "worst_tilt",
+        "min",
+        20
+       ]
+      ]
+     },
+     {
+      "id": "bear_alive",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "bear"
+       ],
+       [
+        "running",
+        "min",
+        1
+       ]
+      ]
+     },
+     {
+      "id": "jack_alive",
+      "checks": [
+       [
+        "toy",
+        "eq",
+        "jack"
+       ],
+       [
+        "running",
+        "min",
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "twists": [
+    {
+     "id": "goose",
+     "group": "toy",
+     "mild": true,
+     "kind": "pool",
+     "toys": [
+      "goose"
+     ]
+    },
+    {
+     "id": "train",
+     "group": "toy",
+     "mild": true,
+     "kind": "pool",
+     "toys": [
+      "train"
+     ]
+    },
+    {
+     "id": "bear",
+     "group": "toy",
+     "mild": true,
+     "kind": "pool",
+     "toys": [
+      "bear"
+     ]
+    },
+    {
+     "id": "rocket",
+     "group": "toy",
+     "mild": true,
+     "kind": "pool",
+     "toys": [
+      "rocket"
+     ]
+    },
+    {
+     "id": "jack",
+     "group": "toy",
+     "mild": true,
+     "kind": "pool",
+     "toys": [
+      "jack"
+     ]
+    },
+    {
+     "id": "gravity",
+     "group": "world",
+     "mild": false,
+     "kind": "gravity",
+     "mult": 0.12
+    },
+    {
+     "id": "heavy",
+     "group": "world",
+     "mild": false,
+     "kind": "gravity",
+     "mult": 1.9
+    },
+    {
+     "id": "dark",
+     "group": "light",
+     "mild": false,
+     "kind": "mood",
+     "mood": "blackout"
+    },
+    {
+     "id": "disco",
+     "group": "light",
+     "mild": true,
+     "kind": "mood",
+     "mood": "disco"
+    },
+    {
+     "id": "tunnel",
+     "group": "light",
+     "mild": false,
+     "kind": "fov",
+     "fov": 52.0
+    },
+    {
+     "id": "turbo",
+     "group": "belt",
+     "mild": false,
+     "kind": "turbo"
+    },
+    {
+     "id": "slowbelt",
+     "group": "belt",
+     "mild": true,
+     "kind": "tune",
+     "set": [
+      [
+       "conveyor",
+       "speed_start",
+       "mul",
+       0.55
+      ],
+      [
+       "conveyor",
+       "speed_end",
+       "mul",
+       0.55
+      ],
+      [
+       "conveyor",
+       "interval_start",
+       "mul",
+       1.5
+      ],
+      [
+       "conveyor",
+       "interval_end",
+       "mul",
+       1.5
+      ]
+     ]
+    },
+    {
+     "id": "buffet",
+     "group": "belt",
+     "mild": true,
+     "kind": "tune",
+     "set": [
+      [
+       "conveyor",
+       "interval_start",
+       "mul",
+       0.5
+      ],
+      [
+       "conveyor",
+       "interval_end",
+       "mul",
+       0.5
+      ]
+     ]
+    },
+    {
+     "id": "sugar",
+     "group": "body",
+     "mild": true,
+     "kind": "tune",
+     "set": [
+      [
+       "elf",
+       "walk_speed",
+       "mul",
+       1.6
+      ]
+     ]
+    },
+    {
+     "id": "sticky",
+     "group": "body",
+     "mild": true,
+     "kind": "tune",
+     "set": [
+      [
+       "elf",
+       "walk_speed",
+       "mul",
+       0.6
+      ]
+     ]
+    },
+    {
+     "id": "noodle",
+     "group": "reach",
+     "mild": false,
+     "kind": "tune",
+     "set": [
+      [
+       "magic",
+       "reach",
+       "mul",
+       0.5
+      ]
+     ]
+    },
+    {
+     "id": "upside",
+     "group": "eyes",
+     "mild": false,
+     "kind": "invert"
+    },
+    {
+     "id": "twin",
+     "group": "kevin",
+     "mild": false,
+     "kind": "twin"
+    },
+    {
+     "id": "kevin_fast",
+     "group": "kevin",
+     "mild": true,
+     "kind": "tune",
+     "set": [
+      [
+       "kevin",
+       "first",
+       "set",
+       8.0
+      ],
+      [
+       "kevin",
+       "every",
+       "set",
+       16.0
+      ],
+      [
+       "kevin",
+       "every_less",
+       "set",
+       0.0
+      ]
+     ]
+    },
+    {
+     "id": "ducks",
+     "group": "pest",
+     "mild": true,
+     "kind": "ducks"
+    },
+    {
+     "id": "bananas",
+     "group": "pest",
+     "mild": false,
+     "kind": "bananas"
+    },
+    {
+     "id": "reverse",
+     "group": "rule",
+     "mild": false,
+     "kind": "memo",
+     "memo": "inverted_delivery"
+    },
+    {
+     "id": "alive",
+     "group": "rule",
+     "mild": false,
+     "kind": "memo",
+     "memo": "signs_of_life"
+    },
+    {
+     "id": "tape",
+     "group": "rule",
+     "mild": true,
+     "kind": "memo",
+     "memo": "tape_austerity"
+    },
+    {
+     "id": "wheels",
+     "group": "rule",
+     "mild": true,
+     "kind": "memo",
+     "memo": "wheel_budget"
+    },
+    {
+     "id": "sloppy",
+     "group": "rule",
+     "mild": true,
+     "kind": "memo",
+     "memo": "approachable"
+    },
+    {
+     "id": "perfect",
+     "group": "judge",
+     "mild": false,
+     "kind": "tune",
+     "set": [
+      [
+       "inspection",
+       "book_score",
+       "set",
+       95.0
+      ],
+      [
+       "inspection",
+       "pass_score",
+       "set",
+       60.0
+      ]
+     ]
+    },
+    {
+     "id": "silent",
+     "group": "noise",
+     "mild": false,
+     "kind": "silent"
+    },
+    {
+     "id": "wrapped",
+     "group": "wrap",
+     "mild": false,
+     "kind": "wrapped"
+    }
+   ],
+   "themes": [
+    {
+     "id": "tinsel",
+     "track": "2",
+     "colors": [
+      "c9d3dc",
+      "f2c21a",
+      "e8eef7"
+     ],
+     "lamp": "ffe9a0",
+     "kit": [
+      "garland",
+      "boxes"
+     ]
+    },
+    {
+     "id": "snow",
+     "track": "1",
+     "colors": [
+      "ffffff",
+      "bfe4ff",
+      "9fd0f0"
+     ],
+     "lamp": "b8d8ff",
+     "kit": [
+      "drifts",
+      "garland"
+     ]
+    },
+    {
+     "id": "reindeer",
+     "track": "3",
+     "colors": [
+      "8a5a35",
+      "d0202a",
+      "f2c21a"
+     ],
+     "lamp": "ffc890",
+     "kit": [
+      "boxes",
+      "garland"
+     ]
+    },
+    {
+     "id": "sweater",
+     "track": "0",
+     "colors": [
+      "ff7ab6",
+      "3dbd6a",
+      "ffd21a",
+      "6fb4ff"
+     ],
+     "lamp": "ffb0d8",
+     "kit": [
+      "sweaters",
+      "bunting"
+     ]
+    },
+    {
+     "id": "candy",
+     "track": "4",
+     "colors": [
+      "d0202a",
+      "ffffff"
+     ],
+     "lamp": "ff9aa0",
+     "kit": [
+      "poles",
+      "garland"
+     ]
+    },
+    {
+     "id": "fair",
+     "track": "3",
+     "colors": [
+      "ff5a6e",
+      "ffd21a",
+      "5ad1ff",
+      "7aff9a"
+     ],
+     "lamp": "ffd0f0",
+     "kit": [
+      "bunting",
+      "balloons"
+     ]
+    },
+    {
+     "id": "summit",
+     "track": "2",
+     "colors": [
+      "ffd21a",
+      "1a1a1a",
+      "fff6d8"
+     ],
+     "lamp": "fff0b0",
+     "kit": [
+      "balloons",
+      "garland"
+     ]
+    },
+    {
+     "id": "cocoa",
+     "track": "1",
+     "colors": [
+      "6b3f22",
+      "fff6d8",
+      "c9885a"
+     ],
+     "lamp": "ffcf9a",
+     "kit": [
+      "mugs",
+      "drifts"
+     ]
+    }
+   ],
+   "epitaphs": [
+    {
+     "id": "EP_GOOSE",
+     "stat": "bitten",
+     "min": 1
+    },
+    {
+     "id": "EP_KEVIN",
+     "stat": "stolen",
+     "min": 2
+    },
+    {
+     "id": "EP_BANANA",
+     "stat": "falls",
+     "min": 2
+    },
+    {
+     "id": "EP_GRINDER",
+     "stat": "wasted",
+     "min": 9
+    },
+    {
+     "id": "EP_REJECT",
+     "stat": "rejected",
+     "min": 3
+    },
+    {
+     "id": "EP_GLUE",
+     "stat": "glue",
+     "min": 4
+    },
+    {
+     "id": "EP_DROP",
+     "stat": "dropped",
+     "min": 3
+    },
+    {
+     "id": "EP_BUTTON",
+     "stat": "pressed",
+     "min": 2
+    },
+    {
+     "id": "EP_QUACK",
+     "stat": "honked",
+     "min": 3
+    },
+    {
+     "id": "EP_COCOA",
+     "stat": "cocoa",
+     "min": 3
+    },
+    {
+     "id": "EP_FISH",
+     "stat": "fish",
+     "min": 2
+    },
+    {
+     "id": "EP_SIGMA",
+     "stat": "sigma",
+     "min": 1
+    },
+    {
+     "id": "EP_CLEAN",
+     "stat": "clean",
+     "min": 5
+    },
+    {
+     "id": "EP_NOSHIP",
+     "stat": "noship",
+     "min": 1
+    },
+    {
+     "id": "EP_SHORT",
+     "stat": "short",
+     "min": 1
+    },
+    {
+     "id": "EP_LONG",
+     "stat": "long",
+     "min": 1
+    }
+   ],
+   "epitaph_fall": 7
+  }
+ },
+ "aura": {
+  "order_done": 2500
+ }
+}

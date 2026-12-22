@@ -1,0 +1,80 @@
+{
+	"_doc": "Big Santa: how long each part of the sequence takes and what he does. Times are seconds from the start of the part. Design: design/gdd/big-santa.md",
+	"tuning": {
+		"santa": {
+			"speed": 1.0,
+			"skip_hold": 1.5,
+			"wake": {
+				"len": 10.0,
+				"snore_cut": 2.0,
+				"creak": 3.2,
+				"caps": 3.4,
+				"kevin": 3.6,
+				"whisper": 4.6,
+				"steps": [
+					5.6,
+					6.9,
+					7.9,
+					8.6,
+					9.2
+				],
+				"dim": 7.9,
+				"crack": 9.4
+			},
+			"smash": {
+				"len": 4.0,
+				"hit": 0.9,
+				"roar": 1.7
+			},
+			"grab": {
+				"len": 7.8,
+				"stop_at": 3.4,
+				"arm_gap": 1.6,
+				"reach_at": 2.2,
+				"close_at": 3.0,
+				"lift_at": 3.6,
+				"line_at": 4.4,
+				"crouch": 0.9,
+				"reach_sh": -1.0,
+				"reach_el": -0.2,
+				"roll": -1.57,
+				"reach_palm": [
+					-1.62,
+					2.07
+				]
+			},
+			"carry": {
+				"len": 6.6,
+				"speed": 5.5,
+				"gate_at": 4.6,
+				"line_at": 3.0
+			},
+			"cell": {
+				"len": 9.0,
+				"turn_at": 2.6,
+				"throw_at": 3.4,
+				"fall_time": 1.0,
+				"arc": 1.0,
+				"slam_at": 5.4,
+				"stand_at": 1.4,
+				"keys_at": 6.0,
+				"line_at": 6.5,
+				"drip_at": 7.6
+			},
+			"feed": {
+				"len": 9.4,
+				"slot_at": 0.5,
+				"first": 1.0,
+				"gap": 1.5,
+				"crunch": 0.55,
+				"lumps": 5
+			},
+			"debris": {
+				"cap": 120,
+				"chunks": 44,
+				"life": 9.0,
+				"props": 24
+			}
+		}
+	}
+}

@@ -1,0 +1,604 @@
+keys,en
+MOD_progress,ok
+PG_I_reach,Telescoping Mitten Grabber
+PG_I_reach_F,Your arms are not long enough. We have said so for years. Now it is a product.
+PG_I_reach_D1,Reach +0.5 m.
+PG_I_reach_D2,Reach +1 m in total.
+PG_I_reach_D3,Reach +1.6 m. Gretchen asks you to stop touching the ceiling.
+PG_I_cocoa,Second Cup of Cocoa
+PG_I_cocoa_F,Studies show a second cup is a second cup.
+PG_I_cocoa_D1,The cocoa buzz lasts 6 s longer.
+PG_I_cocoa_D2,Buzz lasts 12 s longer and you are faster in it.
+PG_I_mittens,Bouncy Mittens
+PG_I_mittens_F,Spring-loaded. Not the elf. The mittens.
+PG_I_mittens_D1,Throws leave your hand 1.5 m/s faster.
+PG_I_mittens_D2,Throws are 3 m/s faster in total.
+PG_I_mittens_D3,Throws are 4.5 m/s faster. Aim is still your department.
+PG_I_slippers,Banana-Proof Slippers
+PG_I_slippers_F,Rubber soles. Rubber attitude. Not proof against the goose.
+PG_I_slippers_D1,The first banana each shift does nothing to you.
+PG_I_slippers_D2,The first two bananas each shift are ignored.
+PG_I_slippers_D3,Three bananas per shift. HR calls it 'ankle governance'.
+PG_I_bell,A Bell On Kevin
+PG_I_bell_F,He will not feel it. He will hear nothing else.
+PG_I_bell_D1,A bell rings when Kevin starts to sneak.
+PG_I_bell_D2,Thefts start 10 s later and come 6 s further apart.
+PG_I_tape,Quick-Stick Tape
+PG_I_tape_F,Sticks in half the time. Peels in none.
+PG_I_tape_D1,Paper drags faster and tape reaches further.
+PG_I_tape_D2,"Paper drags much faster, tape reaches further."
+PG_I_tape_D3,Paper behaves. This is unprecedented.
+PG_I_magnet,Magnet Mitten
+PG_I_magnet_F,"Parts like you now. Legally, that is a consent grey area."
+PG_I_magnet_D1,Parts snap on from a little further away.
+PG_I_magnet_D2,Parts snap on from a good deal further away.
+PG_I_magnet_D3,Parts leap. A wheel was seen to apologise.
+PG_I_tray,Parts Tray By The Bench
+PG_I_tray_F,A tray. By the bench. We workshopped the name for a week.
+PG_I_tray_D1,"Two spare parts wait on the bench, a new one every 50 s."
+PG_I_tray_D2,"Four spare parts, a new one every 35 s."
+PG_I_intern,"Intern, Wind-Up"
+PG_I_intern_F,Unpaid. Wound. Eager. Does not ask about the stairs.
+PG_I_intern_D1,"Fetches a part you need, up to 3 times a shift."
+PG_I_intern_D2,"Up to 5 times a shift, and faster. Still unpaid."
+PG_I_knock,'Please Knock' Sign
+PG_I_knock_F,"Politeness, but enforced by a sign."
+PG_I_knock_D1,Visitors announce themselves 3 s earlier.
+PG_I_knock_D2,Visitors give 6 s of notice. They resent it.
+PG_I_pen,Lucky Pen
+PG_I_pen_F,Signs off on anything. Within reason. Do not ask which reason.
+PG_I_pen_D1,One real rejection per shift becomes 'technically compliant'.
+PG_I_pen_D2,Two rejections per shift become 'technically compliant'.
+PG_I_insoles,Ergonomic Insoles
+PG_I_insoles_F,Your arches have been consulted. They had notes.
+PG_I_insoles_D1,You walk a little faster.
+PG_I_insoles_D2,You walk noticeably faster. HR monitors this.
+PG_I_lanyard,Stopwatch Lanyard
+PG_I_lanyard_F,Time is money. Money is aura. Aura is a lanyard.
+PG_I_lanyard_D1,A combo has 1.5 s longer to live.
+PG_I_lanyard_D2,A combo has 3 s longer to live. Kevin is jealous.
+PG_I_mit_stripe,Candy-Stripe Mittens
+PG_I_mit_stripe_F,Festive. Also flammable. Please do not tell Legal.
+PG_I_mit_stripe_D1,"Your mittens, but peppermint."
+PG_I_mit_gold,Gold Mittens
+PG_I_mit_gold_F,Not gold. Gold-adjacent. We are required to say 'adjacent'.
+PG_I_mit_gold_D1,Shiny enough to appear in a lawsuit.
+PG_I_mit_hazard,Hazard Mittens
+PG_I_mit_hazard_F,Issued to people who met every visitor and lived.
+PG_I_mit_hazard_D1,Orange. Striped. Slightly smug.
+PG_I_slv_argyle,Argyle Sleeves
+PG_I_slv_argyle_F,Diamonds. Plural. We could only afford the pattern.
+PG_I_slv_argyle_D1,Sleeves that have opinions about golf.
+PG_I_slv_hivis,Hi-Vis Sleeves
+PG_I_slv_hivis_F,So that Kevin can see what he is stealing from.
+PG_I_slv_hivis_D1,"Visible from the moon. Which, for you, is relevant."
+PG_I_slv_tinsel,Tinsel Sleeves
+PG_I_slv_tinsel_F,They shed. We have given up on the carpet.
+PG_I_slv_tinsel_D1,Sparkly. The arm kind.
+PG_I_brim_pointy,Pointier Hat Brim
+PG_I_brim_pointy_F,More point. Same hat. Nobody can prove otherwise.
+PG_I_brim_pointy_D1,You can see it at the top of your view. Pointing.
+PG_I_brim_bell,Hat Brim With Bell
+PG_I_brim_bell_F,It jingles when you walk. It also jingles when you do not.
+PG_I_brim_bell_D1,Ding. You are on notice.
+PG_I_brim_tinsel,Tinsel Brim
+PG_I_brim_tinsel_F,Brim of distinction. Technically a boa.
+PG_I_brim_tinsel_D1,A hat you can feel in your eyebrows.
+PG_I_finger_1,Foam Finger: #1 Employee
+PG_I_finger_1_F,Number one. In the category of Employee. Of the finger.
+PG_I_finger_1_D1,A big foam finger on your right hand.
+PG_I_finger_2,Foam Finger: #2 Employee
+PG_I_finger_2_F,Kevin holds #1. The ranking was not discussed with you.
+PG_I_finger_2_D1,Bigger. Bluer. Second.
+PG_I_plant,Fern Named Gary
+PG_I_plant_F,Gary requires water. Gary has never had water. Gary is thriving.
+PG_I_plant_D1,A fern by the Santa portrait.
+PG_I_rug,Rug With Ambitions
+PG_I_rug_F,It tied the workshop together. Then it was tied to the floor.
+PG_I_rug_D1,A long red rug in front of the bench.
+PG_I_curtains,Upgraded Curtains
+PG_I_curtains_F,Velvet. It cost less than velvet. The tie-backs are real.
+PG_I_curtains_D1,Red curtains at every window.
+PG_I_neon,Neon Sign: HUSTLE
+PG_I_neon_F,A sign. It glows. It is not a lifestyle.
+PG_I_neon_D1,Pink text on the back wall.
+PG_I_throne,Throne For Kevin
+PG_I_throne_F,He asked for a chair. We asked what he meant by chair.
+PG_I_throne_D1,A gold throne by the wrapping table.
+PG_I_fish2,A Second Fish
+PG_I_fish2_F,He sings a harmony. Nobody asked for a harmony.
+PG_I_fish2_D1,A gold fish on the right wall that sings with the first.
+PG_I_disco,Disco Corner
+PG_I_disco_F,A corner. With a disco. Fully compliant: the disco is not a hazard if it is small.
+PG_I_disco_D1,A tiny dance floor and a mirror ball.
+PG_I_statue,Statue Of You
+PG_I_statue_F,Heroic. Slightly smaller than you. Slightly more motivated.
+PG_I_statue_D1,A gold elf on a plinth. It has your good side.
+PG_I_folder,An Empty Folder
+PG_I_folder_F,Label reads: Q4 Priorities. The folder is not wrong.
+PG_I_folder_D1,On the shelf of nothing.
+PG_J_folder,Gretchen: 'I see you have acquired the Q4 folder. It is a very full empty.'
+PG_I_ribbon,Participation Ribbon
+PG_I_ribbon_F,For showing up. We checked the logs. You did.
+PG_I_ribbon_D1,A rosette for turning up.
+PG_J_ribbon,Gretchen: 'Congratulations on attending. Attendance is up eleven percent.'
+PG_I_laminate,A Laminated Nothing
+PG_I_laminate_F,Preserved for posterity. There is nothing in it. It is very preserved.
+PG_I_laminate_D1,A clear sheet in a clear sleeve.
+PG_J_laminate,Gretchen: 'The laminator is not the problem. The sheet had nothing to say.'
+PG_I_meeting,One More Meeting
+PG_I_meeting_F,It could have been an email. It is now a physical calendar.
+PG_I_meeting_D1,"A meeting, in object form."
+PG_J_meeting,Gretchen: 'I have scheduled a meeting about this meeting. It is now.'
+PG_I_org,Org Chart (Circular)
+PG_I_org_F,Everybody reports to everybody. Kevin reports to himself and that is a promotion.
+PG_I_org_D1,A round chart. Nobody has an arrow out.
+PG_J_org,Gretchen: 'The org chart is circular. It means we are a family. A tight one.'
+PG_I_badge,Blank Name Badge
+PG_I_badge_F,It says: HELLO MY NAME IS. It does not say more. It is secure.
+PG_I_badge_D1,An unclaimed identity.
+PG_J_badge,Gretchen: 'The badge is blank because your identity is under review.'
+PG_I_opinion,Kevin's Opinion
+PG_I_opinion_F,It is on a stick. It faces you. It is not a good opinion.
+PG_I_opinion_D1,"A tiny Kevin face, mid-opinion."
+PG_J_opinion,Gretchen: 'Kevin has an opinion about your work. He has made it a physical object. I am so sorry.'
+PG_I_mousepad,Mouse Pad (No Mouse)
+PG_I_mousepad_F,A pad for a mouse. We have never issued you a mouse.
+PG_I_mousepad_D1,Flat. Rubbery. Mouseless.
+PG_J_mousepad,Gretchen: 'The mouse pad is on the shelf. The mouse is in the budget. Always has been.'
+PG_I_feedback,Vague Feedback
+PG_I_feedback_F,"'Good, but more.' Reusable. Dishwasher safe."
+PG_I_feedback_D1,A speech bubble with no detail in it.
+PG_J_feedback,"Gretchen: 'My feedback is: good, but more. I will elaborate when I know what I mean.'"
+PG_I_synergy,Jar Of Synergy
+PG_I_synergy_F,Contents: synergy. Shake before use. Do not open.
+PG_I_synergy_D1,A jar of something HR needs a lot of.
+PG_J_synergy,Gretchen: 'Please do not open the synergy. It has been leveraged.'
+PG_I_cactus,Cactus Named Brenda
+PG_I_cactus_F,Brenda needs nothing. Brenda is the best employee we have.
+PG_I_cactus_D1,A cactus with a name tag.
+PG_J_cactus,Gretchen: 'Brenda has been here eleven years. She has never asked for anything. Learn from Brenda.'
+PG_I_ooo,Out-Of-Office Magnet
+PG_I_ooo_F,'I am out of the office.' You are in the office. The magnet has beliefs.
+PG_I_ooo_D1,Sticks to nothing. Believes in it.
+PG_J_ooo,Gretchen: 'I see an out-of-office magnet. I am out of office. This is a recording of me.'
+PG_I_poster,'Hang In There' Poster
+PG_I_poster_F,The kitten has not hung in there. The kitten is on the floor.
+PG_I_poster_D1,A poster of a kitten that did not.
+PG_J_poster,Gretchen: 'The poster says Hang In There. The kitten fell. We are keeping the poster.'
+PG_I_mug,Mug: World's Okayest Elf
+PG_I_mug_F,A mug. Ceramic. Honest.
+PG_I_mug_D1,A mug that sums you up.
+PG_J_mug,Gretchen: 'World's Okayest Elf. This mug has been vetted by actual people. It is a pass.'
+PG_I_kevin_fund,Kevin's Fund
+PG_I_kevin_fund_F,A jar for Kevin. He asked for nothing. He is very good at it.
+PG_J_kevin_fund,Gretchen: 'Thank you for contributing to Kevin. He is going to put it somewhere safe. We hope.'
+PG_I_kevin_fund_D1,Kevin has bought a hat. It is a good hat. Kevin is wearing it wrong.
+PG_I_kevin_fund_D2,Kevin has bought a second hat. For the first hat.
+PG_I_kevin_fund_D3,Kevin has bought a van. Nobody knows where it is.
+PG_I_kevin_fund_D4,Kevin has bought a van's worth of snacks.
+PG_I_kevin_fund_D5,Kevin has bought a small island. It is a roundabout.
+PG_I_kevin_fund_D6,Kevin has bought the roundabout's naming rights.
+PG_I_kevin_fund_D7,Kevin has bought a statue of Kevin. It looks tired.
+PG_I_kevin_fund_D8,Kevin has bought everything. Kevin is sorry.
+PG_I_nameplate,Brass Nameplate
+PG_I_nameplate_F,It says ELF. It is brass. It is a copper rumour.
+PG_I_nameplate_D1,Brass Nameplate on the bench.
+PG_I_frame_you,Employee Of The Month: You
+PG_I_frame_you_F,Pending. The frame says pending. It is a frame.
+PG_I_frame_you_D1,Your face on the Employee of the Month wall.
+PG_I_trophies,Trophy Shelf
+PG_I_trophies_F,Three trophies. Nobody will say what for.
+PG_I_trophies_D1,A shelf of trophies on the right wall.
+PG_I_gold_clock,Gilded Punch Clock
+PG_I_gold_clock_F,The clock is the same. The frame is gold. It tells the same lie.
+PG_I_gold_clock_D1,A gilded frame on the punch clock.
+PG_I_chandelier,Tinsel Chandelier
+PG_I_chandelier_F,Hangs over the bench. Legal asked it not to.
+PG_I_chandelier_D1,A tinsel chandelier over the bench.
+PG_SLOT_mittens,Mittens
+PG_SLOT_sleeves,Sleeves
+PG_SLOT_brim,Hat brim
+PG_SLOT_finger,Foam finger
+PG_SLOT_room,Workshop
+PG_K_ship_2,Ship {n} presents
+PG_K_tape_3,Tape {n} things down
+PG_K_glue_2,Glue {n} things together
+PG_K_click_4,Click {n} parts into place
+PG_K_cocoa_1,Drink some cocoa
+PG_K_lift_15,Lift {n} things
+PG_K_throw_3,Throw {n} things (gently)
+PG_K_stamp_2,Stamp {n} presents
+PG_K_paper_2,Pull {n} sheets of wrapping paper
+PG_K_wind_2,Wind up {n} toys
+PG_K_popup_1,Close an HR window (the X is a lie)
+PG_K_no_fall_60,Go 60 seconds without falling over
+PG_K_jack_hop,Make a jack-in-the-box jump
+PG_K_ship_train,Ship a train
+PG_K_ship_jack,Ship a jack-in-the-box
+PG_K_ship_early,Ship a present within 90 seconds of clocking in
+PG_K_book_1,Ship a BOOK-grade present
+PG_K_book_2,Ship {n} BOOK-grade presents
+PG_K_streak_3,Ship {n} in a row without a rejection
+PG_K_combo_5,Reach a x{n} combo
+PG_K_combo_8,Reach SIGMA (x{n} combo)
+PG_K_quota_fast,Hit the quota with time to spare
+PG_K_two_kinds,Ship {n} different kinds of toy
+PG_K_three_kinds,Ship {n} different kinds of toy
+PG_K_memo_ship,Ship a present while a memo is in force
+PG_K_last_call,Ship a present after Last Call
+PG_K_snatch_1,Take a part out of Kevin's hands
+PG_K_kevin_banana,Make Kevin slip on a banana
+PG_K_send_off,Send a visitor packing
+PG_K_hit_visitor,Hit a visitor with something
+PG_K_end_clean,Close the day with no thefts
+PG_K_end_tidy,Feed the Grinder fewer than {n} parts
+PG_K_wrapped_nice,Ship a present wrapped to 80% or better
+PG_K_rocket_up,Launch a rocket
+PG_K_ship_bear,Ship a bear
+PG_K_ship_rocket,Ship a rocket
+PG_K_ship_goose,Ship a goose
+PG_K_glued_3,Ship something glued in three places
+PG_K_buzzing,Ship a present while buzzing on cocoa
+PG_K_goose_honk,Make a goose honk
+PG_K_bear_dance,Make a bear dance
+PG_K_hit_fish,Hit Kevin with a fish
+PG_K_hit_pipe,Bonk Kevin with a metal pipe
+PG_K_hit_toilet,Bonk Kevin with a tiny toilet
+PG_K_lift_chicken,Lift a rubber chicken
+PG_K_button_1,Press the red button (it says not to)
+PG_K_fish_3,Make the fish sing {n} times
+PG_K_cocoa_3,Drink {n} cups of cocoa
+PG_K_fall_once,"Fall over, on purpose"
+PG_K_sentence,Let a present finish its sentence
+PG_K_win_rhyme,Win a rhyme
+PG_K_hit_krampus,Hit Krampus
+PG_K_tape_5,Ship something with {n} pieces of tape on it
+PG_K_pen_use,Ship something wrong and let the Lucky Pen fix it
+PG_K_slipper_use,Step on a banana in the slippers
+PG_K_bell_ring,Hear Kevin's bell
+PG_K_intern_fetch,Let the intern bring you a part
+PG_K_tray_take,Take a spare part from the tray
+PG_K_knock_wait,Be warned by the Please Knock sign
+PG_KDONE_1,Stamped. HR is moved. HR is rarely moved.
+PG_KDONE_2,Target met. We are as surprised as you.
+PG_KDONE_3,"KPI achieved. Your file has been updated, loudly."
+PG_KDONE_4,That one counts. Do not make it a habit.
+PG_KDONE_5,Done. Gretchen has made a small noise.
+PG_KDONE_6,"Noted, filed and mildly celebrated."
+PG_KDONE_7,Excellent. We will raise the bar when you are not looking.
+PG_KDONE_8,A tick. Framed. By nobody.
+PG_KBONUS_1,Full slip. HR has run out of forms to be impressed on.
+PG_KBONUS_2,All three. We are legally required to call this 'engaged'.
+PG_KBONUS_3,Three for three. The slip has been stamped with real ink.
+PG_KBONUS_4,A perfect slip. Do not tell Kevin. He will want one.
+PG_M_first_ship,First Present Out
+PG_M_first_ship_D,You shipped something and it was accepted. Kevin has been told.
+PG_M_ship_10,Ten Presents
+PG_M_ship_10_D,Ten accepted presents. A small hat was considered.
+PG_M_ship_50,Fifty Presents
+PG_M_ship_50_D,Fifty. HR has stopped counting out loud.
+PG_M_ship_200,Two Hundred Presents
+PG_M_ship_200_D,Two hundred. A child somewhere is mildly happy.
+PG_M_books_5,Five By The Book
+PG_M_books_5_D,Five BOOK-grade presents. Gretchen has a new face for you.
+PG_M_books_25,A Library
+PG_M_books_25_D,Twenty-five by the book. You are the book.
+PG_M_fall_5,Gravity Enthusiast
+PG_M_fall_5_D,You have fallen over five times. Gravity thanks you.
+PG_M_fall_25,Gravity's Favourite
+PG_M_fall_25_D,Twenty-five falls. The floor knows your name.
+PG_M_bonk_5,Kevin Whisperer
+PG_M_bonk_5_D,You hit Kevin five times. He says it is a love language.
+PG_M_snatch_3,Finders Keepers
+PG_M_snatch_3_D,Three parts taken out of Kevin's hands. Kevin has filed a complaint about himself.
+PG_M_kpi_5,On Target
+PG_M_kpi_5_D,Five KPIs achieved. The slip is proud.
+PG_M_kpi_25,Over Target
+PG_M_kpi_25_D,Twenty-five KPIs. The slip is a lot.
+PG_M_bonus_3,"Full Slip, Thrice"
+PG_M_bonus_3_D,Three full slips. We have run out of ink.
+PG_M_buy_first,Valued Customer
+PG_M_buy_first_D,You bought something from HR. HR has never felt so close to anyone.
+PG_M_buy_10,Regular
+PG_M_buy_10_D,Ten purchases. Gretchen knows your order.
+PG_M_junk_5,Clutter With Purpose
+PG_M_junk_5_D,Five useless things. A shelf has been moved for them.
+PG_M_col_10,Curious
+PG_M_col_10_D,Ten collection entries. You looked at things on purpose.
+PG_M_col_30,Archivist
+PG_M_col_30_D,Thirty collection entries. HR has a drawer for you.
+PG_M_col_all,Completionist
+PG_M_col_all_D,Everything in the collection. We did not think anyone would.
+PG_M_all_toys,Every Toy
+PG_M_all_toys_D,You met every toy. A few of them met you back.
+PG_M_all_villains,The Guest List
+PG_M_all_villains_D,Every visitor has come for you. Specifically.
+PG_M_beat_one,Visitor Dispatched
+PG_M_beat_one_D,You sent a visitor home. They left a review.
+PG_M_fish_10,Duet
+PG_M_fish_10_D,Ten fish songs. The fish has a fan club.
+PG_M_cocoa_10,Hot Streak
+PG_M_cocoa_10_D,Ten cups of cocoa. Your pulse is a rumour.
+PG_M_week_1,A Whole Week
+PG_M_week_1_D,You finished a week. They gave you another.
+PG_M_week_5,Five Weeks
+PG_M_week_5_D,Five weeks. You are furniture now. Warm furniture.
+PG_C_toys_train,Train
+PG_C_toys_train_CLUE,"??? Last seen on a Monday. Four wheels, allegedly."
+PG_C_toys_train_BLURB,A train made of plank. It says choo in your general direction.
+PG_C_toys_jack,Jack-In-The-Box
+PG_C_toys_jack_CLUE,??? Last seen in week 1. It jumped at someone. Possibly HR.
+PG_C_toys_jack_BLURB,The clown inside has seen things. The lid has not.
+PG_C_toys_bear,"Bear, Mostly"
+PG_C_toys_bear_CLUE,??? Arrives on a Tuesday. Dances. Nobody asked it to.
+PG_C_toys_bear_BLURB,"A bear that dances out of habit, not joy."
+PG_C_toys_rocket,"Rocket, Indoors"
+PG_C_toys_rocket_CLUE,??? Arrives on a Wednesday. Legal has stopped answering.
+PG_C_toys_rocket_BLURB,A rocket. Indoors. The ceiling has a mark.
+PG_C_toys_goose,Goose
+PG_C_toys_goose_CLUE,??? Arrives on a Thursday. It is a toy. We are required to say so.
+PG_C_toys_goose_BLURB,A goose-shaped toy. It is a toy. We are required to say so.
+PG_C_toys_vacuum,Robot Vacuum
+PG_C_toys_vacuum_CLUE,"??? Arrives on a Tuesday, and has opinions about the floor."
+PG_C_toys_vacuum_BLURB,"It eats things. It judges. It also vacuums, once, by accident."
+PG_C_toys_monkey,Monkey With Cymbals
+PG_C_toys_monkey_CLUE,??? Arrives on a Wednesday. Bring earplugs and a lawyer.
+PG_C_toys_monkey_BLURB,A monkey with cymbals. A hearing loss in a hat.
+PG_C_toys_drone,Drone
+PG_C_toys_drone_CLUE,??? Arrives on a Thursday. Also indoors. We have a theme.
+PG_C_toys_drone_BLURB,A drone. It drops things. It would like to be left alone.
+PG_C_toys_nutcracker,Nutcracker
+PG_C_toys_nutcracker_CLUE,??? Arrives on Christmas Eve. It cracks. Do not ask what.
+PG_C_toys_nutcracker_BLURB,A nutcracker. It cracks. We stopped asking what.
+PG_C_presents_train,Train (shipped)
+PG_C_presents_train_CLUE,??? Nobody has been sent one of these. Yet.
+PG_C_presents_train_BLURB,Shipped and accepted. A child will be given a plank with wheels.
+PG_C_presents_jack,Jack-In-The-Box (shipped)
+PG_C_presents_jack_CLUE,??? Nobody has been sent one of these. Yet.
+PG_C_presents_jack_BLURB,"Shipped and accepted. A child will be startled, on purpose."
+PG_C_presents_bear,Bear (shipped)
+PG_C_presents_bear_CLUE,??? Not yet wrapped for a child. Last seen in week 2.
+PG_C_presents_bear_BLURB,Shipped and accepted. It will dance at an inconvenient time.
+PG_C_presents_rocket,Rocket (shipped)
+PG_C_presents_rocket_CLUE,??? Not yet wrapped for a child. Please keep it away from the curtains.
+PG_C_presents_rocket_BLURB,Shipped and accepted. The curtains are fine. For now.
+PG_C_presents_goose,Goose (shipped)
+PG_C_presents_goose_CLUE,??? Not yet wrapped for a child. HR cannot be held responsible.
+PG_C_presents_goose_BLURB,Shipped and accepted. It is a toy. We said.
+PG_C_presents_vacuum,Robot Vacuum (shipped)
+PG_C_presents_vacuum_CLUE,"??? Last seen in week 2, nowhere near a child."
+PG_C_presents_vacuum_BLURB,Shipped and accepted. The child will be vacuumed.
+PG_C_presents_monkey,Monkey (shipped)
+PG_C_presents_monkey_CLUE,??? A gift nobody dared to wrap.
+PG_C_presents_monkey_BLURB,Shipped and accepted. The household will remember.
+PG_C_presents_drone,Drone (shipped)
+PG_C_presents_drone_CLUE,??? Rumoured. Not yet seen in a box.
+PG_C_presents_drone_BLURB,Shipped and accepted. It will find a ceiling.
+PG_C_presents_nutcracker,Nutcracker (shipped)
+PG_C_presents_nutcracker_CLUE,"??? Not yet in a box. Last seen: Christmas Eve, glaring."
+PG_C_presents_nutcracker_BLURB,Shipped and accepted. The nuts have been warned.
+PG_C_junk_duck,Duck
+PG_C_junk_duck_CLUE,??? Last seen on the belt. Squeaks. We checked.
+PG_C_junk_duck_BLURB,A duck. Rubber. Opinionated. Do not ask it to fly.
+PG_C_junk_fish,Sad Fish
+PG_C_junk_fish_CLUE,??? Last seen in week 1. It was disappointed.
+PG_C_junk_fish_BLURB,A sad fish. It is in a very good mood for a sad fish.
+PG_C_junk_banana,Banana
+PG_C_junk_banana_CLUE,??? Last seen under somebody's foot.
+PG_C_junk_banana_BLURB,A banana. The floor's way of saying hello.
+PG_C_junk_pipe,Metal Pipe
+PG_C_junk_pipe_CLUE,"??? Heard, not seen. Sounds like a bonk."
+PG_C_junk_pipe_BLURB,A metal pipe. It has made a lot of people say oh.
+PG_C_junk_chicken,Rubber Chicken
+PG_C_junk_chicken_CLUE,??? Last seen in week 2. It had a plan.
+PG_C_junk_chicken_BLURB,A rubber chicken. It is thinking about something.
+PG_C_junk_toilet,Tiny Toilet
+PG_C_junk_toilet_CLUE,??? Rumoured. Nobody will say where it came from.
+PG_C_junk_toilet_BLURB,A tiny toilet. It is clean. It is somehow not for you.
+PG_C_junk_gun,Handgun
+PG_C_junk_gun_CLUE,??? It came on the belt. Nobody ordered it. Somebody is asleep upstairs.
+PG_C_junk_gun_BLURB,A handgun with an orange tip. HR says that makes it a toy. HR is wrong.
+PG_C_junk_blunderbuss,Blunderbuss
+PG_C_junk_blunderbuss_CLUE,??? A brass trumpet that is not a trumpet.
+PG_C_junk_blunderbuss_BLURB,A blunderbuss with a bow on it. Festive. Loud. Never again.
+PG_C_villains_krampus,Krampus
+PG_C_villains_krampus_CLUE,"??? Last seen in week 1, near the sack. The sack was very full."
+PG_C_villains_krampus_BLURB,"He came, he saw, he wanted a word with you about the list."
+PG_C_villains_humbug,The Humbug
+PG_C_villains_humbug_CLUE,"??? Last seen in week 2, near the fairy lights. The lights were less."
+PG_C_villains_humbug_BLURB,He unplugs the cheer and calls it efficiency.
+PG_C_villains_cat,The Yule Cat
+PG_C_villains_cat_CLUE,??? Last seen near the chute. Something had been eaten.
+PG_C_villains_cat_BLURB,A very large cat with an opinion about your scarf.
+PG_C_villains_mari,Mari Lwyd
+PG_C_villains_mari_CLUE,??? Last seen in week 2. It rhymed. Someone lost.
+PG_C_villains_mari_BLURB,A horse skull on a stick that wants to rap battle.
+PG_C_incidents_bananaslip,Slipped On A Banana
+PG_C_incidents_bananaslip_CLUE,??? Happens to everyone. It has not happened to you.
+PG_C_incidents_bananaslip_BLURB,You went feet first. The ceiling and you are acquainted.
+PG_C_incidents_bitten,Bitten By A Present
+PG_C_incidents_bitten_CLUE,??? Last seen in week 2. A toy had teeth.
+PG_C_incidents_bitten_BLURB,A present bit your mitten. It was a lot to take in.
+PG_C_incidents_heist,Kevin Heist
+PG_C_incidents_heist_CLUE,??? Kevin has not stolen from you. Yet.
+PG_C_incidents_heist_BLURB,Kevin walked your work to the Grinder. He waved.
+PG_C_incidents_snatched,Took It Back
+PG_C_incidents_snatched_CLUE,??? You have not yet taken something out of Kevin's hands.
+PG_C_incidents_snatched_BLURB,"You took a part out of Kevin's hands. He gasped, politely."
+PG_C_incidents_bonked,Bonked Kevin
+PG_C_incidents_bonked_CLUE,??? Kevin has never been hit. He thinks it is a rumour.
+PG_C_incidents_bonked_BLURB,Kevin was hit. Kevin is fine. Kevin is on the floor.
+PG_C_incidents_kevin_slipped,Kevin Slipped
+PG_C_incidents_kevin_slipped_CLUE,??? Kevin has not yet met a banana.
+PG_C_incidents_kevin_slipped_BLURB,Kevin slipped on his own banana. A perfect circle.
+PG_C_incidents_pressed,Pressed The Button
+PG_C_incidents_pressed_CLUE,??? The red button is unpressed. It is watching you.
+PG_C_incidents_pressed_BLURB,You pressed the red button. It said not to. It was right.
+PG_C_incidents_fish,The Fish Sang
+PG_C_incidents_fish_CLUE,??? The fish has been quiet. For now.
+PG_C_incidents_fish_BLURB,The fish sang. It has been in the break room since.
+PG_C_incidents_consequence,The Wheel Landed
+PG_C_incidents_consequence_CLUE,??? The wheel has not found you. It is thinking.
+PG_C_incidents_consequence_BLURB,The wheel of consequences landed. On you.
+PG_C_incidents_moon_launch,Went To The Moon
+PG_C_incidents_moon_launch_CLUE,??? Nobody has been. It is very far. Last seen: week 3.
+PG_C_incidents_moon_launch_BLURB,You went to the moon. HR did not approve the trip.
+PG_C_incidents_gacha,Pulled A Lever
+PG_C_incidents_gacha_CLUE,??? You have not paid the machine. The machine remembers.
+PG_C_incidents_gacha_BLURB,"You paid the machine. It paid you back, in a way."
+PG_C_incidents_popup_closed,Closed A Window
+PG_C_incidents_popup_closed_CLUE,??? You have not closed an HR window. It is waiting.
+PG_C_incidents_popup_closed_BLURB,You closed an HR window. It had a plan for that.
+PG_C_memos_CLUE,??? A memo with this number is yet to be pinned. It arrives mid-shift. It always does.
+PG_C_memos_BLURB,"Pinned to the wall during a shift. It was read, probably."
+PG_CAT_toys,Toys
+PG_CAT_presents,Presents
+PG_CAT_junk,Junk
+PG_CAT_villains,Visitors
+PG_CAT_memos,HR Memos
+PG_CAT_incidents,Incidents
+PG_BR_TITLE,BREAK ROOM
+PG_BR_SUB,"Gretchen's HR Catalogue, 6th ed."
+PG_BR_WALLET,AURA WALLET
+PG_BR_SPENDABLE,spendable (rank is not touched)
+PG_BR_EARNED,this shift
+PG_BR_KPI_HEAD,"KPI SLIP, THIS SHIFT"
+PG_BR_KPI_NONE,No KPIs this shift. HR is sorry. Not sorry enough.
+PG_BR_NEXT,NEXT THING
+PG_BR_NEED,{n} more
+PG_BR_AFFORD,You can afford this now.
+PG_BR_BACK,BACK TO WORK
+PG_BR_TAB_tool,TOOLS
+PG_BR_TAB_look,LOOKS
+PG_BR_TAB_junk,USELESS
+PG_BR_TAB_locked,TEASER SHELF
+PG_BR_TAB_file,FILE
+PG_BR_TAB_col,COLLECTION
+PG_BR_PAGE,page {a} / {b}
+PG_BR_PREV,< PREV
+PG_BR_NEXT_PAGE,NEXT >
+PG_BR_BUY,BUY  {n}
+PG_BR_OWNED,OWNED
+PG_BR_MAX,MAXED OUT
+PG_BR_EQUIP,EQUIP
+PG_BR_EQUIPPED,EQUIPPED
+PG_BR_UNEQUIP,TAKE OFF
+PG_BR_LEVEL,LEVEL {a} / {b}
+PG_BR_UPGRADE,UPGRADE  {n}
+PG_BR_TOO_POOR,{n} MORE
+PG_BR_PAID,PAID
+PG_BR_INSTALLED,INSTALLED
+PG_BR_NEW,NEW
+PG_BR_LOCKED_RANK,Unlocks at rank {n}: {name}
+PG_BR_LOCKED_WEEK,Unlocks in week {n}
+PG_BR_LOCKED_MS,Reward for: {name}
+PG_BR_LOCKED_NEED,Buy {name} first
+PG_BR_LOCKED_EMPTY,Nothing left to tease you with. You have seen the whole shelf.
+PG_BR_NO_SHELF,The whole catalogue is open. Gretchen is out of surprises.
+PG_BR_FOCUS,Gretchen recommends
+PG_BR_LOOK,SEE IT
+PG_BR_SHELF_LEAD,"Not yet. But soon, if you are good, or lucky."
+PG_BR_SLOT,Wearing: {name}
+PG_BR_SHIFT_OVER,Shift {n} filed.
+PG_BR_BOUGHT,{name}: bought. No refunds. This is a legal sentence.
+PG_BR_RANKUP,PROMOTED
+PG_BR_RANKUP_TO,You are now: {name}
+PG_BR_RANKUP_NEW,New in the catalogue
+PG_BR_RANKUP_GIFT,Workshop change
+PG_BR_RANKUP_OK,Accept promotion
+PG_BR_RANKUP_NONE,Nothing new. A raise in feelings only.
+PG_BR_RANKUP_FORM,FORM 7-C: PROMOTION (RAISE NOT ATTACHED)
+PG_CL_FOUND,Collection: {name}
+PG_BR_MS,MILESTONE
+PG_BR_MS_REWARD,+{n} aura
+PG_FL_TITLE,EMPLOYEE FILE
+PG_FL_SUB,Confidential. By which we mean everyone has read it.
+PG_FL_RANK,Rank
+PG_FL_RANK_NEXT,{n} aura to {name}
+PG_FL_RANK_TOP,Top rank. There is nowhere up. Gretchen is concerned.
+PG_FL_SINCE,On payroll since week {n}
+PG_FL_MS,MILESTONES  {a} / {b}
+PG_FL_MS_LOCKED,???
+PG_FL_shifts,Shifts worked
+PG_FL_shipped,Presents shipped
+PG_FL_books,By the book
+PG_FL_rejected,Rejections
+PG_FL_kpis,KPIs achieved
+PG_FL_full_slips,Full KPI slips
+PG_FL_earned,"Aura earned, ever"
+PG_FL_spent,Aura spent in the catalogue
+PG_FL_purchases,Catalogue purchases
+PG_FL_falls,Falls
+PG_FL_bonks,Kevin bonks
+PG_FL_snatches,Parts taken back
+PG_FL_fish,Fish songs
+PG_FL_cocoas,Cups of cocoa
+PG_FL_best_combo,Best combo
+PG_FL_villains_beaten,Visitors dispatched
+PG_FL_best_shift,"Best shift, aura"
+PG_FL_owned,Catalogue items owned
+PG_FL_col,Collection completed
+PG_FL_NOTE_1,"Reviewer's note: reliable, if you ignore the falling."
+PG_FL_NOTE_2,Reviewer's note: shows promise. Promise has been filed.
+PG_FL_NOTE_3,Reviewer's note: a good egg. Slightly fried.
+PG_FL_NOTE_4,"Reviewer's note: do not promote. Keep exactly here, like a plant."
+PG_CL_TITLE,COLLECTION
+PG_CL_SUB,"Everything you have met in this building. And everything you have not, yet."
+PG_CL_COUNT,{a} / {b} found
+PG_CL_SEEN,"First seen week {w}, seen {n} times"
+PG_CL_UNSEEN,???
+PG_CL_CAT_toys,TOYS
+PG_CL_CAT_presents,PRESENTS
+PG_CL_CAT_junk,JUNK
+PG_CL_CAT_villains,VISITORS
+PG_CL_CAT_memos,HR MEMOS
+PG_CL_CAT_incidents,INCIDENTS
+PG_KS_HEAD,PERSONAL KPIs
+PG_KS_OT,OVERTIME KPIs
+PG_KS_DONE,DONE
+PG_KS_BONUS,FULL SLIP
+PG_KS_BONUS_AURA,+{n} aura bonus
+PG_KS_REWARD,+{n}
+PG_KS_SOON,closes at 5 pm
+PG_KS_TIMER,{a} / {b} s
+PG_KS_KIT,SLIPPERS {a}   PEN {b}   INTERN {c}
+PG_KS_SLIP_HEAD,KPI ACHIEVED
+PG_KS_MSG,KPI: {text}  +{n}
+PG_PK_SLIPPER,SLIPPERS: banana ignored ({n} left)
+PG_PK_PEN,TECHNICALLY COMPLIANT
+PG_PK_BELL,DING
+PG_PK_TRAY,Spare part
+PG_PK_KNOCK,PLEASE KNOCK
+PG_PK_INTERN_NAP,zzz
+PG_PK_INTERN_BRING,INTERN: here is a {part}
+PG_PK_INTERN_SAYS_1,Brought a {part}! I did not steal it!
+PG_PK_INTERN_SAYS_2,{part}! For you! Please sign my review!
+PG_PK_INTERN_SAYS_3,"One {part}, hot from the cupboard!"
+PG_PK_INTERN_SAYS_4,I found a {part}. Nobody told me not to.
+PG_SHELF,SHELF OF NOTHING
+PG_NEON,HUSTLE
+PG_PLATE,ELF
+PG_FRAME_YOU,YOU (PENDING)
+REASON_PEN_1,{part}: technically compliant. Technically.
+REASON_PEN_2,Lucky pen says fine. I did not say fine. The pen did.
+REASON_PEN_3,The pen has signed. I am only the witness.
+PG_PAUSE_FILE,Break room
+PG_BR_LINE_1,Welcome to the break room. The break is the room. The room is the break.
+PG_BR_LINE_2,Spend freely. Your rank does not notice. We checked the rank.
+PG_BR_LINE_3,Nothing in the catalogue is a good idea. All of it is available.
+PG_BR_LINE_4,This is the part of the day where HR pretends to care about your needs.
+PG_BR_LINE_5,Press the big button to go back to work. It is the only button that does anything.
+PG_BR_LINE_6,I stocked up on aura-adjacent products. They are not aura. They are adjacent.
+PG_BR_LINE_7,A reminder that the break room is not a benefit. It is a room.
+PG_BR_LINE_8,Kevin was here earlier. He bought the chair. The chair was not for sale.
+PG_RANKUP_3,Assistant to the Vibe. I have reviewed your vibe. It was fine.
+PG_RANKUP_4,Regional Rizz Manager. The region is this room. The rizz is a rumour.
+PG_RANKUP_5,"Sigma, fixed-term. The term is a mystery. The fixed part is you."
+PG_RANKUP_6,Him. We cannot explain it either. Please keep going.
+PG_RANKUP_7,"Him, but with dental. Fully covered. We do not know by whom."
+PG_RANKUP_1,"Background elf. Furniture, but promoted to the background."
+PG_RANKUP_2,Mid. It is a start.
+PG_INTRO_1,New: the Break Room. Between shifts you may spend aura here. It does not lower your rank. Nobody can explain why.
+PG_INTRO_KPI,New: KPIs. Three small targets per shift. HR calls them personal. They are not.
+PG_KEEP,(kept)

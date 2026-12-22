@@ -1,0 +1,122 @@
+keys,en
+MT_SKIP,JUST SIGN ME UP
+MT_SKIP_SMALL,"Skips the form. HR will fill it in wrong, with confidence."
+MT_SETTINGS_SMALL,Form 12-X. Be specific.
+MT_ACH_SMALL,Stickers for existing.
+MT_WATCHING,KEVIN IS WATCHING
+MT_AD_CODE,HR POSTING 67-B (EXPIRED)
+MT_AD_HEAD,HELP WANTED
+MT_AD_SUB,ELF. ANY ELF.
+MT_AD_1,* Must love glue.
+MT_AD_2,* Kevin included. No refunds.
+MT_AD_3,* Aura: negotiable.
+MT_AD_NEW,START OVER
+MT_FOLDER_HEAD,FILE (THICK)
+MT_FOLDER_DAY,{day} W{week}
+MT_FOLDER_AURA,AURA: {n}
+MT_FOLDER_RANK,RANK: {rank}
+MT_FOLDER_MINE,STATUS: IN TROUBLE
+MT_QUIT_HEAD,RE: EVERYTHING
+MT_QUIT_BODY,"Dear Gretchen,\nI am leaving to spend more time with my aura.\nSincerely, ______"
+MT_IDLE_1,"Gretchen, HR:\nTake your time. It is being billed to you."
+MT_IDLE_2,"Gretchen, HR:\nStanding is a skill. Skills are rated. You are a 2."
+MT_IDLE_3,"Gretchen, HR:\nManagement asked if you are a statue. I said maybe. Management is coming to look."
+MT_IDLE_4,"Gretchen, HR:\nStanding still for a minute is the first step to becoming a present. Just so you know."
+MT_IDLE_5,"Gretchen, HR:\nThe logo has lost faith in you. Look at it. It is literally falling apart."
+MT_IDLE_6,"Gretchen, HR:\nI have started the paperwork for 'Elf, Still'. Under 'Reason' I wrote 'vibes'."
+MT_IDLE_7,"Gretchen, HR:\nKevin asked if you are okay. Kevin has never asked anyone anything. Press something."
+MT_IDLE_8,"Gretchen, HR:\nI am wrapping you now. Page 3,997 allows it. Nobody reads page 3,997."
+FORM_CODE,"FORM 67-B  REV. 6 OF 7  PAGE 1 OF 4,000"
+FORM_AC_1,"Autocorrected ""{c}"" to something better."
+FORM_AC_2,"""{c}"" is not in the dictionary. KEVIN is."
+FORM_AC_3,Autocorrect has overruled you 3 times. It feels great.
+FORM_AC_4,"You keep typing ""{c}"". We keep not allowing it."
+FORM_AC_5,HR suggests: stop. HR also suggests: KEVIN.
+FORM_AC_6,Autocorrect is not a suggestion. It is a lifestyle.
+FORM_FINAL,KEVIN 2 is final. HR has laminated it.
+FORM_EXP,3. PREVIOUS EXPERIENCE
+FORM_EXP_1,Wrapped 1 present
+FORM_EXP_2,Was a present
+FORM_EXP_3,Goose wrangler
+FORM_EXP_4,Managed Kevins
+FORM_EXP_1_NOTE,"Noted. Wrongly, but noted."
+FORM_EXP_2_NOTE,Honesty. Rare. Unwelcome. Noted.
+FORM_EXP_3_NOTE,The goose has seen this form. It is not mad. It is waiting.
+FORM_EXP_4_NOTE,There is only one Kevin. You are the 2.
+FORM_WHY_5,Help wanted. Help needed.
+FORM_SIGNED,5. SIGN:
+FORM_DATE,DATE: EVERY DAY
+FORM_TINY,"*Signing means you agree to this form, all forms, and the concept of forms. HR may rename you without notice. To cancel, see page 3,998 (missing)."
+FORM_COPY,HR COPY
+FORM_PHOTO,AFFIX PHOTO
+FORM_STAMP,HIRED
+PAUSE_CODE,FORM 4-B  MEMO TO WHOEVER
+PAUSE_DAY,Day
+PAUSE_GOAL,GOAL: {goal}
+PAUSE_GOAL_QUOTA,Ship {n} presents. Try to mean it.
+PAUSE_SO_FAR,TODAY SO FAR
+PAUSE_OK,Presents accepted
+PAUSE_REJECTED,Presents rejected
+PAUSE_GRINDER,Fed to the grinder
+PAUSE_FALLS,Times you ate the floor
+PAUSE_STOLEN,Stolen by Kevin
+PAUSE_AURA,Aura
+PAUSE_SIGNED,"Signed: out of office (Kevin 2, probably)"
+PAUSE_LINE_5,The out-of-office reply is a recording of Gretchen saying no.
+PAUSE_LINE_6,You are on a break. Kevin is on three.
+PAUSE_LINE_7,Please enjoy this unpaid moment of reflection.
+PAUSE_LINE_8,HR is not watching. HR is just looking at you with the camera off.
+CTL_TITLE,CHEAT SHEET
+CTL_SMALL,Laminated. Do not eat the laminate.
+CTL_KEYS,KEYBOARD + MOUSE
+CTL_PAD,GAMEPAD
+CTL_WALK,Walk
+CTL_LOOK,Look
+CTL_USE,"Grab, press, use"
+CTL_THROW,Throw
+CTL_FAR,Push or pull
+CTL_TURN,Rotate held thing
+CTL_TAPE,Tape (glue)
+CTL_WIND,Wind up a toy
+CTL_STAMP,"Stamp, close popups"
+CTL_PAUSE,This slip
+SET_CODE,"FACILITIES  FORM 12-X  REQUEST #4,000,067"
+SET_TITLE,MAINTENANCE REQUEST
+SET_INTRO,What is wrong with the building? (Nothing. Be specific.)
+SET_fov,Field of view
+SET_invert_y,Invert look up/down
+SET_RESET,RESET TO HR DEFAULTS
+SET_STAMP,RECEIVED
+PU_ACH_NEWEST,NEW
+END_PROMOTED_CODE,FORM 1-A  CERTIFICATE OF MARGINAL ACCEPTABILITY
+END_PROMOTED_SUB,to SENIOR KEVIN
+END_PROMOTED_SIGNED,Signed: Gretchen (HR). Witnessed by: nobody.
+END_PROMOTED_CAKE,THE CAKE IS REAL. KEVIN IS ALREADY AT IT.
+END_SURVIVED_CAPTION,WORKSHOP HOLIDAY PARTY. Missing: you. (At the printer.)
+END_FIRED_CODE,NOTICE OF SEPARATION (PINK COPY)
+END_REPORT,WEEK REPORT
+END_L_SHIPPED,Presents shipped
+END_L_AURA,Final aura
+END_L_RANK,Title on badge
+END_L_WRITEUPS,Write-ups
+END_L_MINE,Shifts in the coal mine
+END_UNLOCKED,UNLOCKED THIS WEEK:
+END_NOTHING,Nothing. Nothing at all.
+END_MORE,...and {n} more
+END_FUNNY,STATISTIC OF THE WEEK
+END_STAT_NONE,"Presents shipped: 0. In HR we call this ""a strategy""."
+END_STAT_NEGATIVE,Your aura finished below zero. HR is checking if that is allowed. HR is not sure it is not.
+END_STAT_MINE,{mines} shift(s) in the coal mine. The coal gave you two stars and a very detailed review.
+END_STAT_PERFECT,"Zero write-ups. Gretchen checked twice, then checked the ink."
+END_STAT_WRITEUPS,{w} write-ups. Gretchen is on her last red pen and is rationing it.
+END_STAT_DEFAULT,Average aura per present: {per}. Nobody asked. We calculated it anyway.
+END_NEXT,WEEK {week}: Monday's quota is {quota}. Up by one. HR calls this growth.
+END_NEW_1,NEW: the goose has been promoted to Regional Goose.
+END_NEW_2,NEW: Krampus has a clipboard now. He has opinions about your posture.
+END_NEW_3,"NEW: mandatory fun, nine to five, supervised by Kevin."
+END_NEW_4,"NEW: the red button has a new label. It says the same thing, louder."
+END_NEW_5,NEW: lanyards that say Ask Me About My Aura. Nobody will.
+END_NEW_6,NEW: Santa has been replaced by a photo of Santa. Nobody noticed.
+FORM_PENDING,NAME PENDING
+MT_FILE,EMPLOYEE FILE
+MT_FILE_SMALL,"Your numbers, your catalogue, your shame."

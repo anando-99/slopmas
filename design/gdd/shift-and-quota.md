@@ -38,3 +38,7 @@ Depends on: Inspection. Used by: Conveyor (progress), HR Memos (timing), Perform
 - Accepted presents, not rejected ones, raise the count.
 - The quota is raised at most once per shift, and never with 60 s or less left.
 - The only state changes possible are Briefing to Working to Review to Briefing.
+
+## Changed 2026-12-20
+
+Quotas now come from the list in work-week.md. The red button can raise the quota too.

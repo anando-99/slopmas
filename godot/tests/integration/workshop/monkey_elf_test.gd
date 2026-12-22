@@ -1,18 +1,21 @@
 extends GdUnitTestSuite
-## A frantic elf does random things for two whole shifts. Nothing may crash, vanish into the void or jam.
+## A frantic elf does random things from Wednesday to Christmas Eve, with every toy, Kevin and all of HR's initiatives. Nothing may crash, vanish into the void or jam.
 ## gdUnit fails the test on any script error.
 
 
 @warning_ignore("unused_parameter")
-func test_two_shifts_of_mashing_everything(timeout := 3600000) -> void:
+func test_three_shifts_of_mashing_everything(timeout := 3600000) -> void:
 	var main: Main = auto_free(load("res://main.tscn").instantiate())
+	main.save_path = "user://test_no_such_save.json"
 	add_child(main)
 	main.rng.seed = 11
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 5
 	var did := {"lift": 0, "sheet": 0, "stamp": 0, "glue": 0, "wind": 0, "shipped": 0}
 	await get_tree().physics_frame
-	for day in 2:
+	main.career.day = 2
+	main.start_day()
+	for day in 3:
 		main.room.punch_clock.used.emit()
 		assert_int(main.shift.state).is_equal(Shift.State.WORKING)
 		var t := 0

@@ -15,6 +15,12 @@ static func obeys(memo: Dictionary, facts: Dictionary) -> bool:
 	return v <= memo.value if memo.op == "max" else v >= memo.value
 
 
+## The Coal Mine has one rule.
+static func judge_coal(facts: Dictionary) -> Dictionary:
+	var ok: bool = facts.get("part", "") == "coal"
+	return {"verdict": BOOK if ok else REJECTED, "score": 100 if ok else 0, "reason": "COAL" if ok else "NOT_COAL"}
+
+
 ## Facts: toy, missing {part: n}, glued, worst_tilt, wrapped (0-100), plus whatever memos look at.
 ## Returns {verdict, score, reason}.
 static func judge(facts: Dictionary, memo: Dictionary, t: Dictionary) -> Dictionary:

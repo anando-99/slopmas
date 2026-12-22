@@ -1,0 +1,61 @@
+keys,en
+UI_GOAL_HEAD_NOW,RIGHT NOW
+UI_GOAL_STEP,STEP {n} OF {of}
+UI_GOAL_PUNCH,Punch in. The grey clock on the wall. Gretchen is already watching.
+UI_GOAL_PRESENT,A wrapped {toy} is ready. Throw it down the red chute. Gently. Like a verdict.
+UI_GOAL_TAPE,Drag the paper over the {toy}. Press G to tape it down.
+UI_GOAL_STAMP,"Paper on the {toy}. Press F to stamp it, and call it a present."
+UI_GOAL_WRAP,A finished {toy} is on the bench. Wrap it. Paper roll. Green table.
+UI_GOAL_MISSING,"Your {toy} still wants: {part}. It has opinions."
+UI_GOAL_HOLD,Hold it near a ghost outline until it clicks.
+UI_GOAL_START,Grab a part off the belt. Build it into a toy.
+UI_GOAL_START_LAST,One more present. Grab a part and make it count.
+UI_GOAL_START_MEMO,Grab a part off the belt. Memo says: {memo}.
+UI_GOAL_HURRY,The clock is nearly out. {n} to go. Run. Professionally.
+UI_GOAL_DONE,Quota met. HR is surprised. Extra presents are still aura.
+UI_GOAL_MINE,Ship {n} more coal. It is not a metaphor.
+UI_GOAL_FOOT,{n} {w} to go
+UI_GOAL_FOOT_DONE,Quota: done. Do not get used to it.
+UI_PRESENT_1,present
+UI_PRESENT_N,presents
+UI_CLOCK_WAIT,--:--
+UI_SLIP_AURA,AURA
+UI_SLIP_BADGE,HELLO MY NAME IS
+UI_COMBO,COMBO
+UI_MEMO_PIN,MEMO IN FORCE
+UI_CALL_NAME,GRETCHEN · HR
+UI_CALL_HEAD,LIVE TRANSCRIPT (NOT LEGALLY BINDING)
+UI_LIVE,LIVE
+UI_WATCHING,{n} watching
+UI_PIN_HEAD,PINNED BY KEVIN
+UI_PIN_1,reminder: the grinder is not a hot tub. - Kevin
+UI_PIN_2,"i did not do it, and if i did, it was the pipe. - Kevin"
+UI_PIN_3,whoever keeps clapping the monkey: thank you. - Kevin
+UI_PIN_4,"quota is a state of mind, also a number. - Kevin"
+UI_PIN_5,"chat, do NOT tell Gretchen where I hid the banana. - Kevin"
+UI_PIN_6,this stream is monitored for quality and vibes. - Kevin
+UI_PIN_7,if you see a train do not wave. it knows. - Kevin
+UI_PIN_8,reminder to hydrate. i have no authority to say this. - Kevin
+UI_PIN_9,"please stop feeding the fish. he is not a bin. - Kevin"
+UI_REC_UP_1,W VIBES
+UI_REC_UP_2,RIZZ
+UI_REC_UP_3,LOW KEY SLAY
+UI_REC_UP_4,NPC ENERGY
+UI_REC_UP_5,CERTIFIED W
+UI_REC_UP_6,TOUCH GRASS
+UI_REC_DOWN_1,L + RATIO
+UI_REC_DOWN_2,RIZZ DEBT
+UI_REC_DOWN_3,NPC TAX
+UI_REC_DOWN_4,MID FINE
+UI_REC_DOWN_5,SKILL ISSUE
+UI_REC_DOWN_6,BRUH FEE
+UI_REC_BIG_1,BY THE BOOK
+UI_REC_BIG_2,HE COOKED
+UI_REC_BIG_3,ABSOLUTE W
+UI_PUN_HEAD,ACTIVE PUNISHMENTS
+UI_BEAT_HEAD,HOW TO BEAT
+UI_BEAT_DEFAULT,Be calm. Be fast. Be someone else's problem.
+VIL_BEAT_KRAMPUS,"Throw things at him three times, or hand him coal. He loves coal. It is his love language."
+VIL_BEAT_HUMBUG,"Gary the fish, the cocoa machine, or one good throw. He hates joy and loud fish."
+VIL_BEAT_CAT,Feed it the fish on your bench. Throwing things only makes it sit harder.
+VIL_BEAT_MARI,"Press 1, 2 or 3. Pick the good rhyme. The skull has been practising."

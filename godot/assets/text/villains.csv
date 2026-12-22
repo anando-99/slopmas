@@ -1,0 +1,374 @@
+keys,en
+MOD_villains,ok
+VIL_DOOR,MANAGEMENT
+VIL_DOOR_NOTE,Knock.\nThen leave.\n- M.
+PROMPT_VIL_PLUG,Click  plug the lights back in
+VIL_PLUGGED,It is plugged in. For now.
+VIL_REPLUGGED,THE LIGHTS ARE BACK
+VIL_NAME_KRAMPUS,KRAMPUS
+VIL_NAME_HUMBUG,HUMBUG
+VIL_NAME_CAT,THE YULE CAT
+VIL_NAME_MARI,MARI LWYD
+VIL_JOB_KRAMPUS,Regional Director of Naughty. KPI: you.
+VIL_JOB_HUMBUG,Senior Joy Repossession Agent
+VIL_JOB_CAT,"Lead Sitter, Bench Division"
+VIL_JOB_MARI,"Wassail Compliance Officer, Rhyme Division"
+VIL_ANN_KRAMPUS,KRAMPUS IS IN THE BUILDING
+VIL_ANN_HUMBUG,A HUMBUG HAS BEEN SIGHTED
+VIL_ANN_CAT,THE YULE CAT HAS ARRIVED
+VIL_ANN_MARI,MARI LWYD IS AT THE DOOR
+VIL_BEATEN_KRAMPUS,KRAMPUS HAS LEFT THE BUILDING
+VIL_BEATEN_HUMBUG,HUMBUG: JOY RESTORED
+VIL_BEATEN_CAT,THE CAT HAS BEEN SATISFIED
+VIL_BEATEN_MARI,YOU OUT-RHYMED A SKULL
+VIL_TEASER,*something is writing something down*
+VIL_K_INSIDE,It smells of biscuits and regret.
+VIL_K_LOST_PRESENTS,-{n} PRESENTS OFF YOUR COUNT. KPI MET.
+VIL_K_LOST_TIME,-{n} SECONDS OFF THE CLOCK. KPI MET.
+VIL_K_OFFENDED,Offended {n}/{of}
+VIL_C_STATUS,Annoyed x{n}
+VIL_M_HEAD,ROUND {r}/{of}      YOU {w} : {l} HER
+VIL_M_NOTE_GOOD,She clacks in approval. +aura.
+VIL_M_NOTE_MEH,It rhymed. It was fine. She is unmoved.
+VIL_M_NOTE_BAD,She is laughing at you. She has no lungs.
+VIL_M_NOTE_TIME,Out of time. The silence is rhyming with nothing.
+VIL_M_QUOTA_DOWN,"QUOTA LOWERED BY ONE, AS A COURTESY OF THE SKULL"
+VIL_G_ANNOUNCE_KRAMPUS_1,Heads up. Management has sent a Krampus. It is not a drill. It is a performance review with horns.
+VIL_G_ANNOUNCE_KRAMPUS_2,"A Krampus has been scheduled for you. He has a sack and a quota. Same as you, except the sack."
+VIL_G_ANNOUNCE_KRAMPUS_3,"Krampus is on his way. Please remain calm, productive, and not on the naughty list. Too late, but remain."
+VIL_G_ANNOUNCE_KRAMPUS_4,Coming up: a visit from Krampus. He is a regional director. He will not be taking questions.
+VIL_G_ANNOUNCE_KRAMPUS_5,"In two seconds, Krampus will arrive. Coal is at the bench. I did not tell you that."
+VIL_G_ANNOUNCE_KRAMPUS_6,Notice: Krampus is here to discuss your attitude. He has brought a sack. It is a very large sack.
+VIL_G_ANNOUNCE_HUMBUG_1,A Humbug has been sighted in the building. Please keep all joy in a locked drawer.
+VIL_G_ANNOUNCE_HUMBUG_2,Facilities reports a Humbug. He hates presents. He is very good at his job. Both are problems.
+VIL_G_ANNOUNCE_HUMBUG_3,Visitor alert: a repossession agent is coming for your joy. He has a clipboard. Brace.
+VIL_G_ANNOUNCE_HUMBUG_4,Heads up. The Humbug is here to unwrap things. Gary the fish dislikes him. So does everybody.
+VIL_G_ANNOUNCE_HUMBUG_5,"In two seconds, a Humbug arrives. If you hear music, he is allergic. Make of that what you will."
+VIL_G_ANNOUNCE_HUMBUG_6,"A Humbug is dropping in. Literally. Please look up, then please look busy."
+VIL_G_ANNOUNCE_CAT_1,The Yule Cat is here. It is very large. It will sit on your thing. Please do not make eye contact. You will.
+VIL_G_ANNOUNCE_CAT_2,A cat is entering the building. It is the size of a sofa. It has opinions about your bench.
+VIL_G_ANNOUNCE_CAT_3,Notice: the Yule Cat will be occupying your workspace. I recommend a fish. Do not ask me where from.
+VIL_G_ANNOUNCE_CAT_4,"Heads up: a very large cat. If it asks for your clothes, say you are in the middle of a shift."
+VIL_G_ANNOUNCE_CAT_5,"In two seconds, a cat arrives. It will push things. It will look at you while it does. That is the job."
+VIL_G_ANNOUNCE_CAT_6,The Yule Cat has an appointment. It has booked your bench. There is no reschedule button.
+VIL_G_ANNOUNCE_MARI_1,Mari Lwyd is at the door. She is a skull on a stick. She will rhyme at you. Pick answers by number.
+VIL_G_ANNOUNCE_MARI_2,"Visitor: a horse skull under a bedsheet. She wants a rhyming contest. Keys one, two, three."
+VIL_G_ANNOUNCE_MARI_3,A wassailing skull is on her way in. Win the rhyme battle. The other option is a very bad day.
+VIL_G_ANNOUNCE_MARI_4,Heads up. Mari Lwyd is about to challenge you in verse. The shift continues in the background. Sorry.
+VIL_G_ANNOUNCE_MARI_5,"In two seconds, a skull will ask you to rhyme. Compliance is optional. Consequences are not."
+VIL_G_ANNOUNCE_MARI_6,Knock knock. It is a haunted horse. She has prepared material. Please select the best of three.
+VIL_G_TEASER_1,Management is doing a walkthrough. Please look busy. Someone is writing things down.
+VIL_G_TEASER_2,I have been informed that someone is observing you from the closet. This is normal. Carry on.
+VIL_G_TEASER_3,Do not look at the door. Something is making notes. It will be back on Tuesday. I am sorry.
+VIL_G_TEASER_4,There is a pair of eyes in the Management closet. Do not make eye contact. Make toys.
+VIL_G_BEATEN_KRAMPUS_1,Krampus has left with a coal and a bruised ego. I am not allowed to say well done. Well done.
+VIL_G_BEATEN_KRAMPUS_2,You have defeated a regional director. That will be on your file. In a good way. I think.
+VIL_G_BEATEN_KRAMPUS_3,Krampus is gone. His KPI is intact but his dignity is not. Aura awarded.
+VIL_G_BEATEN_KRAMPUS_4,That was unprofessional of you and I loved it. Aura approved.
+VIL_G_BEATEN_HUMBUG_1,The Humbug has fled. Joy has been restored to the premises. I will be filing a form.
+VIL_G_BEATEN_HUMBUG_2,He left with his hands over his ears. Excellent work. Aura awarded for noise pollution.
+VIL_G_BEATEN_HUMBUG_3,That was a repossession agent and you made him cry. Congratulations. Please do not do it again. Do it again.
+VIL_G_BEATEN_HUMBUG_4,Gary the fish has been given a medal. You may have some of it. Aura awarded.
+VIL_G_BEATEN_CAT_1,The cat has been fed and has left. Your bench is yours again. Mostly. There is fur.
+VIL_G_BEATEN_CAT_2,A fish solved it. A fish always solves it. Aura awarded.
+VIL_G_BEATEN_CAT_3,The Yule Cat is gone. It has a new scarf. You did not get one. That is fair.
+VIL_G_BEATEN_CAT_4,Cat resolved. Not eaten. Please enjoy your small victory and your bench.
+VIL_G_BEATEN_MARI_1,You out-rhymed a haunted horse skull. I did not know that was possible. Aura awarded.
+VIL_G_BEATEN_MARI_2,Mari Lwyd has been defeated in verse. She is thrilled and furious. The quota drops by one.
+VIL_G_BEATEN_MARI_3,Poetry wins. I have never said that. Please do not tell anybody I said that.
+VIL_G_BEATEN_MARI_4,A skull has lost a rhyme battle to an elf. HR has no precedent. Aura awarded.
+VIL_K_ARRIVE_1,NAUGHTY. I CAN SEE IT FROM THE DOOR.
+VIL_K_ARRIVE_2,I have a KPI for you. It is: bag one naughty elf.
+VIL_K_ARRIVE_3,Another naughty one. Great. I have a sack and a Tuesday.
+VIL_K_ARRIVE_4,Don't run. It's in my targets that you don't run. Run.
+VIL_K_ARRIVE_5,"I'm not angry, I'm just very disappointed. And also angry."
+VIL_K_ARRIVE_6,Quick meeting. It's about your attitude. Bring nothing. I'll bring the sack.
+VIL_K_ARRIVE_7,I came here on my own time. It is also your time. Now.
+VIL_K_CATCH_1,GOT YOU. Into the sack. It's not personal. It's quarterly.
+VIL_K_CATCH_2,Gotcha. Please hold still. There's a lot of paperwork and it is you.
+VIL_K_CATCH_3,"This hurts me more than it hurts you. No, it doesn't. In you go."
+VIL_K_CATCH_4,"Naughty list, naughty list, naughty list. Tick. In the sack."
+VIL_K_CATCH_5,Surprise. It's a performance review. With a bag.
+VIL_K_CARRY_1,"Don't wriggle, the bells are loud enough already."
+VIL_K_CARRY_2,We're going for a little walk. You're going for a little ride.
+VIL_K_CARRY_3,Scenic route. Scenic means I'm tired too.
+VIL_K_CARRY_4,This is the worst part of my job. The other worst part is you.
+VIL_K_WON_1,KPI: MET. Thank you for being naughty. It really helps my numbers.
+VIL_K_WON_2,Out you go. Mind the floor. It does not mind you.
+VIL_K_WON_3,Another one for the board. Cheers. Do better. Or don't. It helps me.
+VIL_K_WON_4,That's a tick. Please be naughtier next time. I have a bonus.
+VIL_K_WON_5,I'll see you at the quarterly. Bring biscuits. I'll bring the sack.
+VIL_K_WON_6,"Dumped, as per policy. Policy 7: dump at the farthest wall. You're welcome."
+VIL_K_HIT1_1,OW. Is that allowed? That feels like it's not allowed.
+VIL_K_HIT1_2,Did you just throw a thing at a manager? I'm writing that down.
+VIL_K_HIT1_3,Right. Okay. That's one. I'm counting. I always count.
+VIL_K_HIT1_4,Hey! My glasses! Well. Not my glasses. But I felt it.
+VIL_K_HIT2_1,"TWO. Two things. I'm a Krampus, not a bin."
+VIL_K_HIT2_2,"You threw a SECOND thing. HR will hear about this. Gretchen is HR. Hi, Gretchen."
+VIL_K_HIT2_3,I am being so professional right now and you are not helping.
+VIL_K_HIT2_4,Fine. FINE. I'm offended. I'm so offended my bells are sulking.
+VIL_K_DEFEAT_1,That's THREE. I'm leaving. I'm taking a day. I'm taking SEVERAL days.
+VIL_K_DEFEAT_2,I did not train for this. Nobody told me about the throwing. I'm putting in for leave.
+VIL_K_DEFEAT_3,"Enough! I quit. I'm joining a nicer folklore. Goodbye, naughty elf."
+VIL_K_DEFEAT_4,THREE. I'm going home to cry in my sack. Goodnight.
+VIL_K_DEFEAT_5,My KPI! You've ruined my KPI! Somebody's going to have to explain this to a goat.
+VIL_K_COAL_1,COAL. For ME? Nobody gets me coal. Everybody gets ME in their stocking.
+VIL_K_COAL_2,A LUMP OF COAL. You shouldn't have. You absolutely should have.
+VIL_K_COAL_3,This is the nicest thing anyone has done for me since 1987. I'm going home.
+VIL_K_COAL_4,"Oh. OH. It's still warm. That's so thoughtful. I'm not crying, it's the soot."
+VIL_K_COAL_5,"Coal! You get me! You actually get me. Please, never tell my manager."
+VIL_K_GIVEUP_1,Nobody was naughty enough. I'll put in a note. A bad one.
+VIL_K_GIVEUP_2,"I'm out of time and out of sack. Don't think this is over. It is, though. For now."
+VIL_K_GIVEUP_3,"I'll be back. I've got the quarter to hit. See you, naughty."
+VIL_K_GIVEUP_4,Fine. Clocking off. The goat is waiting. He's very patient. Unlike me.
+VIL_H_ARRIVE_1,Hello. I'm from Joy Repossession. I'm here for yours.
+VIL_H_ARRIVE_2,Don't mind me. I'm just here to make things worse. Politely.
+VIL_H_ARRIVE_3,Humbug. Humbug. Humbug. That's all I've got. It's all I need.
+VIL_H_ARRIVE_4,"Is that a present? I'll be taking that apart, thank you."
+VIL_H_ARRIVE_5,Excuse me. Is anyone enjoying anything? That will have to stop.
+VIL_H_ARRIVE_6,I am contractually required to dislike this. Please proceed. I'll watch.
+VIL_H_UNWRAP_1,Mm. Wrapped. How lovely. Not for long.
+VIL_H_UNWRAP_2,"Little bit of ribbon, little bit of hope. I'll take both."
+VIL_H_UNWRAP_3,"Rustle, rustle, repossessed. That's the phrase. I wrote it."
+VIL_H_UNWRAP_4,Don't look. I'm very sensitive to being looked at while ruining things.
+VIL_H_UNWRAP_5,"Per my clipboard, this shouldn't be this nice. Correcting."
+VIL_H_DONE_1,Unwrapped. Naked. Exposed. Just how I like my toys.
+VIL_H_DONE_2,"There. A toy, unburdened by happiness."
+VIL_H_DONE_3,"Joy: repossessed. Please sign here. No, not there. Anywhere."
+VIL_H_DONE_4,One present down. I will feel nothing about this. Nothing.
+VIL_H_DONE_5,A fine afternoon's work. Terrible. Perfect.
+VIL_H_LIGHTS_1,The lights. Far too festive. I've pulled their plug. It's in my contract.
+VIL_H_LIGHTS_2,That's quite enough twinkling. It's giving me a headache.
+VIL_H_LIGHTS_3,Unplugged. Now we're all equal. Gloomy. Equal.
+VIL_H_LIGHTS_4,Lights off. You'll thank me later. Or you won't. I'll be gone.
+VIL_H_LURK_1,Hm. Nothing to ruin. I'll wait.
+VIL_H_LURK_2,Is there anything round here that's fun? I'll need a minute to find it.
+VIL_H_LURK_3,Don't mind me. I'm just standing near your happiness.
+VIL_H_LURK_4,I'm not loitering. I'm auditing. With my face.
+VIL_H_LURK_5,Tick. Tick. Tick. That's me writing 'unacceptable'.
+VIL_H_EARS_1,NO! THE SINGING! MY EARS! I CAN'T! THE MUSIC IS TOO NICE!
+VIL_H_EARS_2,AAAH! A TUNE! WHY DOES IT HAVE A TUNE! MAKE IT STOP!
+VIL_H_EARS_3,NOISE! HARMONY! THIS IS AN OUTRAGE! I'M LEAVING!
+VIL_H_EARS_4,TOO MELODIOUS! TOO MUCH! I'M TELLING MY MOTHER!
+VIL_H_GIVEUP_1,Time's up. I'll write you a very average report. Humbug.
+VIL_H_GIVEUP_2,That'll do. The joy's been adequately reduced. Good day.
+VIL_H_GIVEUP_3,"I'm done here. The clipboard is full. Goodbye, and indifference."
+VIL_H_GIVEUP_4,Ahem. Off I go. Do not enjoy yourself in my absence.
+VIL_C_ARRIVE_1,Mrrrow. (This is mine now.)
+VIL_C_ARRIVE_2,Prrp. (I have come for your seat.)
+VIL_C_ARRIVE_3,mrrp. (I know what you need. I will sit on it.)
+VIL_C_ARRIVE_4,Meeow. (Are those new clothes? I'll take that scarf. Not the scarf. I already have one.)
+VIL_C_ARRIVE_5,"Mrrr. (Don't mind me. I'm just very, very big.)"
+VIL_C_ARRIVE_6,*stretches enormously and looks at the bench*
+VIL_C_SIT_1,*sits on the exact thing you need*
+VIL_C_SIT_2,Mrrp. (Comfy.)
+VIL_C_SIT_3,*loafs. Maintains eye contact.*
+VIL_C_SIT_4,prrr. (I live here now.)
+VIL_C_SIT_5,*blinks slowly. The blink is a threat.*
+VIL_C_PUSH_1,*pushes it off. Maintains eye contact.*
+VIL_C_PUSH_2,*one paw. One thing. One look.*
+VIL_C_PUSH_3,mrp. (Gravity is a team sport.)
+VIL_C_PUSH_4,*knocks it off the bench. Does not break eye contact.*
+VIL_C_PUSH_5,"Mrrow. (Oops. No, I meant to.)"
+VIL_C_PUSH_6,*pushes slowly. Very slowly. You can watch it happen.*
+VIL_C_IDLE_1,*loafs*
+VIL_C_IDLE_2,*yawns. You can see the whole afternoon in there.*
+VIL_C_IDLE_3,prrrr. (No notes.)
+VIL_C_IDLE_4,*stares at you. Stares at the thing. Stares at you.*
+VIL_C_IDLE_5,"*the tail flicks once, meaning something unkind*"
+VIL_C_ANNOY_1,HSSSS. (How dare you. I was being so nice.)
+VIL_C_ANNOY_2,*flattens ears. Pushes faster.*
+VIL_C_ANNOY_3,Mrow! (That's it. That's another thing off the bench.)
+VIL_C_ANNOY_4,"*slow blink. Slow, offended blink.*"
+VIL_C_ANNOY_5,*looks at the thing you threw. Looks at you. Pushes your best one off.*
+VIL_C_ANNOY_6,MrrrOW. (You'll regret that. I'm sitting EVEN harder.)
+VIL_C_BEG_1,Mrrrow? (That fish. In your hand. Look at it. Look at me.)
+VIL_C_BEG_2,*stares at the fish. The fish stares back. It is sad.*
+VIL_C_BEG_3,Meeeow. (I would like that. I am prepared to be polite about it.)
+VIL_C_BEG_4,*bumps your leg. This is how a cat asks for a fish.*
+VIL_C_ATE_1,*nom. nom. nom.* mrrp. (Acceptable.)
+VIL_C_ATE_2,*chews. Purrs. Chews.* (Best fish. Ever. Do not tell the others.)
+VIL_C_ATE_3,*gulp.* prrr. (The deal is done. I am leaving. Do not follow.)
+VIL_C_ATE_4,*eats the fish in one bite. The bite is slightly too long.*
+VIL_C_CHUTE_1,*watches the fish go down the chute. Pads after it. Does not look back.*
+VIL_C_CHUTE_2,mrrow. (That fish has gone. So will I. This is called closure.)
+VIL_C_CHUTE_3,*sits. Stares at the chute. Realises. Leaves with dignity.*
+VIL_C_GIVEUP_1,*looks at the clock. Looks at you. Gets up. Leaves one hair.*
+VIL_C_GIVEUP_2,mrp. (Boring. I'm going.)
+VIL_C_GIVEUP_3,*stretches. Leaves. Everything that was on the bench is now elsewhere.*
+VIL_C_GIVEUP_4,"*yawns, hops down, and leaves with an air of having won.*"
+VIL_M_KNOCK_1,*knock knock knock* (Who is it? It's a horse. It is a horse's head. It's here to rhyme.)
+VIL_M_KNOCK_2,*clack clack clack* Open up! I have verses!
+VIL_M_KNOCK_3,"Wassail, wassail! Let me in or I'll sing it from out here!"
+VIL_M_CHALLENGE_1,"Greetings, elf. Under this sheet is a poet. Rhyme, or be punished."
+VIL_M_CHALLENGE_2,I am the Mari Lwyd and I challenge you. Mind the jaw. Mind the metre.
+VIL_M_CHALLENGE_3,"Wassail! A contest of rhyme: three rounds at most. Answer wisely, or foolishly. I'll be amused either way."
+VIL_M_CHALLENGE_4,Time for a battle of verse. Bring your best couplets. I brought mine from 1400.
+VIL_M_GOOD_1,*clack clack clack* ...Well met. That rhymed. I hate it.
+VIL_M_GOOD_2,Hm! A fair reply. My jaw quivers with respect.
+VIL_M_GOOD_3,Not bad. I've heard worse. Mostly from priests.
+VIL_M_GOOD_4,That was clever. I'll allow that one. It's a loan.
+VIL_M_GOOD_5,"*claps her jaw in a slow, offended applause*"
+VIL_M_MEH_1,It rhymed. That is the nicest thing I can say about it.
+VIL_M_MEH_2,Passable. Like a sandwich on a train.
+VIL_M_MEH_3,I've heard worse. Mostly from my own head.
+VIL_M_MEH_4,"*clacks once, which means 'I suppose'*"
+VIL_M_BAD_1,HA! HA HA HA! *the jaw laughs on its own*
+VIL_M_BAD_2,"Oh, that is TERRIBLE. Do it again. No. Don't."
+VIL_M_BAD_3,"*cackles, and one of her ribbons falls off from laughing*"
+VIL_M_BAD_4,Your rhyme has left the building. Taking your dignity.
+VIL_M_BAD_5,That did NOT rhyme. That didn't even try. I'm so happy.
+VIL_M_BAD_6,*clatters with laughter and eats something near you*
+VIL_M_WON_1,I win! I'm taking the last word and a little something extra.
+VIL_M_WON_2,Victory! The Mari Lwyd rides on. Thanks for the material.
+VIL_M_WON_3,"Wassail, and farewell, elf. Do better next year."
+VIL_M_LOST_1,You win. I'm going. I'll put it in a song. A mean one.
+VIL_M_LOST_2,"Defeated by an elf with a bench. The ancestors will weep. Take your quota, take it."
+VIL_M_LOST_3,Fine. FINE. You rhyme better than I do. Quote me on nothing.
+VIL_M_LOST_4,A fair verdict. I'll take my skull and go. The quota is lighter. So is my pride.
+VIL_M_DRAW_1,A draw. How very Welsh. We shall never speak of it.
+VIL_M_DRAW_2,Tied. Like two shoelaces. I'm leaving before it gets awkward.
+VIL_M_DRAW_3,Nobody won. I'll take that. I'll take it to my grave. I'm already there.
+VIL_M_GIVEUP_1,No one answered. The rhyme dies unrhymed. Wassail.
+VIL_M_GIVEUP_2,Time's up. I'll rhyme in the corridor. It's colder.
+VIL_M_GIVEUP_3,"Farewell, elf. It is a very long way to the next house."
+VIL_M_RUDE_1,Rude! You can't just throw things at a poet!
+VIL_M_RUDE_2,I'm on a PERCH. Please don't throw things at a perch!
+VIL_M_RUDE_3,That's no way to treat a skull. My jaw is for rhyming. Not for catching.
+VIL_CHAT_KRAMPUS_1,KRAMPUS?? at WORK??
+VIL_CHAT_KRAMPUS_2,bro has a tie and a SACK
+VIL_CHAT_KRAMPUS_3,he has a lanyard. the horns are a lanyard
+VIL_CHAT_KRAMPUS_4,he looks like my middle manager but with goat
+VIL_CHAT_KRAMPUS_5,run run run run run
+VIL_CHAT_KRAMPUS_6,the glasses are SENDING me
+VIL_CHAT_KRAMPUS_7,krampus: 1 elf: 0 (soon)
+VIL_CHAT_HUMBUG_1,the humbug has a clipboard oh no
+VIL_CHAT_HUMBUG_2,bro is the tallest tax inspector
+VIL_CHAT_HUMBUG_3,his suit is three sizes too small. just like his heart
+VIL_CHAT_HUMBUG_4,he has a MOTH on his hat
+VIL_CHAT_HUMBUG_5,humbug is so real for this
+VIL_CHAT_HUMBUG_6,ears like that and he's scared of music lmao
+VIL_CHAT_HUMBUG_7,he's unwrapping.... NOOOO
+VIL_CHAT_CAT_1,THE CAT IS HUGE
+VIL_CHAT_CAT_2,cat sat on the one thing you needed. classic
+VIL_CHAT_CAT_3,that cat is smug and I respect it
+VIL_CHAT_CAT_4,he's looking at you while pushing it. LOOK AT HIM
+VIL_CHAT_CAT_5,gary vs cat. who wins. (the cat)
+VIL_CHAT_CAT_6,just give him a fish
+VIL_CHAT_CAT_7,scarf cat is judging
+VIL_CHAT_MARI_1,a horse SKULL. under a SHEET.
+VIL_CHAT_MARI_2,she has ribbons. she has BELLS.
+VIL_CHAT_MARI_3,wassail wassail wassail
+VIL_CHAT_MARI_4,the skull is going to rhyme at me
+VIL_CHAT_MARI_5,pick 2. no 3. no 1. aaaah
+VIL_CHAT_MARI_6,mari lwyd is the best villain and i'll hear no more
+VIL_CHAT_MARI_7,her jaw goes clack clack clack
+VIL_CHAT_BEATEN_1,LET'S GOOOOO
+VIL_CHAT_BEATEN_2,AURA. AURA. AURA.
+VIL_CHAT_BEATEN_3,GG WP elf
+VIL_CHAT_BEATEN_4,boss defeated. no hit. (many hit)
+VIL_CHAT_BEATEN_5,chat is going absolutely crazy
+VIL_CHAT_BEATEN_6,BRO JUST BEAT FOLKLORE
+VIL_CHAT_BEATEN_7,ratio + you got out-rhymed + you're a skull
+VIL_CHAT_WON_1,F
+VIL_CHAT_WON_2,that was so mid of you
+VIL_CHAT_WON_3,skill issue (folkloric)
+VIL_CHAT_WON_4,"he took the L, you took the sack"
+VIL_CHAT_WON_5,lmao ok
+VIL_CHAT_WON_6,i can't look
+VIL_CHAT_LIGHTS_1,the lights are OFF. rude.
+VIL_CHAT_LIGHTS_2,who unplugged the vibes
+VIL_CHAT_LIGHTS_3,plug them back!! the socket is on the wall!!
+VIL_CHAT_LIGHTS_4,he turned off christmas
+VIL_CHAT_RHYME_1,THAT RHYMED
+VIL_CHAT_RHYME_2,bars
+VIL_CHAT_RHYME_3,elf can rap?? this is the best shift
+VIL_CHAT_RHYME_4,mari: 'wow' (clacks)
+VIL_CHAT_RHYME_BAD_1,that did not rhyme
+VIL_CHAT_RHYME_BAD_2,bro that was not even close
+VIL_CHAT_RHYME_BAD_3,the skull is LAUGHING
+VIL_CHAT_RHYME_BAD_4,oh no oh no oh no
+VIL_CHAT_RHYME_BAD_5,skill issue. rhyme issue.
+VIL_CHAT_PLUGGED_1,the lights are back!!
+VIL_CHAT_PLUGGED_2,he plugged it back in. hero.
+VIL_CHAT_PLUGGED_3,christmas restored
+MARI_1_Q,Your coworker Kevin has pinched your new toy.
+MARI_1_A,He's Employee of the Month. I'm his decoy.
+MARI_1_B,"He fed it to the Grinder, and I felt no joy."
+MARI_1_C,Kevin is a delightful and handsome young man.
+MARI_2_Q,Your aura is low and the numbers look grim.
+MARI_2_A,"It's not low, it's minimalist. The scoreboard is dim."
+MARI_2_B,"I am doing my best, on a bit of a whim."
+MARI_2_C,"Aura is a feeling, and I feel quite alright."
+MARI_3_Q,Gretchen from HR is watching you work.
+MARI_3_A,Wave at her. It's her only perk.
+MARI_3_B,I know. She is lovely. She's not a jerk.
+MARI_3_C,"She told me to smile, so I made a face like a duck."
+MARI_4_Q,You wrapped it so badly the tape has run out.
+MARI_4_A,"It's called 'rustic'. Of that, there's no doubt."
+MARI_4_B,I will do it again. There's no need to shout.
+MARI_4_C,Would you like a nice cup of tea and a sit-down?
+MARI_5_Q,"Down goes the present, down the dark chute."
+MARI_5_A,It's heading to Santa. He's very astute.
+MARI_5_B,I threw it quite hard with the toe of my boot.
+MARI_5_C,"The chute is a mouth, and I'm slightly afraid."
+MARI_6_Q,The portrait of Santa has stared all day.
+MARI_6_A,It's fine. I just wave and he looks away.
+MARI_6_B,I think he's still watching. I think he will stay.
+MARI_6_C,He's a lovely old man with a very nice hat.
+MARI_7_Q,The cocoa machine has a mind of its own.
+MARI_7_A,It's the only one here who will listen to me moan.
+MARI_7_B,"It gave me a cup, and it gave me a groan."
+MARI_7_C,I put in a coin and got foam on my nose.
+MARI_8_Q,Gary the fish sings under the sea.
+MARI_8_A,"He's the union rep, and a better singer than me."
+MARI_8_B,"He knows only one song. It's a bit much, for me."
+MARI_8_C,"Gary is a fish, and fish are quite wet."
+MARI_9_Q,The goose is a toy that winds up and bites.
+MARI_9_A,It's team-building. Hold my tights.
+MARI_9_B,It's fun for a minute. Then everyone fights.
+MARI_9_C,Geese are lovely birds and I trust them completely.
+MARI_10_Q,"You're a sigma, they say, with an aura to spare."
+MARI_10_A,"I'm the sigma of sigmas, so please, stop the stare."
+MARI_10_B,"I'm doing my best, and I'm trying to care."
+MARI_10_C,"Sigma means six-seven, and I don't know what that means."
+MARI_11_Q,The quota goes up if you do what you're told.
+MARI_11_A,That's a stretch goal. It's cast in gold.
+MARI_11_B,"I've been very good, and I'm getting old."
+MARI_11_C,"The quota is a number, and numbers are fine."
+MARI_12_Q,"You clocked in at nine, and you'll clock out at five."
+MARI_12_A,"I clocked in at nine, and I'm barely alive."
+MARI_12_B,"It's a very long day, but I'll somehow survive."
+MARI_12_C,I have never clocked out. I live in the clock.
+MARI_13_Q,There's a button that's red and it says do not press.
+MARI_13_A,"I pressed it for science, and I made a small mess."
+MARI_13_B,I pressed it again. I'm so sorry. I confess.
+MARI_13_C,"The button is red, and I like it a lot."
+MARI_14_Q,"Your title says Elf, but you're only Level Three."
+MARI_14_A,Level Three means I'm allowed to cry in a tree.
+MARI_14_B,"I've been promoted to Three-Point-Three, you see."
+MARI_14_C,Titles are social constructs. Pass the biscuit.
+MARI_15_Q,"You've been rather naughty, it says on the page."
+MARI_15_A,It's a clerical error. I'm on minimum wage.
+MARI_15_B,"I'm not naughty, I'm only just feeling my age."
+MARI_15_C,"I've been very good, and I've got a note from my mum."
+MARI_16_Q,"You get health and benefits, and two weeks of leave."
+MARI_16_A,"The leave is on Christmas Eve, so I'm allowed to grieve."
+MARI_16_B,It's lovely. I've a spare pair of tights up my sleeve.
+MARI_16_C,"The benefits are a free pen, and it's blue."
+MARI_17_Q,Kevin was Employee of the Month once more.
+MARI_17_A,He sleeps in the Grinder. He's practically the floor.
+MARI_17_B,He gets a nice frame and a spot by the door.
+MARI_17_C,Kevin is lovely and wise and very green.
+MARI_18_Q,Gretchen has sent you an urgent e-mail.
+MARI_18_A,"It says 'per my last e-mail', and then it says 'fail'."
+MARI_18_B,I have not opened it. I am hiding in a pail.
+MARI_18_C,"I wrote back 'noted', and then 'noted' again."
+MARI_19_Q,"The paper is shiny, the sticky tape thin."
+MARI_19_A,I wrapped myself in it. The elf is within.
+MARI_19_B,I'll finish tomorrow. I'll start with a grin.
+MARI_19_C,"Paper is made of trees, and trees are alive."
+MARI_20_Q,"Morale is quite high, says the poster in red."
+MARI_20_A,That poster is Gretchen. She's also in my head.
+MARI_20_B,I read it and I feel very well fed.
+MARI_20_C,Morale is a number between nine and ten.

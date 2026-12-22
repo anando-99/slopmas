@@ -1,7 +1,9 @@
 .DS_Store
-**/CLAUDE.md
 project.local.yaml
 **/.godot/
+__pycache__/
+*.py[cod]
+tools/sfxgen/target/
 production/session-logs/
 production/session-state/*
 !production/session-state/.gitkeep

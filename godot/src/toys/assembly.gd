@@ -6,6 +6,7 @@ extends Node
 var data: GameData
 var events: Events
 var clock := 0.0
+var help := 1.0                    ## how forgiving snapping is; more on the first morning
 var _t: Dictionary
 
 
@@ -33,9 +34,9 @@ func _try_socket(s: Marker3D) -> void:
 	for p: Part in get_tree().get_nodes_in_group(&"parts"):
 		if p.touched_until < clock or p.id != s.get_meta(&"part") or not p.is_loose_part():
 			continue
-		if p.global_position.distance_to(s.global_position) > _t.snap_distance:
+		if p.global_position.distance_to(s.global_position) > float(_t.snap_distance) * help:
 			continue
-		if _angle_off(p, s) <= deg_to_rad(_t.snap_angle):
+		if _angle_off(p, s) <= deg_to_rad(float(_t.snap_angle) * minf(help, 1.5)):
 			_attach(toy, p, s)
 			return
 
@@ -46,7 +47,12 @@ func _angle_off(p: Part, s: Marker3D) -> float:
 	return minf(a, PI - a) if data.parts[p.id].get("both_ways", false) else a
 
 
-func _attach(toy: Part, p: Part, s: Marker3D) -> void:
+## Put a part on without news: for toys that were built before anybody was looking.
+func attach_quietly(toy: Part, p: Part, s: Marker3D) -> void:
+	_attach(toy, p, s, true)
+
+
+func _attach(toy: Part, p: Part, s: Marker3D, quiet := false) -> void:
 	var tilt := 0.0
 	var axis := s.global_basis.y.normalized()
 	if data.parts[p.id].get("tilts", false):
@@ -58,12 +64,16 @@ func _attach(toy: Part, p: Part, s: Marker3D) -> void:
 	toy.worst_tilt = maxf(toy.worst_tilt, tilt)
 	var where := s.global_position
 	var spins: bool = s.get_meta(&"spins")
+	for v in p.visuals:
+		v.set_meta(&"socket", s.get_meta(&"socket", {}))    # so the part can fall out again
 	s.remove_from_group(&"free_sockets")
 	s.queue_free()
 	if spins:
 		_hinge(toy, p, axis)
 	else:
 		merge(toy, p)
+	if quiet:
+		return
 	events.tell(&"clicked", where, {"part": toy, "tilt": tilt})
 	events.say("MSG_CLICK", 0.6)
 
@@ -139,12 +149,36 @@ func glue_together(held: Part, target: Part) -> Part:
 	return into
 
 
+## The nearest open place a floating part fits, when it is close enough to be pulled in, or null.
+func magnet(p: Part) -> Marker3D:
+	return _place_for(p, float(_t.magnet) * help)
+
+
+## The toy near a floating part that still needs one of those, or null.
+func home_of(p: Part) -> Part:
+	var s := _place_for(p, float(_t.home_distance))
+	return s.get_parent() as Part if s != null else null
+
+
+func _place_for(p: Part, best_d: float) -> Marker3D:
+	var best: Marker3D = null
+	if not p.is_loose_part():
+		return best
+	for s: Marker3D in get_tree().get_nodes_in_group(&"free_sockets"):
+		var toy := s.get_parent() as Part
+		var d := p.global_position.distance_to(s.global_position)
+		if s.get_meta(&"part") == p.id and d < best_d and not toy.covered:
+			best = s
+			best_d = d
+	return best
+
+
 ## Turn a floating part's wanted orientation towards the nearest socket it fits. Returns the new orientation.
 func assist(p: Part, wanted: Basis, delta: float) -> Basis:
 	if not p.is_loose_part():
 		return wanted
 	var best: Marker3D = null
-	var best_d: float = _t.assist_distance
+	var best_d: float = float(_t.assist_distance) * help
 	for s: Marker3D in get_tree().get_nodes_in_group(&"free_sockets"):
 		var d := p.global_position.distance_to(s.global_position)
 		if s.get_meta(&"part") == p.id and d < best_d:

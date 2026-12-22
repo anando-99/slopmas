@@ -1,119 +1,459 @@
 keys,en
-PROMPT_LIFT,"Click  lift"
-PROMPT_HELD,"Click  drop     Right click  throw     Scroll  nearer / farther     R + mouse  turn"
-PROMPT_GLUE,"G  glue"
-PROMPT_WIND,"E  wind it up"
-PROMPT_PAPER,"Click  pull the paper"
-PROMPT_PAPER_HELD,"G  tape it here     Click  let go"
+PROMPT_LIFT,Click  lift
+PROMPT_HELD,Click  drop     Right click  throw     Scroll  nearer / farther     R + mouse  turn
+PROMPT_GLUE,G  glue
+PROMPT_WIND,E  wind it up
+PROMPT_PAPER,Click  pull the paper
+PROMPT_PAPER_HELD,G  tape it here     Click  let go
 PROMPT_STAMP,"F  stamp it, call it a present"
-PROMPT_ROLL,"Click  pull a sheet of paper"
-PROMPT_PUNCH,"Click  clock in"
-MSG_CLICK,"*click*"
-MSG_GLUED,"GLUED. Forever."
-MSG_GLUE_NOTHING,"*sad squirt*  Nothing to glue it to"
-MSG_SLIPPED,"The magic slipped"
-MSG_NO_WHEELS,"*pfft*  It wants to go. It has no wheels."
-MSG_NO_HEAD,"*pfft*  Nobody home."
-MSG_NO_TOY,"Put a toy on this table first"
-MSG_NO_TAPE,"Tape it first. At least once."
-MSG_TOO_FAR,"Too far from the toy to tape"
-MSG_TAPED,"Taped"
-MSG_ALIVE,"It's still alive in there"
-MSG_QUOTA,"QUOTA RAISED. Because you could."
-MSG_LAST_CALL,"30 SECONDS. Look busy."
-HUD_QUOTA,"Presents"
-HUD_MEMO,"MEMO:"
-VERDICT_BOOK,"BY THE BOOK"
-VERDICT_COMPLIANT,"TECHNICALLY COMPLIANT"
-VERDICT_REJECTED,"REJECTED"
-REASON_PERFECT_1,"We checked twice. We are disappointed."
-REASON_PERFECT_2,"Nothing is wrong. Please explain yourself."
+PROMPT_ROLL,Click  pull a sheet of paper
+PROMPT_PUNCH,Click  clock in
+MSG_CLICK,*click*
+MSG_GLUED,GLUED. Forever.
+MSG_GLUE_NOTHING,*sad squirt*  Nothing to glue it to
+MSG_SLIPPED,The magic slipped
+MSG_NO_WHEELS,*pfft*  It wants to go. It has no wheels.
+MSG_NO_HEAD,*pfft*  Nobody home.
+MSG_NO_TOY,Put a toy on this table first
+MSG_NO_TAPE,Tape it first. At least once.
+MSG_TOO_FAR,Too far from the toy to tape
+MSG_TAPED,Taped
+MSG_ALIVE,It's still alive in there
+MSG_QUOTA,QUOTA RAISED. Because you could.
+MSG_LAST_CALL,30 SECONDS. Look busy.
+HUD_QUOTA,Presents
+HUD_MEMO,MEMO:
+REASON_PERFECT_1,We checked twice. We are disappointed.
+REASON_PERFECT_2,Nothing is wrong. Please explain yourself.
 REASON_MISSING_1,"Some parts are sold separately, apparently."
-REASON_MISSING_2,"We have decided to call it 'minimalist'."
-REASON_GLUED_1,"The glue is doing all the work here."
+REASON_MISSING_2,We have decided to call it 'minimalist'.
+REASON_GLUED_1,The glue is doing all the work here.
 REASON_GLUED_2,"Structurally, this is mostly glue."
-REASON_CROOKED_1,"It leans. We are told that is 'character'."
-REASON_CROOKED_2,"The child will tilt their head. Problem solved."
-REASON_NAKED_1,"This present is naked."
+REASON_CROOKED_1,It leans. We are told that is 'character'.
+REASON_CROOKED_2,The child will tilt their head. Problem solved.
+REASON_NAKED_1,This present is naked.
 REASON_NAKED_2,"Wrapping paper is not optional. It was, however, missing."
-REASON_PAPER_1,"We can see what it is. So can the child."
-REASON_PAPER_2,"Wrapped with the confidence of a much better elf."
-REASON_MEMO_1,"Did you read the memo? We know you didn't."
-REASON_MEMO_2,"The memo was very clear. It was also very new."
-REASON_NOT_TOY_1,"This is a {part}. Just a {part}."
-REASON_NOT_TOY_2,"A child asked for a toy. You sent a {part}."
-PART_chassis,"plank"
-PART_cab,"blue cube"
-PART_chimney,"chimney"
-PART_wheel,"wheel"
-PART_box,"box"
-PART_spring,"spring"
-PART_clown_head,"severed clown head"
-PART_lid,"lid"
-PART_duck,"duck"
-PART_fish,"sad fish"
-MEMO_wheel_budget_TITLE,"WHEEL BUDGET"
-MEMO_wheel_budget_TEXT,"Toys may now have no more than three wheels. The fourth wheel has been identified as a luxury."
-MEMO_wheel_budget_SHORT,"max 3 wheels"
-MEMO_signs_of_life_TITLE,"SIGNS OF LIFE"
+REASON_PAPER_1,We can see what it is. So can the child.
+REASON_PAPER_2,Wrapped with the confidence of a much better elf.
+REASON_MEMO_1,Did you read the memo? We know you didn't.
+REASON_MEMO_2,The memo was very clear. It was also very new.
+REASON_NOT_TOY_1,This is a {part}. Just a {part}.
+REASON_NOT_TOY_2,A child asked for a toy. You sent a {part}.
+PART_chassis,plank
+PART_cab,blue cube
+PART_chimney,chimney
+PART_wheel,wheel
+PART_box,box
+PART_spring,spring
+PART_clown_head,severed clown head
+PART_lid,lid
+PART_duck,duck
+PART_fish,sad fish
+MEMO_wheel_budget_TITLE,WHEEL BUDGET
+MEMO_wheel_budget_TEXT,Toys may now have no more than three wheels. The fourth wheel has been identified as a luxury.
+MEMO_wheel_budget_SHORT,max 3 wheels
+MEMO_signs_of_life_TITLE,SIGNS OF LIFE
 MEMO_signs_of_life_TEXT,"Customers report that toys feel 'lifeless'. From now on, presents must still be moving when shipped."
-MEMO_signs_of_life_SHORT,"wind it up before you stamp it"
-MEMO_tape_austerity_TITLE,"TAPE AUSTERITY"
-MEMO_tape_austerity_TEXT,"Tape is now rationed: one piece per present. The tape budget has gone to this memo."
-MEMO_tape_austerity_SHORT,"max 1 piece of tape"
-MEMO_glue_surplus_TITLE,"GLUE SURPLUS"
-MEMO_glue_surplus_TEXT,"We ordered too much glue. Every present must now contain some. Do not ask who ordered it."
-MEMO_glue_surplus_SHORT,"glue something on"
-MEMO_smoke_free_TITLE,"SMOKE-FREE WORKPLACE"
-MEMO_smoke_free_TEXT,"This is now a smoke-free workplace. Chimneys are banned. Santa has been informed and is furious."
-MEMO_smoke_free_SHORT,"no chimneys"
-MEMO_inverted_delivery_TITLE,"INVERTED DELIVERY"
-MEMO_inverted_delivery_TEXT,"Presents must now be shipped upside down. This helps someone. We are finding out who."
-MEMO_inverted_delivery_SHORT,"upside down into the chute"
-MEMO_duck_initiative_TITLE,"THE DUCK INITIATIVE"
-MEMO_duck_initiative_TEXT,"Ducks tested very well. Every present must now include a duck. Ducks are on the belt. Use glue."
-MEMO_duck_initiative_SHORT,"glue a duck to it"
-MEMO_approachable_TITLE,"APPROACHABLE IMPERFECTION"
-MEMO_approachable_TEXT,"Perfect toys intimidate children. Presents must now be visibly a bit wrong. You are qualified."
-MEMO_approachable_SHORT,"build it crooked or glued"
-G_BRIEF_1,"Welcome. I'm Gretchen from HR. You are the replacement. Do not ask for whom."
-G_BRIEF_2,"Parts arrive on the belt. Toys leave through the chute. What happens between is your problem."
-G_BRIEF_3,"Today's quota is {quota}. Punch the clock when you feel ready. You won't."
-G_AGAIN_1,"You came back. We had already given away your hook."
+MEMO_signs_of_life_SHORT,wind it up before you stamp it
+MEMO_tape_austerity_TITLE,TAPE AUSTERITY
+MEMO_tape_austerity_TEXT,Tape is now rationed: one piece per present. The tape budget has gone to this memo.
+MEMO_tape_austerity_SHORT,max 1 piece of tape
+MEMO_glue_surplus_TITLE,GLUE SURPLUS
+MEMO_glue_surplus_TEXT,We ordered too much glue. Every present must now contain some. Do not ask who ordered it.
+MEMO_glue_surplus_SHORT,glue something on
+MEMO_smoke_free_TITLE,SMOKE-FREE WORKPLACE
+MEMO_smoke_free_TEXT,This is now a smoke-free workplace. Chimneys are banned. Santa has been informed and is furious.
+MEMO_smoke_free_SHORT,no chimneys
+MEMO_inverted_delivery_TITLE,INVERTED DELIVERY
+MEMO_inverted_delivery_TEXT,Presents must now be shipped upside down. This helps someone. We are finding out who.
+MEMO_inverted_delivery_SHORT,upside down into the chute
+MEMO_duck_initiative_TITLE,THE DUCK INITIATIVE
+MEMO_duck_initiative_TEXT,Ducks tested very well. Every present must now include a duck. Ducks are on the belt. Use glue.
+MEMO_duck_initiative_SHORT,glue a duck to it
+MEMO_approachable_TITLE,APPROACHABLE IMPERFECTION
+MEMO_approachable_TEXT,Perfect toys intimidate children. Presents must now be visibly a bit wrong. You are qualified.
+MEMO_approachable_SHORT,build it crooked or glued
+G_BRIEF_1,"Welcome, Kevin 2. I'm Gretchen from HR. You are the replacement. Do not ask for whom."
+G_BRIEF_2,"The last Kevin left a train on the bench, one piece short. Finish it, wrap it, throw it down the chute. That's the job. All of it."
+G_BRIEF_3,Quota is {quota}. We also measure aura now. I took a course. Punch in when ready. You won't be.
+G_AGAIN_1,You came back. We had already given away your hook.
 G_AGAIN_2,"New day, new quota: {quota}. It went up because we believe in numbers."
-G_AGAIN_3,"Good morning. Yesterday has been added to your file. The file has its own room now."
-G_OK_1,"Accepted. Don't let it go to your hat."
-G_OK_2,"Fine."
+G_AGAIN_3,Good morning. Yesterday has been added to your file. The file has its own room now.
+G_OK_1,Accepted. Don't let it go to your hat.
+G_OK_2,Fine.
 G_OK_3,"I've seen worse. Not today, but I have."
-G_BAD_1,"No."
-G_BAD_2,"I'm not angry. I'm writing that I'm angry."
-G_BAD_3,"That went straight into the fire. The fire complained."
-G_RAISE,"You're early. So I've added one more. This is what early gets you."
+G_BAD_1,No.
+G_BAD_2,I'm not angry. I'm writing that I'm angry.
+G_BAD_3,That went straight into the fire. The fire complained.
 G_GRADE_S_1,"Grade S, for 'Suspicious'. Nobody does this by accident. We'll be watching."
 G_GRADE_A_1,"Grade A, for 'Adequate'. Please don't frame it."
 G_GRADE_A_2,"Grade A. You met the number. The number will remember, and grow."
 G_GRADE_B_1,"Grade B, for 'Below'. Below what? Yes."
 G_GRADE_C_1,"Grade C, for 'Concerning'. I have circled your name. Twice."
 G_GRADE_F_1,"Grade F, for 'Festive, in spirit'. Only in spirit."
-G_NOTHING_1,"You shipped nothing. The chute thought you were on holiday."
-G_WORST_rejected_1,"{n} rejected. Somewhere a child is getting a letter instead."
-G_WORST_glue_1,"You used glue {n} times. The building's insurance has called."
-G_WORST_wasted_1,"The Grinder ate {n} parts today. It asked for your name. It likes you."
-G_WORST_dropped_1,"{n} toys hit the floor. The floor has filed a complaint."
-G_WEATHER_1,"Nothing else to report. It snowed. It always snows."
-G_WEATHER_2,"That's all. The weather is cold and so am I."
-REVIEW_TITLE,"PERFORMANCE REVIEW"
-REVIEW_ACCEPTED,"Presents accepted"
-REVIEW_BOOK,"By the book"
-REVIEW_REJECTED,"Rejected"
-REVIEW_GLUE,"Glue incidents"
-REVIEW_WASTED,"Parts fed to the Grinder"
-REVIEW_DROPPED,"Toys dropped"
-REVIEW_GRADE,"GRADE"
-REVIEW_NEXT,"Click  go back to work"
-SIGN_CHUTE,"PRESENTS OUT"
-SIGN_GRINDER,"THE GRINDER  Do not feed. (It is always fed.)"
-SIGN_PUNCH,"PUNCH IN HERE"
-SIGN_DAYS,"DAYS SINCE LAST INCIDENT: 0"
-SIGN_MORALE,"MORALE IS MANDATORY"
-SIGN_BENCH,"BUILD ON THE STAND. Wait a beat: straight. Rush: crooked."
+G_NOTHING_1,You shipped nothing. The chute thought you were on holiday.
+G_WORST_rejected_1,{n} rejected. Somewhere a child is getting a letter instead.
+G_WORST_glue_1,You used glue {n} times. The building's insurance has called.
+G_WORST_wasted_1,The Grinder ate {n} parts today. It asked for your name. It likes you.
+G_WORST_dropped_1,{n} toys hit the floor. The floor has filed a complaint.
+G_WEATHER_1,Nothing else to report. It snowed. It always snows.
+G_WEATHER_2,That's all. The weather is cold and so am I.
+REVIEW_TITLE,PERFORMANCE REVIEW
+REVIEW_ACCEPTED,Presents accepted
+REVIEW_BOOK,By the book
+REVIEW_REJECTED,Rejected
+REVIEW_GLUE,Glue incidents
+REVIEW_WASTED,Parts fed to the Grinder
+REVIEW_DROPPED,Toys dropped
+REVIEW_GRADE,GRADE
+REVIEW_NEXT,Click  accept your fate
+SIGN_CHUTE,PRESENTS OUT
+SIGN_GRINDER,THE GRINDER  Do not feed. (It is always fed.)
+SIGN_PUNCH,PUNCH IN HERE
+SIGN_DAYS,DAYS SINCE LAST INCIDENT: lol
+SIGN_MORALE,MORALE IS MANDATORY
+SIGN_BENCH,BUILD ON THE STAND. Wait a beat: straight. Rush: crooked.
+PROMPT_BUTTON,Click  do NOT press the button
+PROMPT_COCOA,Click  mandatory cocoa
+PROMPT_FISH,Click  ask Gary for advice
+MSG_NO_NOSE,*pfft*  A rocket with no nose is just a vase.
+MSG_SLIP,SKILL ISSUE
+MSG_BITTEN,THE GOOSE CHOSE VIOLENCE
+MSG_STOLEN,KEVIN IS STEALING THAT
+MSG_SNATCHED,YOINKED BACK
+MSG_BONK,BONK.
+MSG_SIGMA,HR-CERTIFIED SIGMA
+MSG_COCOA,CAN HEAR COLOURS
+HUD_MINE,COAL MINE
+HUD_COAL,Coal
+HUD_BORED,You looked bored. Here.
+HUD_WRITEUPS,WRITE-UPS  {n} / {of}
+HUD_AURA,AURA  {n}
+HUD_COMBO,COMBO x{n}
+DAY_0,MONDAY
+DAY_1,TUESDAY
+DAY_2,WEDNESDAY
+DAY_3,THURSDAY
+DAY_4,CHRISTMAS EVE
+AURA_RANK_0,Legally furniture
+AURA_RANK_1,Background elf
+AURA_RANK_2,Mid
+AURA_RANK_3,Assistant to the Vibe
+AURA_RANK_4,Regional Rizz Manager
+AURA_RANK_5,Sigma (Fixed-Term)
+AURA_RANK_6,Him
+AURA_RANK_7,"Him, but with dental"
+CHAT_LIVE,LIVE   {n} watching
+MEMO_HEAD,"FROM: HUMAN (ELF) RESOURCES      RE: YOU, SPECIFICALLY"
+MEMO_six_seven_TITLE,SIX SEVEN
+MEMO_six_seven_TEXT,"Every present must now carry six, seven pieces of tape. We asked the children why. They did a hand gesture and left."
+MEMO_six_seven_SHORT,6 or 7 pieces of tape
+MEMO_omega_three_TITLE,BRAIN HEALTH
+MEMO_omega_three_TEXT,Studies show the youth have rotten brains. Every present must now contain a fish. The fish is sad. That is how you know it's working.
+MEMO_omega_three_SHORT,glue a fish to it
+MEMO_pipeline_TITLE,TALENT PIPELINE
+MEMO_pipeline_TEXT,Leadership has asked for a stronger pipeline. Every present must now include a pipe. Nobody has clarified. Please drop it loudly.
+MEMO_pipeline_SHORT,glue a pipe to it
+MEMO_banana_bonus_TITLE,POTASSIUM BONUS
+MEMO_banana_bonus_TEXT,Your bonus has been approved. It is a banana. It goes in the present. You do not get the banana.
+MEMO_banana_bonus_SHORT,glue a banana to it
+PART_bear_body,"bear, mostly"
+PART_bear_head,bear head
+PART_paw,paw
+PART_tube,tube
+PART_nose,pointy bit
+PART_fin,fin
+PART_goose_body,headless goose
+PART_goose_neck,goose neck
+PART_wing,wing
+PART_banana,banana
+PART_pipe,metal pipe
+PART_chicken,rubber chicken
+PART_toilet,tiny toilet
+PART_coal,lump of coal
+G_DAY_0,"Week {week}. Same contract, higher quota. The contract renewed itself. We found that brave."
+G_DAY_1,Tuesday. New product: the bear. It dances. Nobody has been able to make it stop being proud.
+G_DAY_2,Wednesday. New product: the rocket. Indoors. Legal has stopped answering my calls.
+G_DAY_3,Thursday. New product: the goose. I'm required to say it is a toy.
+G_DAY_4,It's Christmas Eve. Everything you have built this week was practice. Most of it was also rubbish.
+G_BUTTON_1,The sign says not to. The sign has a laminate. Do you know what a laminate costs?
+G_BUTTON_2,You pressed it again. Fine. Ducks.
+G_BUTTON_3,Third time. You have now agreed to receive advertising.
+G_BUTTON_4,I've told Kevin where you keep your things.
+G_BUTTON_5,Quota plus one. You did that. I want you to sit with it.
+REVIEW_STOLEN,Lost to Kevin
+REVIEW_FALLS,Times you ate the floor
+REVIEW_MINE,COAL REVIEW
+REVIEW_WRITEUP,QUOTA MISSED. WRITE-UP {n} of {of}.
+GOAL_PUNCH,1/8  Follow the arrow. Click the clock.
+GOAL_LIFT,2/8  Click the blue piece on the bench.
+GOAL_BUILD,3/8  Hold it at the see-through outline.
+GOAL_WIND,4/8  Look at the train. Press E. Witness it.
+GOAL_PAPER,5/8  Carry it to the green table. Then click the paper roll.
+GOAL_TAPE,"6/8  Click the paper, pull it to the toy, press G."
+GOAL_STAMP,7/8  Press F to stamp it. Ugly is fine.
+GOAL_SHIP,8/8  Lift it. Right click: down the red chute.
+SIGN_LUNCH,CHUTE IS AT LUNCH
+SIGN_AURA,AURA IS A KPI
+SIGN_HANG,HANG IN THERE (clause 4b)
+SIGN_SANTA,HE SEES YOU ON SHIFT
+SIGN_MONTH,EMPLOYEE OF THE MONTH
+SIGN_BUTTON,DO NOT
+SIGN_COCOA,COCOA
+SIGN_CHANNEL,ATTENTION RETENTION CHANNEL
+MENU_CONTINUE,CRAWL BACK TO WORK
+MENU_NEW,APPLY FOR JOB
+MENU_NEW_SURE,THIS SHREDS YOUR FILE. SURE?
+MENU_SETTINGS,SETTINGS
+MENU_QUIT,QUIT
+MENU_QUIT_SURE,"That was a photocopy. She has 4,000. Press again."
+MENU_SMALL,All elves are fictional. The HR is based on real HR.
+FORM_TITLE,APPLICATION FOR EMPLOYMENT
+FORM_INTRO,Please answer honestly. We already know.
+FORM_NAME,1. FULL LEGAL NAME
+FORM_NAME_HINT,"type anything, go on"
+FORM_YOU,KEVIN 2
+FORM_HEIGHT,2. HEIGHT
+FORM_CM,{n} cm?
+FORM_SHORT,SHORT. Perfect.
+FORM_WHY,4. WHY THIS JOB?
+FORM_WHY_1,I don't
+FORM_WHY_2,For the aura
+FORM_WHY_3,A goose told me to
+FORM_WHY_4,I was born in this room
+FORM_AGREE,"I have read all 4,000 pages of the contract"
+FORM_DODGE_1,No you haven't
+FORM_DODGE_2,You skipped page 6
+FORM_DODGE_3,What was on page 67?
+FORM_DODGE_4,Fine. Liar.
+FORM_SIGN,SUBMIT (IRREVERSIBLE)
+FORM_UNSIGNED,"TICK THE BOX, KEVIN 2"
+PAUSE_TITLE,OUT OF OFFICE
+PAUSE_RESUME,BACK TO WORK
+PAUSE_TITLE_SCREEN,TITLE SCREEN
+PAUSE_TITLE_SURE,TODAY WON'T COUNT. SURE?
+SET_volume,Everything volume
+SET_music,Music volume
+SET_mouse,Mouse speed
+SET_reduced_motion,Reduced motion
+SET_brainrot,Brainrot
+SET_fullscreen,Fullscreen
+SET_brainrot_NOTE,Brainrot off hides the live chat and the corner video. Gretchen can't be turned off.
+SET_BACK,BACK
+END_PROMOTED_TITLE,PROMOTED!
+END_PROMOTED_TEXT,"Every quota met. No write-ups. You have been promoted to Senior Kevin. The pay is the same. The hat is heavier. Santa asked who you were, and then stopped asking."
+END_SURVIVED_TITLE,YOU SURVIVED
+END_SURVIVED_TEXT,"Christmas happened. It would have happened without you, but slightly later. HR has prepared a cake. Kevin has eaten the cake."
+END_FIRED_TITLE,YOU'RE FIRED
+END_FIRED_TEXT,You went to the coal mine and came back with opinions. HR has let you go. HR would also like to know if you can come in on Monday.
+END_STATS,Presents shipped: {n}      Final aura: {aura}      Title on your badge: {rank}
+END_CREDITS,Built by one person and an unreasonable number of kazoos. No geese were harmed. Several elves were. Thank you for playing.
+END_AGAIN,ONE MORE WEEK
+CHAOS_ad,THIS SHIFT IS SPONSORED
+CHAOS_cookies,WE VALUE YOUR PRIVACY
+CHAOS_update,UPDATE AVAILABLE
+CHAOS_captcha,SUSPICIOUS ELF ACTIVITY
+CHAOS_wellness,ANGER DETECTED
+CHAOS_disco,MANDATORY FUN
+CHAOS_ducks,DUCKS INCOMING
+CHAOS_lunch,CHUTE GOING TO LUNCH
+CHAOS_gravity,GRAVITY BUDGET CUT
+CHAOS_blackout,POWER SAVING WEEK
+CHAOS_turbo,BELT SYNERGY
+POP_ad_TITLE,KRAMPUS VPN
+POP_ad_TEXT,Is Santa watching you when you're sleeping? He knows when you're awake. Hide your location with KRAMPUS VPN. Use code KEVIN2 for nothing off.
+POP_ad_WAIT,You can skip in {n}...
+POP_ad_SKIP,F  SKIP AD (you have wasted enough of our time)
+POP_cookies_TITLE,COOKIES
+POP_cookies_TEXT,"We and our 1,204 reindeer partners use cookies. Santa also uses cookies. He has had eleven."
+POP_cookies_1,F  Reject all
+POP_cookies_2,F  Are you sure? They're warm.
+POP_cookies_3,"F  Reject all, coldly"
+POP_update_TITLE,INSTALLING ELF 11
+POP_update_TEXT,New in this version: more meetings. Do not turn off the elf.
+POP_update_FOOT,{n}%     F  hit it to make it go faster (it goes slower)
+POP_captcha_TITLE,PROVE YOU ARE AN ELF
+POP_captcha_TEXT,Our systems noticed you doing a good job. That is unusual. Please mash F like someone who lives in a tree.
+POP_captcha_FOOT,F F F F F     {n} / {of}
+POP_wellness_TITLE,WELLNESS BREAK
+POP_wellness_TEXT,We noticed you throwing things. Please enjoy eight seconds of whale. The belt will not stop. The belt does not need wellness.
+POP_wellness_IN,breathe in
+POP_wellness_OUT,breathe out (quietly)
+STAMP_BOOK_1,BY THE BOOK
+STAMP_BOOK_2,ABSOLUTE CINEMA
+STAMP_BOOK_3,W PRESENT
+STAMP_BOOK_4,HE COOKED
+STAMP_BOOK_5,CERTIFIED
+STAMP_COMPLIANT_1,TECHNICALLY LEGAL
+STAMP_COMPLIANT_2,MID
+STAMP_COMPLIANT_3,GOOD ENOUGH
+STAMP_COMPLIANT_4,IT'S GIVING: FINE
+STAMP_COMPLIANT_5,C'S GET DEGREES
+STAMP_REJECTED_1,REJECTED
+STAMP_REJECTED_2,L + RATIO
+STAMP_REJECTED_3,SKILL ISSUE
+STAMP_REJECTED_4,BRUH
+STAMP_REJECTED_5,COOKED
+STAMP_REJECTED_6,NAH
+STAMP_REJECTED_7,STRAIGHT TO COAL
+REASON_PERFECT_3,Flawless. HR has opened an investigation.
+REASON_MISSING_3,Parts are missing. So is your future here.
+REASON_MISSING_4,We ordered a toy. This is a suggestion.
+REASON_GLUED_3,This isn't craftsmanship. This is a cry for glue.
+REASON_CROOKED_3,"Straight out of the factory. Not straight, though."
+REASON_NAKED_3,Put some clothes on it. There are children.
+REASON_MEMO_3,There was a memo. It hit you in the face.
+REASON_NOT_TOY_3,Congratulations on inventing the {part}.
+REASON_COAL_1,Coal.
+REASON_NOT_COAL_1,That's a {part}. How do you fail at rocks?
+REASON_NOT_COAL_2,The mine wants coal. You offered a {part}.
+G_AGAIN_4,"Quota is {quota}. I'm told that's 'light work, no reaction'. I hate the course."
+G_AGAIN_5,"Quota is {quota}. Kevin has already done his. Nobody saw it, but he told us."
+G_OK_4,"That was, quote, 'bussin'. I have to say it. It's in my objectives."
+G_OK_5,Plus aura. Don't look at me when I say it.
+G_OK_6,Accepted. Let him cook. Him being you. Cook being this.
+G_OK_7,Good. I've removed one of your warnings. It was expired.
+G_BAD_4,Minus one thousand aura. I'm told that's bad. It felt good to say.
+G_BAD_5,You are cooked. That's the official wording now.
+G_BAD_6,Skill issue. I had it put on a stamp.
+G_BAD_7,I showed it to Santa. He asked me to show him something else.
+G_BAD_8,The chat is laughing. The chat is mostly Kevin.
+G_RAISE_1,You're early. So I've added one more. This is what early gets you.
+G_RAISE_2,You met the quota. We've moved the quota. It's happier over there.
+G_KEVIN_1,Kevin has taken initiative. Yours.
+G_KEVIN_2,That's teamwork. He's the team. You're the work.
+G_KEVIN_3,"Kevin recycled your project. Employee of the Month, again."
+G_KEVIN_4,Please stop leaving things where Kevin can be proud of them.
+G_MINE_1,Three write-ups. Welcome to the Coal Mine. Throw {quota} lumps of coal down the chute. Try not to learn anything.
+G_MINE_OK_1,"Time served. You're oddly good at rocks. I'll put it on your file, next to everything else."
+G_MINE_BAD_1,You failed at coal. It was already coal. I'm sending you back upstairs out of pity and paperwork.
+G_BUTTON_IDLE_1,You're not even on the clock. That's just a hobby.
+G_GRADE_S_2,"Grade S, for 'Sigma'. I looked it up. I'm sorry I looked it up."
+G_GRADE_A_3,"Grade A, for 'Alright'. The bar was on the floor. You stepped over it."
+G_GRADE_B_2,"Grade B, for 'Bruh'. The course covered this one."
+G_GRADE_C_2,"Grade C, for 'Cooked'. Not well done. Just cooked."
+G_GRADE_F_2,"Grade F, for 'Fanum tax'. I don't know either. It's what Kevin wrote."
+G_NOTHING_2,You shipped nothing. A bold piece of performance art. Two stars.
+G_WORST_rejected_2,{n} rejected. The fire has asked for a fire extinguisher.
+G_WORST_stolen_1,Kevin took {n} things from you. He'd like to thank you in his speech.
+G_WORST_falls_1,You slipped {n} times. The banana has filed its own report. It was funnier.
+G_CHAOS_ad_1,Your focus has been sold. Please enjoy this message.
+G_CHAOS_cookies_1,Please respect the cookie banner. It has rights.
+G_CHAOS_update_1,Scheduled maintenance. It was scheduled just now.
+G_CHAOS_captcha_1,You seem competent. Prove it's really you.
+G_CHAOS_wellness_1,You seem tense. I've booked you a whale.
+G_CHAOS_disco_1,Mandatory fun begins now. Fun is recorded for training purposes.
+G_CHAOS_ducks_1,Someone ordered four hundred ducks. The form has your signature.
+G_CHAOS_lunch_1,"The chute is taking its lunch. Unlike you, it has a union."
+G_CHAOS_gravity_1,We've cut gravity by eighty-eight percent. Finance is floating.
+G_CHAOS_blackout_1,We're saving electricity. Santa can still see you. Look at him.
+G_CHAOS_turbo_1,The belt has been told about deadlines.
+CHAT_IDLE_1,is this a real job
+CHAT_IDLE_2,first
+CHAT_IDLE_3,who is kevin
+CHAT_IDLE_4,"my cousin works here, he's a chair now"
+CHAT_IDLE_5,this is peak
+CHAT_IDLE_6,day 67 of asking for a raise
+CHAT_IDLE_7,"the goose is coming, isn't it"
+CHAT_IDLE_8,why are the mittens wet
+CHAT_IDLE_9,L workshop
+CHAT_IDLE_10,he's so short
+CHAT_IDLE_11,am I the only one who likes the belt
+CHAT_IDLE_12,6 7
+CHAT_IDLE_13,mods ban gretchen
+CHAT_IDLE_14,can you say hi to my grinder
+CHAT_IDLE_15,"I put this on for my dog, he left"
+CHAT_IDLE_16,wait this isn't a cooking stream
+CHAT_IDLE_17,hydrate. or don't. I'm chat not HR
+CHAT_IDLE_18,santa is in here under another name
+CHAT_IDLE_19,does he know the mic is on
+CHAT_BAD_1,LMAOOO
+CHAT_BAD_2,my grandma wraps better and she's a candle
+CHAT_BAD_3,skill issue
+CHAT_BAD_4,bro built that with his feet
+CHAT_BAD_5,uninstall
+CHAT_BAD_6,clip it CLIP IT
+CHAT_BAD_7,minus aura
+CHAT_BAD_8,that toy has a family
+CHAT_BAD_9,he's cooked
+CHAT_BAD_10,L
+CHAT_BAD_11,+1 coal
+CHAT_BAD_12,imagine failing at presents
+CHAT_BAD_13,the toy looked at me. help me
+CHAT_BAD_14,bro thinks he's an elf
+CHAT_GOOD_1,W
+CHAT_GOOD_2,ok he cooked
+CHAT_GOOD_3,"who let him cook, thank you"
+CHAT_GOOD_4,"boring, go back to failing"
+CHAT_GOOD_5,fluke
+CHAT_GOOD_6,kevin could never
+CHAT_GOOD_7,aura restored
+CHAT_GOOD_8,+rep
+CHAT_GOOD_9,hacks
+CHAT_GOOD_10,I was going to unsub but ok
+CHAT_SLIP_1,THE BANANA GOT HIM
+CHAT_SLIP_2,gravity W
+CHAT_SLIP_3,npc fall animation
+CHAT_SLIP_4,he's studying the ceiling
+CHAT_SLIP_5,I watched that 14 times
+CHAT_SLIP_6,"banana 1, elf 0"
+CHAT_SLIP_7,floor time
+CHAT_SLIP_8,sue the banana
+CHAT_KEVIN_1,KEVIN NO
+CHAT_KEVIN_2,KEVIN YES
+CHAT_KEVIN_3,free my boy kevin he did it but still
+CHAT_KEVIN_4,this is a kevin channel now
+CHAT_KEVIN_5,he's so small and so evil
+CHAT_KEVIN_6,employee of the month for a reason
+CHAT_KEVIN_7,throw something at him
+CHAT_KEVIN_8,kevin diff
+CHAT_BONK_1,BONK
+CHAT_BONK_2,go to HR jail
+CHAT_BONK_3,KEVIN DOWN
+CHAT_BONK_4,justice
+CHAT_BONK_5,he had a wife and 67 kids
+CHAT_BONK_6,that was personal
+CHAT_BONK_7,physics W
+CHAT_GOOSE_1,GOOSE GOOSE GOOSE
+CHAT_GOOSE_2,the goose has more aura
+CHAT_GOOSE_3,honk
+CHAT_GOOSE_4,it's a toy it can't hurt y- oh
+CHAT_GOOSE_5,bro lost to poultry
+CHAT_BUTTON_1,HE PRESSED IT
+CHAT_BUTTON_2,one job
+CHAT_BUTTON_3,press it again
+CHAT_BUTTON_4,the laminate :(
+CHAT_BUTTON_5,I would also press it
+CHAT_MEMO_1,did not read
+CHAT_MEMO_2,tldr?
+CHAT_MEMO_3,HR is trolling
+CHAT_MEMO_4,that's illegal in 3 workshops
+CHAT_MEMO_5,gretchen woke up and chose paperwork
+CHAT_HYPE_1,TO THE MOON
+CHAT_HYPE_2,OH HE'S HIM
+CHAT_HYPE_3,indoors??
+CHAT_HYPE_4,sigma elf
+CHAT_HYPE_5,AURA FARMING
+CHAT_HYPE_6,ceiling took that personally
+CHAT_HYPE_7,LET'S GOOO
+CHAT_CHAOS_1,here we go
+CHAT_CHAOS_2,not again
+CHAT_CHAOS_3,HR is cooking
+CHAT_CHAOS_4,is this in the contract
+CHAT_CHAOS_5,page 67 btw
+CHAT_CHAOS_6,this place needs a union
+CHAT_CHAOS_7,lmao what
+TAGLINE_1,Now with 67% more HR
+TAGLINE_2,The goose is real
+TAGLINE_3,Your aura has been audited
+TAGLINE_4,A job simulator for people with no job
+TAGLINE_5,Contains one (1) Kevin
+TAGLINE_6,Wrapped with love. And glue. Mostly glue.
+TAGLINE_7,HR would like a word. The word is no.
+PAUSE_LINE_1,Your break is being deducted from your lunch.
+PAUSE_LINE_2,Kevin is still working. Kevin doesn't pause.
+PAUSE_LINE_3,Toilet breaks are capped at 67 seconds.
+PAUSE_LINE_4,The goose can wait. It's very patient.
+FD_SPIT,THE CHUTE SPAT IT OUT
+G_FD_SPIT_1,That's a part. The chute takes presents. It's fussy like that.
+G_FD_SPIT_2,"The chute has tasted it and declined. Build it, wrap it, then throw it."

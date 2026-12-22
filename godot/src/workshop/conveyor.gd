@@ -11,6 +11,11 @@ const TOP := 0.8
 var running := false
 var progress := 0.0                ## 0 to 1, set from the shift
 var bag: Array[String] = []
+var day := 0                       ## toys unlock through the week
+var mine := false                  ## coal only
+var turbo := false
+var guns_ok := true                ## guns only come once somebody has shipped a present
+var pool: Array[String] = []       ## when not empty, only these toys come (a daily twist)
 
 var _factory: PartFactory
 var _events: Events
@@ -20,6 +25,7 @@ var _belt: StaticBody3D
 var _next := 0.0
 var _last: Array[String] = []
 var _extra := ""                   ## part a memo asked for
+var _until_gun := 0                ## parts left until the next gun
 var _first_two: Array[String] = ["train", "jack"]
 var _stripes: ShaderMaterial
 var _scroll := 0.0
@@ -65,13 +71,21 @@ func setup(factory: PartFactory, ev: Events, rng: RandomNumberGenerator) -> void
 	add_child(mouth)
 
 
-func start() -> void:
+## `on_day` decides which toys are in the mix. A toy's first day starts with that toy.
+func start(on_day := 0, coal_mine := false) -> void:
+	day = on_day
+	mine = coal_mine
+	turbo = false
 	running = true
 	progress = 0.0
 	bag.clear()
 	_last.clear()
 	_extra = ""
-	_first_two = ["train", "jack"]
+	_until_gun = 0
+	_first_two = ["jack", "train"]      # fewest parts first
+	for id: String in _factory.data.toys:
+		if day > 0 and int(_factory.data.toys[id].day) == day:
+			_first_two = [id]
 	_next = 0.5
 
 
@@ -88,7 +102,7 @@ func request(part_id: String) -> void:
 
 
 func speed() -> float:
-	return lerpf(_t.speed_start, _t.speed_end, progress)
+	return lerpf(_t.speed_start, _t.speed_end, progress) * (float(_t.turbo) if turbo else 1.0)
 
 
 func _physics_process(delta: float) -> void:
@@ -102,13 +116,44 @@ func _physics_process(delta: float) -> void:
 		return
 	if bag.is_empty():
 		bag = fill_bag()
-	if loose_parts() >= int(_t.cap) and bag.back() != _extra:
+	var at_cap := loose_parts() >= int(_t.cap)
+	if at_cap and bag.back() != _extra:
 		return
-	_next = lerpf(_t.interval_start, _t.interval_end, progress)
-	var p := _factory.make(bag.pop_back(), to_global(Vector3(-LENGTH / 2.0 + 0.35, TOP + 0.8, 0)))
+	_next = _t.mine_interval if mine else lerpf(_t.interval_start, _t.interval_end, progress)
+	var id: String = bag.pop_back() if at_cap else next_part()
+	var p := _factory.make(id, to_global(Vector3(-LENGTH / 2.0 + 0.35, TOP + 0.8, 0)))
 	p.rotation = Vector3(0, _rng.randf_range(-0.6, 0.6), 0)
 	p.linear_velocity = global_basis.x * speed()
 	_events.tell(&"delivered", p.global_position, {"part": p})
+
+
+func next_part() -> String:
+	if not mine and guns_ok:
+		var guns := _gun_ids()
+		if not guns.is_empty():
+			if _until_gun <= 0:
+				_until_gun = _roll_gun_gap()
+			_until_gun -= 1
+			if _until_gun <= 0:
+				return guns[_rng.randi_range(0, guns.size() - 1)]
+	if bag.is_empty():
+		bag = fill_bag()
+	return bag.pop_back()
+
+
+func _gun_ids() -> Array[String]:
+	var out: Array[String] = []
+	for id: String in _factory.data.parts:
+		if _factory.data.parts[id].get("gun", false):
+			out.append(id)
+	return out
+
+
+func _roll_gun_gap() -> int:
+	var t: Dictionary = _factory.data.tuning.get("guns", {})
+	var lo := int(t.get("every_min", 10))
+	var hi := maxi(lo, int(t.get("every_max", 15)))
+	return _rng.randi_range(lo, hi)
 
 
 func loose_parts() -> int:
@@ -121,13 +166,16 @@ func loose_parts() -> int:
 
 ## Everything one toy needs plus a piece of junk, shuffled, base first so there is something to build on.
 func fill_bag() -> Array[String]:
+	if mine:
+		return ["coal", "coal", "coal", "duck" if _rng.randf() < 0.3 else "coal"]
 	var toy := _pick_toy()
 	var out: Array[String] = []
 	var need := _factory.data.recipe(toy)
 	for part: String in need:
 		for i in int(need[part]):
 			out.append(part)
-	out.append("duck" if _rng.randf() < 0.5 else "fish")
+	var junk: Array = _factory.data.parts.keys().filter(func(id: String) -> bool: return _factory.data.parts[id].get("junk", false) and not _factory.data.parts[id].get("gun", false))
+	out.append(junk[_rng.randi_range(0, junk.size() - 1)])
 	if _extra != "":
 		out.append(_extra)
 	for i in range(out.size() - 1, 0, -1):
@@ -143,10 +191,12 @@ func fill_bag() -> Array[String]:
 
 func _pick_toy() -> String:
 	var toy: String
-	if not _first_two.is_empty():
+	if not pool.is_empty():
+		toy = pool[_rng.randi_range(0, pool.size() - 1)]
+	elif not _first_two.is_empty():
 		toy = _first_two.pop_front()
 	else:
-		var ids: Array = _factory.data.toys.keys()
+		var ids: Array = _factory.data.toys.keys().filter(func(id: String) -> bool: return int(_factory.data.toys[id].day) <= day)
 		toy = ids[_rng.randi_range(0, ids.size() - 1)]
 		if _last.size() >= 2 and _last[-1] == toy and _last[-2] == toy:
 			ids.erase(toy)

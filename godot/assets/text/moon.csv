@@ -1,0 +1,169 @@
+keys,en
+MOON_TAG_1,PRICE: $4.99
+MOON_TAG_1_SMALL,NOT FOR RESALE (THE ELF)
+MOON_TAG_2,TO: THE MOON
+MOON_TAG_2_SMALL,BOXING IN {n}
+MOON_G_WARN1_1,You're starting to look like stock.
+MOON_G_WARN1_2,Stillness is a fantastic quality in inventory. Less so in staff.
+MOON_G_WARN1_3,I see you've stopped moving. A price tag has been applied.
+MOON_G_WARN1_4,Inactive elves are classified as merchandise after sixty seconds.
+MOON_G_WARN1_5,"Is that a pose, or are you shelving yourself? Either is billable."
+MOON_G_WARN1_6,Friendly reminder: the tag is not a compliment.
+MOON_G_WARN2_1,Measuring tape is out. Don't take it personally. Take it dimensionally.
+MOON_G_WARN2_2,Shipping label printed. Destination: the Moon. Please wiggle to cancel.
+MOON_G_WARN2_3,You have ten seconds to become employee again.
+MOON_G_WARN2_4,I've pre-booked the courier. He's hungry for tape.
+MOON_G_WARN2_5,"Wiggle, elf. Wiggle like your aura depends on it. It does."
+MOON_G_WARN2_6,Final notice: standing is not a deliverable.
+MOON_MSG_WRAP,YOU ARE NOW A PRESENT
+MOON_G_WRAP_1,"Congratulations, you've been gift-wrapped. This is not a promotion."
+MOON_G_WRAP_2,Standing still is a choice. So is the bow.
+MOON_G_WRAP_3,"Wrapped with love, tape, and zero consent forms."
+MOON_G_WRAP_4,You're being repackaged for efficiency.
+MOON_G_WRAP_5,Please remain calm. The paper is only slightly cursed.
+MOON_G_CARRY_1,Please don't peek. The box is load-bearing.
+MOON_G_CARRY_2,"Handle with care. Elf inside, mostly."
+MOON_G_CARRY_3,Kevin has volunteered to carry you. He did not volunteer. He was nearby.
+MOON_G_CARRY_4,"Shift clock is still running, by the way. Enjoy your trip."
+MOON_G_COUNT_1,Launch in three. Two lines of the safety briefing were read aloud.
+MOON_G_COUNT_2,Countdown begins. Liability has already left the building.
+MOON_LIFTOFF,LIFTOFF (APPROXIMATELY)
+MOON_G_LAUNCH_1,Away you go. Don't forget to rate your experience.
+MOON_G_LAUNCH_2,Thank you for your service. Please come back.
+MOON_G_LAUNCH_3, Aim for the Moon. Land on the Moon. Same thing.
+MOON_G_SLEIGH_1,That sleigh is not ours. Do not wave.
+MOON_G_SLEIGH_2,A lost sleigh. We do not do directions.
+MOON_MSG_KEVIN,KEVIN IS IN A ROCKET
+MOON_G_GIFTS_1,Those are other employees. They're fine. They're perfectly fine.
+MOON_G_GIFTS_2,Say hi to the gifts. They can see you.
+MOON_FINE,PLEASE DO NOT PEEK
+MOON_FINE_WHY_1,Fine issued: -67 AURA. The lid has been taped.
+MOON_FINE_WHY_2,The gifts saw you looking. They filed a complaint.
+MOON_FINE_WHY_3,HR saw that. Peeking is a bad look. -67 AURA.
+MOON_G_PEEK_1,I saw that.
+MOON_G_PEEK_2,Peeking is a fineable offence now. It always was.
+MOON_G_PEEK_3,Lid down. Dignity down. Aura down.
+MOON_MSG_LAND,WELCOME TO MOON BRANCH
+MOON_G_LAND_1,Welcome to Moon Branch. It is {time}. Return before you are missed. You won't be.
+MOON_G_LAND_2,You have landed. It's {time} on Earth and the shift is not paused.
+MOON_G_CLOCK_1,It is {time}. The shift clock is still on the clock.
+MOON_G_CLOCK_2,{time} and counting. Please hurry up in low gravity.
+MOON_G_CLOCK_3,The quota is still down there. So is your aura.
+MOON_G_TICKET_1,A number has been issued. Please be patient. Patience is a form of work.
+MOON_G_TICKET_2,Your ticket says 68. The display says 67. Both are correct.
+MOON_MSG_TIMEUP,TIME'S UP. SHIPPING YOU HOME.
+MOON_G_TIMEUP_1,That's enough Moon. The goose will see you out.
+MOON_G_TIMEUP_2,You've exceeded the visitor allowance.
+MOON_G_DEPART_1,Stamps verified. Re-boxing you for transit.
+MOON_G_DEPART_2,Returned to sender. Brace yourself.
+MOON_REPORT_TITLE,TRIP REPORT
+MOON_REPORT,Away for {m}:{s}. Peeks: {peeks}. Stamps: {stamps} / {of}. Aura: {aura}. The shift clock did not pause for any of this.
+MOON_G_RETURN_1,Welcome back. It is {time}. You have been missed by the quota.
+MOON_G_RETURN_2,Unwrapped and unrepentant. It's {time}. Chop chop.
+MOON_YOUR_NUMBER,"YOUR NUMBER
+{n}"
+MOON_PEEK,HOLD CLICK TO PEEK
+MOON_TAPED,LID TAPED SHUT
+MOON_HOP,CLICK TO HOP
+MOON_CHAT_WRAP_1,LMAOOO he wrapped
+MOON_CHAT_WRAP_2,ELF CERTIFIED GIFT
+MOON_CHAT_WRAP_3,bro really stood still for a minute
+MOON_CHAT_WRAP_4,gift wrapped fr fr
+MOON_CHAT_WRAP_5,free elf?? where
+MOON_CHAT_WRAP_6,rip bozo
+MOON_CHAT_WRAP_7,tape diff
+MOON_CHAT_LAUNCH_1,TO THE MOON
+MOON_CHAT_LAUNCH_2,3 2 1 YEET
+MOON_CHAT_LAUNCH_3,he's gone
+MOON_CHAT_LAUNCH_4,north pole airlines
+MOON_CHAT_LAUNCH_5,aura -infinity
+MOON_CHAT_LAUNCH_6,cannon elf lets goooo
+MOON_CHAT_LAUNCH_7,sent
+MOON_CHAT_LAND_1,the moon is mid
+MOON_CHAT_LAND_2,moon branch has a take a number??
+MOON_CHAT_LAND_3,he landed
+MOON_CHAT_LAND_4,moon has a face lol
+MOON_CHAT_LAND_5,gretchen is on the moon too
+MOON_CHAT_LAND_6,goose?? ON THE MOON
+MOON_CHAT_RETURN_1,he fell out of the ceiling
+MOON_CHAT_RETURN_2,welcome back nobody missed u
+MOON_CHAT_RETURN_3,hatch gang
+MOON_CHAT_RETURN_4,moon man returns
+MOON_CHAT_RETURN_5,delivered
+MOON_CHAT_PEEK_1,PEEKED
+MOON_CHAT_PEEK_2,he peeked
+MOON_CHAT_PEEK_3,nooo not the peek fine
+MOON_CHAT_PEEK_4,skill issue (peeker)
+MOON_CHAT_PEEK_5,-67 lol
+MOON_LABEL_1,FRAGILE (EMOTIONALLY)
+MOON_LABEL_2,TO: THE MOON
+MOON_SIGN_POLE,"NORTH POLE (OFFICIAL)
+MOON ->
+HR <- (do not)"
+MOON_SIGN_SEND,SEND-OFF FOR VALUED INVENTORY
+MOON_SLEIGH_GPS,RECALCULATING...
+MOON_SLEIGH_SIGN,HAVE YOU SEEN MY REINDEER?
+MOON_AD_SAT,"KRAMPUS VPN
+Browse naughty. Stay nice."
+MOON_KEVIN_HI,HI!!
+MOON_BOARD_GO,GO!
+MOON_SIGN_BRANCH,MOON BRANCH
+MOON_NAMEPLATE,BRANCH MANAGER (ACTING)
+MOON_TAKE_NUMBER,TAKE A NUMBER
+MOON_NOW_SERVING,NOW SERVING
+MOON_FLAG,HR: AN EARTH COMPANY
+MOON_SIGN_CATAPULT,"LUNAR RETURNS
+STAMPS REQUIRED"
+MOON_GOAL_STAMPS,GET 3 RETURN TO SENDER STAMPS
+MOON_GOAL_CATAPULT,JUMP IN THE CATAPULT
+MOON_NPC_A_NAME,"BRENDA (GIFT, FORMER)"
+MOON_NPC_B_NAME,"DEREK (GIFT, FORMER)"
+MOON_NPC_C_NAME,"KAREN (GIFT, FORMER)"
+MOON_NPC_D_NAME,"TODD (GIFT, FORMER)"
+MOON_NPC_E_NAME,"ANGELA (GIFT, FORMER)"
+MOON_NPC_F_NAME,"LUIS (GIFT, FORMER)"
+MOON_NPC_CLERK_NAME,"CLERK (GIFT, ONGOING)"
+MOON_NPC_A_1,I was wrapped in 2019. I stood still for sixty seconds.
+MOON_NPC_A_2,Don't peek. They fine you. They fine you for everything.
+MOON_NPC_A_3,I've been waiting on number 66 for four years.
+MOON_NPC_A_4,Nice paper. Is it recycled? Mine was.
+MOON_NPC_B_1,Have you tried standing less?
+MOON_NPC_B_2,Tell my mother I'm a gift. She'll know.
+MOON_NPC_B_3,The moon is fine. The Wi-Fi is Gretchen.
+MOON_NPC_B_4,I miss belts. I miss being useful.
+MOON_NPC_C_1,The stamp on the flag? Don't ask me how it got there.
+MOON_NPC_C_2,Low gravity is great. Low aura is not.
+MOON_NPC_C_3,They said it was a short trip. That was 2021.
+MOON_NPC_C_4,I'm not stuck here. I'm on hold.
+MOON_NPC_D_1,Good news: no quota here. Bad news: no exit.
+MOON_NPC_D_2,I peeked once. I got a bird.
+MOON_NPC_D_3,Watch out for the goose. He is union.
+MOON_NPC_D_4,Everything is fine. Everything is gift.
+MOON_NPC_E_1,Were you promoted? You look boxed.
+MOON_NPC_E_2,"Take a number. It's a joke, but also take a number."
+MOON_NPC_E_3,The crater has a stamp. Also a crater.
+MOON_NPC_E_4,Kevin visited once. We don't talk about it.
+MOON_NPC_F_1,Hop! It's free. Nothing else is.
+MOON_NPC_F_2,The Earth is upset. Look at its face.
+MOON_NPC_F_3,Gretchen sent me here for stillness. I've been still ever since.
+MOON_NPC_F_4,Have you seen my aura? I left it in the grinder.
+MOON_NPC_CLERK_1,Next! There is no next.
+MOON_NPC_CLERK_2,Please wait. Waiting is working.
+MOON_NPC_CLERK_3,Number 67! Number 67? Nobody? Okay.
+MOON_NPC_CLERK_4,"I'm sorry, we're closed. We're always open. Closed."
+MOON_CLERK_CALL_1,Sixty-seven?
+MOON_CLERK_CALL_2,NOW SERVING 67.
+MOON_CLERK_CALL_3,"Sixty-seven, going once..."
+MOON_CLERK_CALL_4,Sixty-eight? That's not a number we call yet.
+MOON_GOOSE_1,HONK. The catapult is closed.
+MOON_GOOSE_2,HONK. Moving it. For safety.
+MOON_GOOSE_3,HONK HONK. Wrong spot.
+MOON_GOOSE_TIRED_1,Honk. I'm on break.
+MOON_GOOSE_TIRED_2,...fine. Go.
+MOON_GOOSE_TIRED_3,HONK. Mandatory rest.
+MOON_GOOSE_NO_1,"HONK. No stamps, no seat."
+MOON_GOOSE_NO_2,HONK. Come back with paperwork.
+MOON_GOOSE_NO_3,HONK. Three stamps. I can count.
+MOON_GOOSE_MOVED_1,HONK. It's over there now.
+MOON_GOOSE_MOVED_2,HONK. Relocated. You're welcome.
+MOON_GOOSE_MOVED_3,HONK. Not that one. That one.

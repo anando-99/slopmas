@@ -1,0 +1,50 @@
+keys,en
+PART_gun,handgun (why)
+PART_blunderbuss,blunderbuss (WHY)
+PROMPT_SHOOT,Click  shoot (do not)     Right click  throw it far away
+GUN_STAMP,SHOTS FIRED
+GUN_MSG_1,HR HAS QUESTIONS
+GUN_MSG_2,PLEASE. HE IS SLEEPING.
+GUN_MSG_3,THE SNORING STOPPED
+GUN_MSG_4,HE IS AWAKE
+GUN_MSG_HR,YOU SHOT HR
+G_GUN_1_1,Was that a gun? We don't have guns. Who ordered guns? Put it down.
+G_GUN_1_2,There's a gun on the belt. That's a procurement issue. Put it down and fill in a form.
+G_GUN_1_3,That was loud. We are a quiet-ish workplace. Put the gun in the Grinder.
+G_GUN_2_1,Please stop. You'll wake HIM. Nobody wakes him. The last elf who woke him is now a wreath.
+G_GUN_2_2,Lower your voice. And your gun. Mostly your gun. He's asleep upstairs.
+G_GUN_2_3,"Do you hear that snoring? Keep it that way. Holster it, Kevin 2."
+G_GUN_3_1,The snoring stopped. Why did the snoring stop. Put it DOWN.
+G_GUN_3_2,I'm not angry. I'm scared. Those are different departments.
+G_GUN_3_3,He turned over. The whole building turned over. Please.
+G_GUN_4_1,He's sitting up. I can hear him sitting up. This is your last warning and my last day.
+G_GUN_4_2,"He's looking for his slippers. When he finds his slippers, it's over."
+G_GUN_4_3,I'm updating my LinkedIn. Stop shooting.
+G_GUN_HR_1,You shot HR. Do you know what you've done? You've filed a complaint against yourself.
+G_GUN_HR_2,You shot me. I'm a screen. I'll survive. You won't. He heard.
+G_GUN_KEVIN_1,You shot Kevin. He's fine. He's always fine. That's the worst part.
+CHAT_GUN_1,BRO
+CHAT_GUN_2,NOT THE GUN
+CHAT_GUN_3,this is a christmas game???
+CHAT_GUN_4,bro brought a gun to a toy fight
+CHAT_GUN_5,he's gonna wake him
+CHAT_GUN_6,who is HIM
+CHAT_GUN_7,clip it before he wakes up
+CHAT_GUN_8,the snoring stopped chat
+CHAT_GUN_9,IT'S OVER
+CHAT_GUN_10,minus aura minus aura minus aura
+PU_ACH_trigger_happy,Trigger Happy
+PU_ACH_trigger_happy_DESC,You fired twelve times in a toy workshop. HR has run out of forms.
+PU_ACH_trigger_happy_HINT,Fire a gun twelve times.
+PU_ACH_shot_hr,HR Remembers
+PU_ACH_shot_hr_DESC,You shot a screen with a person on it. The person is fine. Your file is not.
+PU_ACH_shot_hr_HINT,Shoot the screen on the wall.
+PU_ACH_light_sleeper,Light Sleeper
+PU_ACH_light_sleeper_DESC,You woke him. Nobody wakes him.
+PU_ACH_light_sleeper_HINT,Wake the one upstairs.
+PU_ACH_wall_clause,Wall Clause
+PU_ACH_wall_clause_DESC,The wall was load-bearing. So was he.
+PU_ACH_wall_clause_HINT,Find out what is behind the wall.
+PU_ACH_naughty_wing,"Naughty Wing, Occupied"
+PU_ACH_naughty_wing_DESC,Your new office has bars. Very open-plan.
+PU_ACH_naughty_wing_HINT,Visit the Naughty Wing.

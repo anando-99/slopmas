@@ -4,16 +4,18 @@ extends Node3D
 
 var elf: Elf
 var gretchen: Gretchen
+var room: Room
 var _t: Dictionary
 var _data: GameData
 var _puffs: Array[Node3D] = []
 
 
-func setup(data: GameData, ev: Events, e: Elf, g: Gretchen) -> void:
+func setup(data: GameData, ev: Events, e: Elf, g: Gretchen, r: Room) -> void:
 	_data = data
 	_t = data.tuning.fx
 	elf = e
 	gretchen = g
+	room = r
 	ev.happened.connect(_on_event)
 
 
@@ -54,13 +56,42 @@ func _on_event(what: StringName, where: Vector3, info: Dictionary) -> void:
 			squash(p, 1.4)
 			elf.shake()
 		&"accepted":
-			burst(where, 70, _party(), 4.5)
+			burst(where, 110 if info.get("book", false) else 50, _party(), 5.0)
+			gretchen.cool()
 		&"rejected":
 			burst(where, 26, [Color("77736b"), Color("9a958a")], 1.0)
 			elf.throw_arms_up()
 			gretchen.glare()
+			elf.shake()
+		&"bonked":
+			burst(where + Vector3.UP, 18, [Color("ffe14d"), Color.WHITE], 2.5)
+		&"kevin_slipped", &"bananaslip":
+			burst(where + Vector3.UP * 0.3, 14, [Color("ffe135"), Color.WHITE], 2.0)
+			if what == &"bananaslip":
+				elf.shake()
+		&"stolen", &"heist":
+			burst(where + Vector3.UP, 8, [Color("3fae49"), Color("f2c21a")], 1.4)
+		&"bitten":
+			elf.throw_arms_up()
+			elf.shake()
+			burst(where + Vector3.UP * 0.4, 16, [Color.WHITE], 1.8)
+		&"danced":
+			squash(p, 1.1)
+			burst(where + Vector3.UP * 0.6, 3, _party(), 1.6)
+		&"honked":
+			squash(p, 0.7)
+		&"launched":
+			squash(p, -1.2)
+			burst(where, 24, [Color("ff8a1a"), Color("ffd91a"), Color.WHITE], 2.5)
+			elf.shake()
+		&"smoke":
+			burst(where, 4, [Color("d8d8de"), Color("ff8a1a")], 0.8)
+		&"pressed":
+			burst(where + Vector3.UP * 0.2, 60, [Color("ff1f2e"), Color("ff8a1a"), Color("ffd91a")], 4.0)
+			elf.shake()
 		&"ground":
 			burst(where + Vector3.UP * 0.6, 16, [Color("55585c"), Color("8a8d91")], 1.6)
+			room.chew()
 		&"memo":
 			elf.shake()
 
@@ -89,8 +120,15 @@ func squash(p: Part, strength: float) -> void:
 func wobble(p: Part) -> void:
 	if not is_instance_valid(p) or p.covered:
 		return
+	var ws: WeakRef = weakref(self)
+	var wp: WeakRef = weakref(p)
 	for i in 4:
-		get_tree().create_timer(i * 0.12).timeout.connect(squash.bind(p, 0.5 if i % 2 == 0 else -0.5))
+		var strength := 0.5 if i % 2 == 0 else -0.5
+		get_tree().create_timer(i * 0.12).timeout.connect(func() -> void:
+			var self_ref := ws.get_ref() as Comedy
+			var part_ref := wp.get_ref() as Part
+			if self_ref != null and part_ref != null:
+				self_ref.squash(part_ref, strength))
 
 
 func _open_eyes(p: Part) -> void:

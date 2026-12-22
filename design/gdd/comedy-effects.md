@@ -39,3 +39,8 @@ Listens to: Elf Movement, Elf-Magic Handling, Toy Assembly, Wind-Up Behaviour, C
 
 - Each of these has a visible reaction: lift, throw, click, glue, wind, pop, fall, tape, stamp, accept, reject, grind, memo.
 - With reduced motion on, the camera never shakes.
+
+## Added 2026-12-20
+
+- Flat cartoon shading and ink outlines on everything (`src/fx/toon.gd`). The office is now festive wallpaper and candy stripes; the bureaucracy lives in the posters, the cabinets and Gretchen.
+- Gretchen gets sunglasses for accepted presents and a red screen for rejected ones, and appears next to her subtitles.

@@ -9,7 +9,9 @@ var main: Main
 
 func before_test() -> void:
 	main = auto_free(load("res://main.tscn").instantiate())
+	main.save_path = "user://test_no_such_save.json"
 	add_child(main)
+	main._place_elf()                      # the title screen stands you somewhere prettier
 	main.rng.seed = 3
 	main.conveyor.position.y = -30.0       # out of the way unless a test wants it
 	await ticks(2)
@@ -232,7 +234,8 @@ func test_loose_duck_down_the_chute_is_rejected_once() -> void:
 
 
 func test_belt_bag_holds_exactly_one_whole_toy_plus_junk() -> void:
-	for i in 20:
+	main.conveyor.day = 4
+	for i in 60:
 		var bag := main.conveyor.fill_bag()
 		var toy := main.data.toy_of_base(bag.back())
 		var need := main.data.recipe(toy)
@@ -243,7 +246,7 @@ func test_belt_bag_holds_exactly_one_whole_toy_plus_junk() -> void:
 func test_unattended_belt_feeds_the_grinder_and_stays_under_the_cap() -> void:
 	main.conveyor.position.y = 0.0
 	main.shift.clock_in()
-	main.shift.elapsed = 300.0             # fast belt
+	main.shift.elapsed = 150.0             # fast belt
 	await ticks(60 * 60)
 	assert_int(main.shift.stats.wasted).is_greater(5)
 	assert_int(main.conveyor.loose_parts()).is_less(int(main.data.tuning.conveyor.cap))

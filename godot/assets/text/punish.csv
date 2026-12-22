@@ -1,0 +1,430 @@
+keys,en
+MOD_punish,ok
+MENU_ACHIEVEMENTS,ACHIEVEMENTS
+PU_WHEEL_BANNER,WHEEL OF CONSEQUENCES
+PU_SLOT_cone,CONE OF SHAME
+PU_NAME_cone,CONE OF SHAME
+PU_SLOT_tiny,TINY ELF
+PU_NAME_tiny,TINY ELF
+PU_SLOT_ice,ICE FLOOR
+PU_NAME_ice,ICE FLOOR
+PU_SLOT_lefty,LEFT-HANDED AWARENESS DAY
+PU_NAME_lefty,LEFT-HANDED AWARENESS DAY
+PU_SLOT_butter,BUTTERFINGERS
+PU_NAME_butter,BUTTERFINGERS
+PU_SLOT_clown,CLOWN SHOES
+PU_NAME_clown,CLOWN SHOES
+PU_SLOT_quota,QUOTA +1
+PU_NAME_quota,QUOTA +1
+PU_SLOT_nothing,NOTHING
+PU_NAME_nothing,NOTHING
+PU_SLOT_compliment,COMPLIMENT
+PU_NAME_compliment,COMPLIMENT
+PU_SLOT_moon,THE MOON
+PU_NAME_moon,THE MOON
+PU_SLOT_kevin,KEVIN'S TURN
+PU_NAME_kevin,KEVIN'S TURN
+PU_SLOT_banana,FREE BANANA
+PU_NAME_banana,FREE BANANA
+PU_NAME_boots,SPEED BOOTS
+PU_NAME_mitten,GOLDEN MITTEN
+PU_NAME_repellent,KEVIN REPELLENT
+PU_NAME_time,EXTRA TIME
+PU_NAME_interest,INTEREST
+PU_NAME_toy,INSTANT TOY
+PU_MSG_BUTTER,Whoops. Butter.
+PU_MOON_CLOSED,THE MOON IS CLOSED. SPINNING AGAIN.
+PU_COMPLIMENT_1,"You know, you have a really... nice posture. For an elf."
+PU_COMPLIMENT_2,"Honestly, I'm proud of you. Is that weird? It's weird. I'm going to keep saying it."
+PU_COMPLIMENT_3,You're doing so well. Everyone thinks so. Even Kevin. Especially Kevin. He told me. It's in writing.
+PU_COMPLIMENT_4,I believe in you. I believe in you so much. Please do not tell Finance.
+PU_GACHA_PROMPT,Click  feed the GIFT-CHA some aura
+PU_GACHA_NAME,GIFT-CHA
+PU_GACHA_SCREEN,{cost} AURA\nPITY {n} / {of}
+PU_GACHA_BROKE,NOT ENOUGH AURA. TRY HAVING SOME.
+PU_RARITY_0,COMMON
+PU_RARITY_1,UNCOMMON
+PU_RARITY_2,RARE
+PU_RARITY_3,EPIC
+PU_RARITY_4,LEGENDARY
+PU_ITEM_receipt,a receipt
+PU_ITEM_golden_mitten,a GOLDEN MITTEN (aura x2)
+PU_ITEM_toy,"a finished toy, already"
+PU_ITEM_boots,speed boots
+PU_ITEM_time,+20 seconds on the clock
+PU_ITEM_repellent,Kevin repellent
+PU_ITEM_curse_tiny,a curse: TINY
+PU_ITEM_curse_ice,a curse: ICE
+PU_ITEM_curse_clown,a curse: CLOWN SHOES
+PU_ITEM_curse_butter,a curse: BUTTER
+PU_ITEM_curse_lefty,a curse: LEFT
+PU_ITEM_curse_interest,a curse: interest (-250 aura)
+PU_ITEM_curse_wheel,a curse: THE WHEEL
+PU_ITEM_sock,one sock
+PU_ITEM_coupon,a coupon for 0% off
+PU_ITEM_empty_capsule,an empty capsule
+PU_ITEM_smaller_capsule,"a smaller capsule, also empty"
+PU_ITEM_pen,a pen that doesn't write
+PU_ITEM_manual,the instruction manual for this machine
+PU_ITEM_candy_cane,a stale candy cane
+PU_ITEM_trophy,a trophy for the wrong person
+PU_ITEM_lanyard,a lanyard to nowhere
+PU_ITEM_air,air (premium)
+PU_ITEM_kevin_hair,one Kevin hair
+PU_ITEM_pamphlet,an HR pamphlet about pamphlets
+PU_PITY_1,Pull one! Nothing! That's the machine warming up. It's warm now. Still nothing.
+PU_PITY_2,Two pulls. The odds don't remember. The odds don't have a memory.
+PU_PITY_3,That's three in a row. I'd call it a pattern but you'd call it a conspiracy.
+PU_PITY_4,"Four. Somewhere, a statistician is crying. I'm told that's not related."
+PU_PITY_5,Five! Halfway to the pity. The pity is a rumour but the counter is real.
+PU_PITY_6,"Six pulls. I want you to know that I'm not mocking you. I'm just counting, loudly."
+PU_PITY_7,Seven. The machine has started to feel sorry for you. It's a machine. It's the only one that does.
+PU_PITY_8,Eight. Almost there. Almost is what I call it when you don't make it.
+PU_PITY_9,Nine! The next one is guaranteed to be good! Guaranteed in the legal sense. Not the useful one.
+PU_PITY_10,Ten. The pity counter is full. You've been pitied. Enjoy.
+PU_ACH_HEAD,ACHIEVEMENT UNLOCKED
+PU_ACH_TITLE,ACHIEVEMENTS
+PU_ACH_COUNT,"{n} of {of}, and nobody is impressed"
+PU_ACH_LOCKED,???
+PU_ACH_breathing,Breathing
+PU_ACH_breathing_DESC,"Inhaled and exhaled in a company-approved sequence. Clocked in, technically."
+PU_ACH_breathing_HINT,Clock in.
+PU_ACH_participation,Participation Present
+PU_ACH_participation_DESC,Shipped one gift and expected us to say something.
+PU_ACH_participation_HINT,Ship a present.
+PU_ACH_quota_adjacent,Quota-Adjacent
+PU_ACH_quota_adjacent_DESC,Ten presents. Gretchen is looking at the other quota.
+PU_ACH_quota_adjacent_HINT,Ship ten presents.
+PU_ACH_book,Book
+PU_ACH_book_DESC,A perfect present. Please do not let it go to your head. It's already gone.
+PU_ACH_book_HINT,Make something nobody can fault.
+PU_ACH_feedback,Constructive Feedback
+PU_ACH_feedback_DESC,"Your first rejection. We suggest crying, but only in the allocated rooms."
+PU_ACH_feedback_HINT,Get a present rejected.
+PU_ACH_grinder,Fed the Grinder 100 parts
+PU_ACH_grinder_DESC,The Grinder thanks you. The Grinder does not say it twice.
+PU_ACH_grinder_HINT,Feed the grinder a LOT.
+PU_ACH_pressed,Pressed it anyway
+PU_ACH_pressed_DESC,It said do not. You did. That's the whole job.
+PU_ACH_pressed_HINT,Don't press the red button.
+PU_ACH_poultry,Lost to poultry
+PU_ACH_poultry_DESC,A goose won. We're not mad. We just can't stop thinking about it.
+PU_ACH_poultry_HINT,Annoy something with a neck.
+PU_ACH_slip_1,"Gravity: 1, You: 0"
+PU_ACH_slip_1_DESC,You fell for a banana. The banana has no comment.
+PU_ACH_slip_1_HINT,Walk on the floor.
+PU_ACH_slip_10,Professional Floor Inspector
+PU_ACH_slip_10_DESC,Ten falls. You've looked at the ceiling more than anyone.
+PU_ACH_slip_10_HINT,Fall. A lot.
+PU_ACH_heist,Kevin Was Here
+PU_ACH_heist_DESC,Kevin stole your work. He said you left it unattended. You did.
+PU_ACH_heist_HINT,Let a coworker help himself.
+PU_ACH_bonk,Workplace Violence (Approved)
+PU_ACH_bonk_DESC,"You hit Kevin with a thing. It's in the contract, page 67, a footnote."
+PU_ACH_bonk_HINT,Throw something at Kevin.
+PU_ACH_snatch,Finders Keepers
+PU_ACH_snatch_DESC,You took it back from Kevin. He says it was a loan.
+PU_ACH_snatch_HINT,Take your work back.
+PU_ACH_cocoa,Hydrated (Sugar)
+PU_ACH_cocoa_DESC,Five cocoas. We stopped counting at four. The counter did not.
+PU_ACH_cocoa_HINT,Drink the cocoa. Repeat.
+PU_ACH_fish,Sang With A Fish
+PU_ACH_fish_DESC,You asked the fish to sing. It did. It's in HR's notes.
+PU_ACH_fish_HINT,Click the fish.
+PU_ACH_wheel_1,Consequences Exist
+PU_ACH_wheel_1_DESC,You met the Wheel. It remembers you.
+PU_ACH_wheel_1_HINT,Get your name drawn.
+PU_ACH_wheel_nothing,Nothing. Suspicious.
+PU_ACH_wheel_nothing_DESC,The wheel landed on Nothing. We are still investigating.
+PU_ACH_wheel_nothing_HINT,Spin Nothing.
+PU_ACH_wheel_moon,"Houston, We Have a Gretchen"
+PU_ACH_wheel_moon_DESC,The Wheel sent you to the Moon. We didn't check if it's reimbursable.
+PU_ACH_wheel_moon_HINT,Win the big prize.
+PU_ACH_gacha_1,"Gambling Is Fine, Actually"
+PU_ACH_gacha_1_DESC,You fed the machine. It's called 'engagement'.
+PU_ACH_gacha_1_HINT,Use the machine.
+PU_ACH_gacha_10,Pity Party
+PU_ACH_gacha_10_DESC,Ten pulls. The machine has your number. It's -3.
+PU_ACH_gacha_10_HINT,Keep pulling.
+PU_ACH_receipt,Legendary Receipt
+PU_ACH_receipt_DESC,LEGENDARY: a receipt. It says you owe us.
+PU_ACH_receipt_HINT,"Get very lucky, and then very unlucky."
+PU_ACH_boon,Something Real!
+PU_ACH_boon_DESC,You got an actual useful thing. It will not happen again.
+PU_ACH_boon_HINT,Get an actual prize.
+PU_ACH_wrong_font,Wrong Font
+PU_ACH_wrong_font_DESC,A shipped present came back. Wrong font. It was a toy.
+PU_ACH_wrong_font_HINT,Ship so well it gets sent back.
+PU_ACH_slap,Percussive Maintenance
+PU_ACH_slap_DESC,You slapped the paper roll ten times. It started working. It resents you.
+PU_ACH_slap_HINT,Slap the paper roll.
+PU_ACH_swore,Watch Your Language (and Wallet)
+PU_ACH_swore_DESC,Five coins in the swear jar. The jar is thrilled.
+PU_ACH_swore_HINT,Throw something in anger.
+PU_ACH_crash,Have You Tried Turning Yourself Off
+PU_ACH_crash_DESC,The elf crashed. The elf rebooted. The elf is fine. The elf is not fine.
+PU_ACH_crash_HINT,Get blue.
+PU_ACH_reply_all,Unsubscribed (It Did Not Help)
+PU_ACH_reply_all_DESC,"You found 'unsubscribe'. The emails continue, emotionally."
+PU_ACH_reply_all_HINT,Find the right button in a pile.
+PU_ACH_tos,Read Every Word (Scrolled)
+PU_ACH_tos_DESC,You reached the end of the Terms. They have been updated.
+PU_ACH_tos_HINT,Reach the end of the terms.
+PU_ACH_survey,10 / 10 / 10
+PU_ACH_survey_DESC,"You answered the survey. The answers were 10, 10 and 10. As requested."
+PU_ACH_survey_HINT,Say you are happy.
+PU_ACH_drill,Accounted For
+PU_ACH_drill_DESC,You stood on the dot. We counted you. Barely.
+PU_ACH_drill_HINT,Stand where you are told.
+PU_ACH_mannequin,Couldn't Hold Still
+PU_ACH_mannequin_DESC,You moved during Mannequin Monday. Mannequins are never fired.
+PU_ACH_mannequin_HINT,Do not move when told not to.
+PU_ACH_fake_end,Got Your Hopes Up
+PU_ACH_fake_end_DESC,SHIFT OVER! ...Just kidding. We saw your face.
+PU_ACH_fake_end_HINT,Believe the announcement.
+PU_ACH_ceiling,"Low Ceiling, Lower Expectations"
+PU_ACH_ceiling_DESC,The ceiling came down and met you halfway.
+PU_ACH_ceiling_HINT,Go along with a low ceiling.
+PU_ACH_met_quota,Met the Quota
+PU_ACH_met_quota_DESC,"You hit the number. We moved the number, just not yet."
+PU_ACH_met_quota_HINT,Make your numbers.
+PU_ACH_aura_high,Aura Farmer
+PU_ACH_aura_high_DESC,Ten thousand aura. It's real. Don't tell Kevin.
+PU_ACH_aura_high_HINT,Have a lot of aura.
+PU_ACH_aura_low,Negative Aura Enjoyer
+PU_ACH_aura_low_DESC,Minus five thousand. It's a lifestyle at this point.
+PU_ACH_aura_low_HINT,Have a very negative amount of aura.
+PU_ACH_dry_eyes,Emotionally Unavailable
+PU_ACH_dry_eyes_DESC,"Three days without crying. HR is concerned, in a billable way."
+PU_ACH_dry_eyes_HINT,Go through a few days without a fuss.
+PU_RETURNED_TAG,WRONG FONT
+PU_RETURNED_MSG,RETURNED: WRONG FONT
+PU_ROLL_EMPTY,THE PAPER ROLL IS EMPTY
+PU_ROLL_AGAIN,Again. Harder. With feeling.
+PU_ROLL_FIXED,*thwap*  It works now. It was never broken.
+PU_ROLL_EMPTY_PROMPT,Click  slap it. It's empty. Slap it
+PU_JAR_MSG,*clink*  swear jar: aura
+PU_JAR_SIGN,SWEAR JAR\n{n} this shift
+PU_DAYS_DRY,DAYS WITHOUT CRYING:\n{n}
+PU_DAYS_DRY_ZERO,(A new beginning.)
+PU_DAYS_DRY_MORE,(Keep it up. We're counting.)
+CHAOS_survey,MANDATORY SURVEY
+CHAOS_tos,TERMS OF SERVICE
+CHAOS_fake_end,SHIFT OVER
+CHAOS_reply_all,REPLY-ALL STORM
+CHAOS_mannequin,MANNEQUIN MONDAY
+CHAOS_fire_drill,FIRE DRILL
+CHAOS_low_ceiling,LOW CEILING DAY
+CHAOS_bsod,BLUE SCREEN OF ELF
+POP_survey_TITLE,MANDATORY SURVEY
+POP_survey_TEXT,How happy are you?
+POP_survey_Q_1,How happy are you?\n( 10 )      ( 10 )      ( 10 )
+POP_survey_Q_2,How happy are you with how happy you are?\n( 10 )      ( 10 )      ( 10 )
+POP_survey_Q_3,How likely are you to give this survey ten out of ten?\n( 10 )      ( 10 )      ( 10 )
+POP_survey_FOOT,Question {n} of {of}     F  answer ten (there are no other numbers)
+POP_tos_TITLE,TERMS OF SERVICE
+POP_tos_TEXT,Scroll to the end to accept. Scroll to the end with your whole heart.
+POP_tos_CLAUSE_1,"1.1 The Elf (hereafter 'you') agrees that the Company (hereafter 'us') owns your weekends, retroactively."
+POP_tos_CLAUSE_2,"2.7 Gifts may be returned for any reason, mostly fonts."
+POP_tos_CLAUSE_3,3.4 Kevin is not a person under these terms. Kevin is a condition.
+POP_tos_CLAUSE_4,4.9 Aura shall be measured in units of aura. The aura unit is aura.
+POP_tos_CLAUSE_5,"5.1 These terms may be updated without notice, or with notice, or while you read them."
+POP_tos_CLAUSE_6,"6.6 In the event of a dispute, please see 1.1."
+POP_tos_CLAUSE_7,"7.0 By reading this far you have agreed to everything above, and below, and the rest."
+POP_tos_FOOT,Page {n} of {of}     F  scroll (mash it)
+POP_reply_all_TITLE,REPLY-ALL STORM
+POP_reply_all_TEXT,"Delete the top mail with F. Each one you delete sends two replies. Somewhere, there's an unsubscribe."
+POP_reply_all_FOOT,{n} unread     F  delete the one on top
+POP_reply_all_UNSUB,"UNSUBSCRIBE (this one, this one is real)"
+POP_reply_all_SUBJ_1,Re: Re: Re: FW: lunch?
+POP_reply_all_SUBJ_2,RE: RE: PLEASE STOP REPLYING TO ALL
+POP_reply_all_SUBJ_3,Out of office (still in the office)
+POP_reply_all_SUBJ_4,Unsubscribe me from the unsubscribe list
+POP_reply_all_SUBJ_5,FW: FW: you won't BELIEVE what Kevin did
+POP_reply_all_SUBJ_6,Quick sync? (it's a 3-hour sync)
+POP_reply_all_SUBJ_7,Re: your out-of-office reply to my out-of-office reply
+POP_reply_all_SUBJ_8,"Per my last email, which is this one"
+POP_reply_all_SUBJ_9,FW: Holiday Party Parking (mandatory)
+POP_reply_all_SUBJ_10,Reminder: please stop reminding me
+PU_BSOD_BODY,"(x_x)\n\nYour elf ran into a little problem and needs to have a sit.\nWe are collecting some sadness (0% done).\n\nNothing was lost, except the last four seconds, which were Kevin's anyway.\n\nDo not look at Gretchen. She knows."
+PU_DRILL_SIGN,ASSEMBLY POINT\n(THE DOT)
+PU_DRILL_STAND,Stand on the dot: {n} more seconds
+PU_DRILL_DONE,ACCOUNTED FOR (BARELY)
+PU_DRILL_KEVIN,KEVIN TOOK YOUR PLACE
+PU_FREEZE,FREEZE!
+PU_THAW,carry on (quietly)
+PU_MANNEQUIN_CAUGHT,YOU MOVED. MANNEQUINS DON'T.
+PU_FAKE_END_1,SHIFT OVER!
+PU_FAKE_END_2,...just kidding
+PU_WHEEL_ANNOUNCE_1,Congratulations! You have been selected for the Wheel of Consequences. Selection was not random. Selection was you.
+PU_WHEEL_ANNOUNCE_2,"Per policy 14 B, the Wheel will now explain what you did. It doesn't explain. It just spins."
+PU_WHEEL_ANNOUNCE_3,I've scheduled a consequence. It rolls in on its own. Please do not make eye contact with the wheel.
+PU_WHEEL_ANNOUNCE_4,"Two mistakes is a pattern, and patterns get a wheel. Spin time, bestie."
+PU_WHEEL_ANNOUNCE_5,Good news: everyone gets a prize today. The prize is accountability.
+PU_WHEEL_ANNOUNCE_6,The Wheel has been informed of your performance. The Wheel has opinions.
+PU_WHEEL_ANNOUNCE_7,"We take your feedback very seriously, which is why the wheel is bigger than your feedback."
+PU_WHEEL_ANNOUNCE_8,Please remain calm. The wheel can smell panic and it is not impressed.
+PU_LAND_cone_1,The vet says it's just 'for the best'. The vet is me.
+PU_LAND_cone_2,Twenty seconds in a cone. Think about what you did. Look at it. Through the little hole.
+PU_LAND_cone_3,It's not a punishment. It's a lampshade for your face.
+PU_LAND_tiny_1,"You've been right-sized. Please enjoy your new perspective, which is the floor."
+PU_LAND_tiny_2,Tiny Elf! Fifteen seconds of being the size of your impact.
+PU_LAND_tiny_3,"Every step squeaks. That's the sound of accountability, in a very small shoe."
+PU_LAND_ice_1,The floor has been upgraded to ice. Facilities calls it 'a safety feature'.
+PU_LAND_ice_2,Twelve seconds of ice. Please walk like you mean it. You will not be able to stop meaning it.
+PU_LAND_ice_3,"I'd say good luck, but luck is not in your contract."
+PU_LAND_lefty_1,"Today is Left-Handed Awareness Day. Awareness is mandatory, and so is going the wrong way."
+PU_LAND_lefty_2,Ten seconds of left. Everything. The left is right. The right is also left. Do not ask.
+PU_LAND_lefty_3,"Please be aware. Actively. With your whole body, in the opposite direction."
+PU_LAND_butter_1,Your hands have been moisturised. Aggressively.
+PU_LAND_butter_2,"Butterfingers. Everything you pick up will want to leave. I'd say take it personally, but it's mostly the butter."
+PU_LAND_butter_3,Please hold your presents like you hold your boundaries: loosely.
+PU_LAND_clown_1,Clown shoes! Every step is a tiny announcement that you exist.
+PU_LAND_clown_2,"Honk honk. You may now walk, but you may not do it quietly or upright."
+PU_LAND_clown_3,These were the only size left in HR. Please do not look at the floor. It looks back.
+PU_LAND_quota_1,"One more. That's not a punishment, it's growth."
+PU_LAND_quota_2,Quota plus one. I'm told that's called scaling.
+PU_LAND_quota_3,The number went up. The number does that. Please do not take it personally. Take it professionally.
+PU_LAND_nothing_1,Nothing. Suspicious.
+PU_LAND_nothing_2,"Nothing. Nothing happens. That's what we tell the auditors, too."
+PU_LAND_nothing_3,The wheel landed on nothing. Be afraid of what that means.
+PU_LAND_compliment_1,Oh no. It's a compliment. Hold still.
+PU_LAND_compliment_2,"A compliment! I'm told they're the worst consequence. Stay where you are, I'm warming up."
+PU_LAND_compliment_3,This one is going to hurt me more than it hurts you. It will hurt you very much.
+PU_LAND_moon_1,The Moon. I've packed you a lunch. It's the lid of a lunch.
+PU_LAND_moon_2,You've won The Moon. Nobody has ever come back. We have not checked.
+PU_LAND_moon_3,The Moon! Please keep all hands and elves inside the present at all times.
+PU_LAND_kevin_1,Kevin's turn. He's been very patient. He has also been practising.
+PU_LAND_kevin_2,"Kevin has asked to be on the wheel. Kevin is not on the wheel. Kevin is the wheel, kind of."
+PU_LAND_kevin_3,"It's Kevin's turn. I'd lock your toys up, but Kevin has a key. We all do."
+PU_LAND_banana_1,A free banana! It's very fresh. Please do not put it anywhere you're going to walk.
+PU_LAND_banana_2,"Free banana. A gift from us to you, and from you to the floor."
+PU_LAND_banana_3,Here's a banana. Don't say we never gave you anything. Say we gave you a banana.
+PU_MOON_CLOSED_SAYS_1,"The Moon is closed for renovations. I'm so sorry. Spin again, please. Not that sorry."
+PU_MOON_CLOSED_SAYS_2,"Oh, the Moon doesn't have a launch date. We'll just have to spin again, won't we."
+PU_MOON_CLOSED_SAYS_3,The Moon declined your application. Spin the wheel again.
+PU_GACHA_BROKE_LINE_1,The GIFT-CHA doesn't accept 'vibes' as payment. We checked.
+PU_GACHA_BROKE_LINE_2,"You can't afford this. I can't afford this either, and I'm HR."
+PU_GACHA_BROKE_LINE_3,Insufficient aura. Please go and be impressive and return.
+PU_GACHA_BROKE_LINE_4,"The machine says no. It says it kindly, but it's a machine."
+PU_GACHA_BROKE_LINE_5,"No aura, no gift. This is basically how all of Christmas works."
+PU_GACHA_BROKE_LINE_6,Tempting. But no. Your aura is in a state I would describe as 'debt'.
+PU_RARITY_LINE_0_1,Common. Of course it is.
+PU_RARITY_LINE_0_2,Ooh. Very ordinary.
+PU_RARITY_LINE_0_3,It's a thing. It's there. It's yours.
+PU_RARITY_LINE_1_1,Uncommon! It's slightly less boring!
+PU_RARITY_LINE_1_2,"Uncommon. Like your luck, which you don't have."
+PU_RARITY_LINE_1_3,"A step up. A small one. A step, but small."
+PU_RARITY_LINE_2_1,Rare! Something has happened!
+PU_RARITY_LINE_2_2,A rare! The machine is as surprised as you.
+PU_RARITY_LINE_2_3,Oh! A real thing! Don't tell Finance.
+PU_RARITY_LINE_3_1,Epic! I felt that in my laminated heart.
+PU_RARITY_LINE_3_2,EPIC. Please don't make a noise in public.
+PU_RARITY_LINE_3_3,That's an Epic. I will be framing the receipt.
+PU_RARITY_LINE_4_1,LEGENDARY! Truly. The stuff of myth. Of legend. Of fine print.
+PU_RARITY_LINE_4_2,LEGENDARY! The elders will speak of this. They're in Accounts.
+PU_RARITY_LINE_4_3,Legendary! Hold it in your heart. Not in your hand. It's a receipt.
+PU_PITY_MORE_1,Still nothing. The counter is full and the machine is sorry.
+PU_PITY_MORE_2,We're past pity. This is just a lifestyle.
+PU_PITY_MORE_3,You've broken the counter. Congratulations.
+PU_RETURNED_SAYS_1,Santa's office sent your present back. They say it's in the wrong font. It's a toy. Fonts are on things. This is a thing.
+PU_RETURNED_SAYS_2,A present you shipped is back. The font was wrong. I'm not allowed to say which font. That's the problem.
+PU_RETURNED_SAYS_3,"Returned to sender! The recipient could not accept the font. Please re-ship in a better one, whatever that means."
+PU_RETURNED_SAYS_4,Good news: it was accepted. Bad news: someone read it again.
+PU_RETURNED_SAYS_5,Your accepted present is back. The Accepting Department would like you to know it was never accepted. It was borrowed.
+PU_RETURNED_SAYS_6,We accepted it. We just didn't like it afterwards. It happens in all relationships.
+PU_ROLL_SAYS_1,The paper roll is empty. The universal fix is a good slap.
+PU_ROLL_SAYS_2,Facilities says the roll is full. Please see it for yourself. By hitting it twice.
+PU_ROLL_SAYS_3,We have paper. The paper is just inside. Persuade it.
+PU_ROLL_SAYS_4,Empty roll! It's not a bug. It's a roll that has made a decision.
+PU_ROLL_SAYS_5,Have you tried slapping it? Have you tried slapping it twice? It's in the manual that doesn't exist.
+PU_JAR_SAYS_1,I heard that. In a figurative sense; I've never heard anything. Into the jar.
+PU_JAR_SAYS_2,Throwing things in anger is a swear. A physical one. Jar.
+PU_JAR_SAYS_3,Anger detected. That's a coin. The jar is paid out at the holidays. To HR.
+PU_JAR_SAYS_4,Please put aura in the jar. It's good for your aura. It's bad for your aura. It's the jar's.
+PU_JAR_SAYS_5,"Ooh, a big throw. Louder than a word, and I charge by the word."
+PU_NOTE_1,Per my last note.
+PU_NOTE_2,Smile. Not like that.
+PU_NOTE_3,Noticed you looking at the clock. Noticed.
+PU_NOTE_4,There's no 'I' in team. There is in quota.
+PU_NOTE_5,Kevin is not 'working from here'.
+PU_NOTE_6,Your aura is showing. Put it away.
+PU_NOTE_7,FYI: FYI is not a reason.
+PU_NOTE_8,Reminder: breaks are a state of mind.
+PU_NOTE_9,This note is a gift. Please do not return it.
+PU_NOTE_10,Looks like you're busy! (not a question)
+PU_NOTE_11,Who needs sleep when you have a quota?
+PU_NOTE_12,Please stop looking at this note.
+PU_NOTE_13,I see you reading this. Back to work.
+PU_NOTE_14,Great job!* (*conditions apply)
+PU_NOTE_15,"Not sure if you're aware, but I am."
+PU_NOTE_16,Kindly stop breathing so loudly.
+PU_NOTE_17,Passive-aggressive notes are a form of love. -G
+PU_NOTE_18,Please do not feed the Grinder with your feelings.
+PU_NOTE_19,"Don't forget: the chute has feelings, too."
+PU_NOTE_20,Your coffee is not authorised.
+PU_NOTE_21,Circling back on your attitude.
+PU_NOTE_22,Have you tried not being like that?
+PU_NOTE_23,"Moving forward, please move forward."
+PU_NOTE_24,"Out of sight, out of mind. Back in sight."
+PU_NOTE_25,As discussed (I discussed. You listened.)
+PU_NOTE_26,No one ever asked if you were okay. We asked if you were on time.
+PU_NOTE_27,Do not be a Kevin. (He has asked me to say that you may be.)
+PU_NOTE_28,I'm not mad. This is just my face with a pen.
+PU_NOTE_29,Reminder to be better. Thank you.
+PU_NOTE_30,"Love, HR. (Not love.)"
+G_CHAOS_survey_1,"A quick survey! It will take no time at all, because time is also a survey."
+G_CHAOS_survey_2,We value your feedback. We value it so much we'll collect it right now.
+G_CHAOS_tos_1,Our terms have changed. They changed while you were reading this sentence.
+G_CHAOS_tos_2,Please accept our new terms. By pressing F you agree to F.
+G_CHAOS_fake_end_1,Gather round! I have exciting news. It is time to go home.
+G_CHAOS_fake_end_2,"Shift's over, everybody. It's fine. You can stop. Really."
+G_CHAOS_reply_all_1,Someone replied all. I need you to be calm about the next four hundred emails.
+G_CHAOS_reply_all_2,Your inbox has been enhanced. Please find 'unsubscribe' and press it. It's in there somewhere.
+G_CHAOS_mannequin_1,"It's Mannequin Monday! When I say freeze, you are furniture."
+G_CHAOS_mannequin_2,Mannequin Monday begins. Please be a mannequin. A good one. The stiff kind.
+G_CHAOS_fire_drill_1,"Fire drill! Everybody to the assembly point, please. Everybody. Yes you. Especially you."
+G_CHAOS_fire_drill_2,A fire drill! Go and stand on the dot. There's a dot. It's on the floor. Where dots go.
+G_CHAOS_low_ceiling_1,Facilities has lowered the ceiling. It's for the heating. We don't have heating. It's for the idea of it.
+G_CHAOS_low_ceiling_2,It's Low Ceiling Day. Duck. Not the ducks. You.
+G_CHAOS_bsod_1,Technical difficulties. Please wait while the elf is fixed. Do not unplug the elf.
+G_CHAOS_bsod_2,Your elf has crashed. It's fine. It's a very normal thing for an elf to do.
+PU_DRILL_KEVIN_SAYS_1,Kevin is on the dot. Kevin has always been on the dot. You'll need to wait your turn.
+PU_DRILL_KEVIN_SAYS_2,"Oh, Kevin got there first. Fine. Fine. Please stand to the side and think about being second."
+PU_DRILL_KEVIN_SAYS_3,Kevin is accounted for. You are waiting. This is the system working.
+PU_DRILL_MISSED_1,You were not accounted for. In a real fire you'd be a rumour.
+PU_DRILL_MISSED_2,Missing from the drill. I've put you on the list. The list is called 'missing'.
+PU_DRILL_MISSED_3,You didn't make the dot. I'm so disappointed that I wrote it down.
+PU_CHAT_CONSEQUENCE_1,THE WHEEL
+PU_CHAT_CONSEQUENCE_2,consequences have consequences
+PU_CHAT_CONSEQUENCE_3,that wheel is bigger than my debt
+PU_CHAT_CONSEQUENCE_4,spin it again! spin it again!
+PU_CHAT_CONSEQUENCE_5,no refunds on wheels
+PU_CHAT_CONSEQUENCE_6,gretchen invented wheels
+PU_CHAT_CONSEQUENCE_7,kevin has never been on the wheel btw
+PU_CHAT_GACHA_1,gacha is a lifestyle
+PU_CHAT_GACHA_2,one more pull
+PU_CHAT_GACHA_3,its a receipt every time
+PU_CHAT_GACHA_4,i feel the pity from here
+PU_CHAT_GACHA_5,the machine sees you
+PU_CHAT_GACHA_6,"skill issue, luck issue"
+PU_CHAT_WRONG_FONT_1,wrong font LMAO
+PU_CHAT_WRONG_FONT_2,comic sans?? wingdings??
+PU_CHAT_WRONG_FONT_3,fonts have feelings
+PU_CHAT_WRONG_FONT_4,times new regret
+PU_CHAT_SWORE_1,the jar tho
+PU_CHAT_SWORE_2,tip jar for hr
+PU_CHAT_SWORE_3,"aura: -50, vibes: -50"
+PU_CHAT_SWORE_4,throw harder
+PU_CHAT_CRASH_1,elf.exe has stopped
+PU_CHAT_CRASH_2,did you turn it off and on
+PU_CHAT_CRASH_3,blue screen? in this economy
+PU_CHAT_CRASH_4,rip elf
+PU_CHAT_STICKY_1,another note
+PU_CHAT_STICKY_2,gretchen has a pen
+PU_CHAT_STICKY_3,passive aggressive speedrun
+PU_CHAT_STICKY_4,"read the room, read the note"
+PU_CHAT_ROLL_SLAP_1,slap it
+PU_CHAT_ROLL_SLAP_2,the roll is a person
+PU_CHAT_ROLL_SLAP_3,have you tried slapping it
+PU_CHAT_ROLL_SLAP_4,percussive maintenance enjoyers

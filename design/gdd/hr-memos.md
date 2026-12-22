@@ -49,3 +49,7 @@ Depends on: Shift and Quota (timing), Conveyor (ducks). Used by: Inspection, Shi
 - Over 8 shifts each memo appears once.
 - A present shipped 5 s after the memo is judged by the old rules; one shipped 13 s after by the new.
 - For each memo there is a toy that satisfies it and still scores as accepted (automated test).
+
+## Added 2026-12-20
+
+Four more memos: at least 6 pieces of tape, and a fish, a pipe or a banana in every present. The belt supplies the requested part.

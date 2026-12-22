@@ -31,3 +31,8 @@ Depends on: Shift and Quota, HR Memos, Elf-Magic Handling. Shows only; never cha
 - Looking at a finished, unwound toy shows the wind-up prompt.
 - No on-screen text is written directly in code.
 - At 1280 x 720 and 2560 x 1440 nothing overlaps.
+
+## Added 2026-12-20
+
+- On the first Monday a checklist walks through the eight steps from clocking in to the chute. Doing a later step ticks off the earlier ones.
+- Aura, streak, write-ups, chat and windows in the way: see aura.md and chaos.md.

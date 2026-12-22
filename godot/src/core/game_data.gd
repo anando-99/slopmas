@@ -2,6 +2,9 @@ class_name GameData
 extends RefCounted
 ## Everything in data/*.json, loaded once and handed to each system. Design: design/gdd/toy-data.md
 
+## Each feature brings its own data/modules/<name>.json: parts, toys, memos, tuning (under its own key), aura points, chaos events.
+const MODULES := ["moon", "villains", "gifts", "punish", "progress", "modes", "pace", "guns", "santa"]
+
 var tuning: Dictionary
 var parts: Dictionary
 var toys: Dictionary
@@ -15,9 +18,20 @@ static func load_all() -> GameData:
 	d.parts = t.parts
 	d.toys = t.toys
 	d.memos = _read("res://data/memos.json").memos
+	for m: String in MODULES:
+		d._merge(_read("res://data/modules/%s.json" % m))
 	for problem in d.problems():
 		push_error(problem)
 	return d
+
+
+func _merge(m: Dictionary) -> void:
+	parts.merge(m.get("parts", {}))
+	toys.merge(m.get("toys", {}))
+	memos.append_array(m.get("memos", []))
+	tuning.merge(m.get("tuning", {}))
+	tuning.aura.points.merge(m.get("aura", {}))
+	tuning.chaos.events.append_array(m.get("chaos", []))
 
 
 static func _read(path: String) -> Dictionary:

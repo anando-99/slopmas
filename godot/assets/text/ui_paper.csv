@@ -1,0 +1,314 @@
+keys,en
+PP_ad_1_BADGE,99% OFF*
+PP_ad_1_FINE,*Off nothing. Terms: we know where you live.
+PP_ad_1_TICKER,KRAMPUS VPN  **  HIDE FROM SANTA  **  HIDE FROM KEVIN  **  HIDE FROM YOURSELF  **  
+PP_ad_2_TITLE,ELF LOANS 4 U
+PP_ad_2_TEXT,"Need cash before Christmas? Borrow up to 12 magic beans against your future aura. Rate: 400% a week, plus a hat."
+PP_ad_2_BADGE,0% (LOL)
+PP_ad_2_FINE,*The rate is not 0%. The 0 is for decoration.
+PP_ad_2_TICKER,ELF LOANS 4 U  **  NO CREDIT CHECK  **  ONLY A VIBE CHECK  **  YOUR VIBE FAILED  **  
+PP_ad_2_WAIT,Your ad resumes in {n}...
+PP_ad_2_SKIP,F  CLOSE AD (it will be back)
+PP_ad_3_TITLE,SNOWMAN INSURANCE
+PP_ad_3_TEXT,"Snowmen are melting everywhere. Protect yours today. Covers heat, bad takes, and carrots stolen by minors."
+PP_ad_3_BADGE,SAVE 67%
+PP_ad_3_FINE,*You save 67% of nothing. That is a lot of nothing.
+PP_ad_3_TICKER,SNOWMAN INSURANCE  **  MELT PROTECTION  **  CARROT COVER  **  ACT BEFORE JULY  **  
+PP_ad_3_WAIT,This ad is {n} seconds from being rude...
+PP_ad_3_SKIP,F  SKIP (we saw that)
+PP_cookies_1_ACCEPT,ACCEPT ALL (warm)
+PP_cookies_2_TITLE,WE VALUE YOUR CRUMBS
+PP_cookies_2_TEXT,"This site uses cookies. So does this workshop. By continuing to exist you accept 4,096 cookies and one glass of milk."
+PP_cookies_2_1,F  Reject all
+PP_cookies_2_2,F  Reject all? Even the chocolate ones?
+PP_cookies_2_3,"F  Reject, like a coward"
+PP_cookies_2_ACCEPT,ACCEPT (it's milk time)
+PP_cookies_3_TITLE,COOKIE PREFERENCES
+PP_cookies_3_TEXT,"Necessary cookies keep the workshop running. Optional cookies are also necessary. All cookies are optional except the necessary ones, which is all of them."
+PP_cookies_3_1,F  Manage preferences (there are none)
+PP_cookies_3_2,F  Manage them harder
+PP_cookies_3_3,F  Fine. Reject. They will be sad.
+PP_cookies_3_ACCEPT,ACCEPT ALL (necessary)
+PP_update_OS,ELF OS
+PP_update_ETA,Time remaining:
+PP_update_ETA_1,about 3 seconds
+PP_update_ETA_2,about 3 minutes
+PP_update_ETA_3,about 3 days
+PP_update_ETA_4,about 3 winters
+PP_update_ETA_5,until further notice
+PP_update_2_TITLE,ELF OS 12 IS READY
+PP_update_2_TEXT,New in this version: the settings have moved somewhere we won't tell you. Do not turn off the elf. The elf is in the way of the update.
+PP_update_2_FOOT,{n}%     F  nudge it (it does not like being nudged)
+PP_update_3_TITLE,"UPDATE 4 OF 4,000"
+PP_update_3_TEXT,"This update fixes the bug where you worked too fast. A restart is required. After the restart, a restart will be required."
+PP_update_3_FOOT,"{n}%     F  push (gently, then harder, then gently)"
+PP_captcha_1_ASK,Select all squares containing KEVIN
+PP_captcha_2_TITLE,HUMAN CHECK (ELF EDITION)
+PP_captcha_2_ASK,Select all squares containing a PRESENT
+PP_captcha_2_TEXT,Hint: every square is a present. Kevin is the wrapping paper. Please do not unwrap Kevin.
+PP_captcha_2_FOOT,F  select a square     {n} / {of}
+PP_captcha_3_TITLE,ARE YOU A ROBOT? (ARE YOU KEVIN?)
+PP_captcha_3_ASK,Select all squares containing a BANANA
+PP_captcha_3_TEXT,Every square has a banana. Every square also has Kevin. They are the same squares. Select them.
+PP_captcha_3_FOOT,F  select the squares     {n} / {of}
+PP_captcha_VERIFY,VERIFY
+PP_wellness_1_CAPTION,Wellness is mandatory. Please sign here: ______
+PP_wellness_2_TITLE,BE MORE WHALE
+PP_wellness_2_TEXT,Whales hold their breath for ninety minutes and have never been to a meeting. Be more whale.
+PP_wellness_2_IN,in (like a whale)
+PP_wellness_2_OUT,out (like a whale)
+PP_wellness_2_CAPTION,"A whale's heart beats about nine times a minute. Yours, we hope, six."
+PP_wellness_3_TITLE,HANG IN THERE (THE BELT WON'T)
+PP_wellness_3_TEXT,A poster has been placed in front of your face for your wellbeing. Please feel seen. We are seeing.
+PP_wellness_3_IN,breathe in your feelings
+PP_wellness_3_OUT,breathe out Kevin
+PP_wellness_3_CAPTION,Poster 4 of 11. Please collect all 11.
+PP_reply_all_2_TITLE,"INBOX (4,096 UNREAD)"
+PP_reply_all_2_TEXT,Someone replied to all with 'thanks'. Everyone replied to all with 'np'. It is now a lifestyle. F deletes the top one.
+PP_reply_all_2_FOOT,{n} unread     F  delete the top one (two come back)
+PP_reply_all_2_UNSUB,"unsubscribe (REAL, it's me, Kevin)"
+PP_reply_all_3_TITLE,RE: RE: RE: STORM
+PP_reply_all_3_TEXT,Please remove me from this thread. - Everyone. Please remove me from this thread too. - Also everyone.
+PP_reply_all_3_FOOT,{n} in the pile     F  delete one (that was a trap)
+PP_reply_all_3_UNSUB,Click here to stop all of this (this is the one)
+PP_reply_all_FROM_1,From: Kevin
+PP_reply_all_FROM_2,From: Kevin (again)
+PP_reply_all_FROM_3,From: HR (do not reply)
+PP_reply_all_FROM_4,From: Gretchen
+PP_reply_all_FROM_5,From: Everyone
+PP_reply_all_FROM_6,From: The Fish
+PP_reply_all_TO,"To: All elves (4,096)"
+PP_reply_all_UNREAD,UNREAD
+POP_reply_all_SUBJ_11,RE: RE: Quick question (47 questions)
+POP_reply_all_SUBJ_12,FW: Thoughts? (no)
+POP_reply_all_SUBJ_13,Reminder: this is a reminder
+POP_reply_all_SUBJ_14,Who ate the thing from the fridge?? (everyone)
+POP_reply_all_SUBJ_15,Please see attached (nothing is attached)
+POP_reply_all_SUBJ_16,Kevin has left the thread. Kevin has joined the thread.
+POP_reply_all_SUBJ_17,URGENT-ish: re: urgent
+POP_reply_all_SUBJ_18,"Thanks! (Reply-all, sorry, sorry-all)"
+POP_reply_all_SUBJ_19,Meeting moved to the meeting about the meeting
+POP_reply_all_SUBJ_20,Circling back to circle back
+PP_tos_RECEIPT,SLOPMAS TERMS & CONDITIONS CO.
+PP_tos_END,THANK YOU FOR AGREEING
+PP_tos_TOTAL,"TOTAL PAGES 4,096"
+PP_tos_2_TITLE,TERMS OF SERVICE (UPDATED)
+PP_tos_2_TEXT,These terms changed while you were reading them. Scroll to the end to accept. The end has moved.
+PP_tos_2_FOOT,Page {n} of {of}     F  scroll (mash it)
+PP_tos_2_CLAUSE_1,"8.1 'Elf' means any elf, any person near an elf, or the vibe of an elf."
+PP_tos_2_CLAUSE_2,8.2 Presents are the property of the Company. Joy is the property of Santa.
+PP_tos_2_CLAUSE_3,9.3 You waive the right to be surprised by anything in this clause.
+PP_tos_2_CLAUSE_4,"9.9 Kevin may borrow, rename, or become your legal representative."
+PP_tos_2_CLAUSE_5,10.0 The Company is not liable for the Company.
+PP_tos_2_CLAUSE_6,10.4 Disputes shall be settled by rock paper scissors against a wall.
+PP_tos_2_CLAUSE_7,"11.1 Scrolling is consent. Not scrolling is consent. Blinking, see 12."
+PP_tos_3_TITLE,"PRIVACY, TERMS, AND MORE TERMS"
+PP_tos_3_TEXT,"Please read all 4,096 pages carefully. We will know if you didn't. We will know if you did. We will know."
+PP_tos_3_FOOT,Page {n} of {of}     F  scroll (the receipt is hungry)
+PP_tos_3_CLAUSE_1,12.2 You consent to being observed by the Wall. The Wall is called Dave.
+PP_tos_3_CLAUSE_2,12.5 Your data will be kept in a shoebox. The shoebox is on the roof.
+PP_tos_3_CLAUSE_3,"13.1 By accepting you agree not to accept the next update, which you accept."
+PP_tos_3_CLAUSE_4,"13.6 Complaints go in writing, in triplicate, to the Fish."
+PP_tos_3_CLAUSE_5,"14.0 These terms are governed by the laws of Christmas, which are mostly vibes."
+PP_tos_3_CLAUSE_6,14.2 'Sigma' has no legal meaning and we do not know why we kept saying it.
+PP_tos_3_CLAUSE_7,"15.0 You have now read 14 of 4,096 pages. Congratulations on the 14."
+PP_survey_ANSWER,10
+PP_survey_2_TITLE,QUICK SURVEY (14 MINUTES)
+PP_survey_2_TEXT,Your honesty is important to us. Honest answers range from 10 to 10.
+PP_survey_2_Q_1,How satisfied were you with how satisfied you were?
+PP_survey_2_Q_2,Would you recommend this survey to a friend? (You have none.)
+PP_survey_2_Q_3,Please rate Gretchen. Gretchen will read this.
+PP_survey_2_FOOT,Question {n} of {of}     F  answer ten (lower numbers restart the survey)
+PP_survey_3_TITLE,ELF ENGAGEMENT PULSE
+PP_survey_3_TEXT,Your feedback will be shared with no one and used against everyone.
+PP_survey_3_Q_1,"On a scale of 10 to 10, how seen do you feel?"
+PP_survey_3_Q_2,How likely are you to say 10 if we ask again?
+PP_survey_3_Q_3,Thank you. Please rate how much you enjoyed saying thank you.
+PP_survey_3_FOOT,Question {n} of {of}     F  answer ten (we will wait)
+MEMOP_LETTER,SLOPMAS WORKSHOP
+MEMOP_DEPT,HUMAN (ELF) RESOURCES
+MEMOP_MOTTO,Because you are already here
+MEMOP_TITLE,MEMORANDUM
+MEMOP_TO,TO:
+MEMOP_FROM,FROM:
+MEMOP_CC,CC:
+MEMOP_RE,RE:
+MEMOP_NEWRULE,NEW RULE
+MEMOP_NUM,MEMO No. {n}
+MEMOP_PAGE,Page 1 of 1 (continued on page 1)
+MEMOP_TO_1,"ALL ELVES, ALL ELF-ADJACENT PERSONS, AND ONE ELF WHO KNOWS WHAT HE DID"
+MEMOP_TO_2,EVERYONE WITH EARS (POINTED PREFERRED)
+MEMOP_TO_3,ALL STAFF. PLEASE FORWARD TO STAFF.
+MEMOP_TO_4,THE ELF IN FRONT OF THE BELT (YOU) AND THE BELT
+MEMOP_FROM_1,"Gretchen, HR (not Kevin)"
+MEMOP_FROM_2,"Gretchen, HR (the real one)"
+MEMOP_FROM_3,The Office of the Office
+MEMOP_CC_1,Santa (unread)
+MEMOP_CC_2,Kevin (for fun)
+MEMOP_CC_3,Legal (they are in the walls)
+MEMOP_CC_4,The Fish (read receipt: yes)
+MEMOP_STAMP_1,NOTED
+MEMOP_STAMP_2,URGENT-ISH
+MEMOP_STAMP_3,BINDING (EMOTIONALLY)
+MEMOP_STAMP_4,FINAL (NOT FINAL)
+MEMOP_STAMP_5,PER MY LAST MEMO
+MEMOP_SIGN_1,Sign and return. Kevin signed twice.
+MEMOP_SIGN_2,Acknowledged: __________ (Kevin already did)
+MEMOP_SIGN_3,Initial here: K.K.K.
+MEMOP_SIGN_4,Please sign to confirm you did not read this.
+PP_ad_1_HEY,Hey buddy!
+PP_ad_2_HEY,Psst. Loans.
+PP_ad_3_HEY,Brr! Get covered!
+REVW_HEAD,SLOPMAS WORKSHOP  /  HUMAN (ELF) RESOURCES
+REVW_FORM,"FORM 27-B/6 (rev. 14, in crayon)"
+REVW_EMP_1,EMPLOYEE: YOU (DESPITE EVERYTHING)
+REVW_EMP_2,EMPLOYEE: THE ONE WITH THE HAT
+REVW_EMP_3,"EMPLOYEE: ELF No. 4,096 (BELT 3)"
+REVW_DAY,DAY: {day}
+REVW_PAGE,Page 1 of 1 (see also: you)
+REVW_COAL,Lumps of coal thrown
+REVW_COAL_DROP,Lumps dropped (on foot)
+REVW_QUOTA_MET,QUOTA MET
+REVW_QUOTA_MISS,QUOTA MISSED
+REVW_AURA,AURA TODAY
+REVW_RANK_NEXT,{n} more aura for: {rank}
+REVW_RANK_TOP,Rank: {rank}. There is no next. Go outside.
+REVW_RANK_UP,RANK UP: {rank}
+REVW_RANK_DOWN,RANK DOWN: {rank}. We are sorry. We are not sorry.
+REVW_RECORD,NEW RECORD: {what} ({n})
+REVW_REC_accepted,most presents in one shift
+REVW_REC_rejected,most presents rejected
+REVW_REC_glue,most glue incidents
+REVW_REC_wasted,most parts fed to the Grinder
+REVW_REC_dropped,most toys dropped
+REVW_REC_stolen,most things robbed by Kevin
+REVW_REC_falls,most times you ate the floor
+REVW_REC_banana,most times defeated by a banana
+REVW_REC_bitten,most times bitten by your own work
+REVW_REC_moon,most trips to the moon
+REVW_REC_ignored,most windows ignored
+REVW_REC_aura,highest aura in a day
+REVW_REC_shame,lowest aura in a day
+REVW_PHOTO_TAG_1,EXHIBIT A
+REVW_PHOTO_TAG_2,EXHIBIT B (see Exhibit A)
+REVW_PHOTO_TAG_3,EXHIBIT C: YOU
+REVW_NEXT_1,Click  accept your fate
+REVW_NEXT_2,Click  sign here (pen is fine)
+REVW_NEXT_3,"Click  begin again, but worse"
+REVW_SKIP,Click  skip
+REVW_SIGN,- G.
+REVW_HOVER_1,considering a higher grade...
+REVW_HOVER_2,checking whether you earned it...
+REVW_HOVER_3,pre-approved. (it was not.)
+REVW_DENIED_1,No.
+REVW_DENIED_2,Denied.
+REVW_DENIED_3,Nice try.
+REVW_DENIED_4,Not today.
+REVW_TOP_DENIED,S+ was requested. S+ does not exist. Nice try.
+REVW_MINE_1,Coal is just toys that gave up.
+REVW_MINE_2,You smell like a promotion. Not the good kind.
+REVW_MINE_3,Write-ups cleared. Dignity: not included.
+REVW_MINE_HEAD,SLOPMAS WORKSHOP  /  SUB-BASEMENT 4  /  COAL
+NOTE_accepted_low_1,Quota is a number. You met a different number.
+NOTE_accepted_low_2,Please see me. Not now. Never. Just please see me.
+NOTE_accepted_low_3,The number is not a suggestion. Neither is this note.
+NOTE_accepted_low_4,Santa asked who you were. I said 'staff'.
+NOTE_accepted_ok_1,Adequate. Do not let it go to your head. It is a small head.
+NOTE_accepted_ok_2,Quota met. Quota noted. Quota will increase.
+NOTE_accepted_ok_3,Wow. Okay. I will tell no one.
+NOTE_accepted_ok_4,This is what we call 'a start'.
+NOTE_accepted_zero_1,Zero. A perfect circle. I admire the commitment.
+NOTE_accepted_zero_2,Did the presents unionize? Please say yes.
+NOTE_accepted_zero_3,I have updated your title to 'Decorative'.
+NOTE_book_zero_1,'By the book' means THE book. Not A book. Not that one.
+NOTE_book_zero_2,Zero by the book. The book is very sad.
+NOTE_book_some_1,Fully by the book? Suspicious. Who is feeding you rules?
+NOTE_book_some_2,"By the book! Reading is back, folks."
+NOTE_rejected_1,Every reject is a letter to a child. They can read now.
+NOTE_rejected_2,The reject chute is not a hobby.
+NOTE_rejected_3,Please reject fewer. The chute has feelings. It has a pager.
+NOTE_rejected_4,"One for the Fish, one for Kevin, the rest for the pile."
+NOTE_glue_1,Glue is not a personality. Glue is a liquid.
+NOTE_glue_2,Facilities says the glue is 'unaccounted for'. So is your dignity.
+NOTE_glue_3,You cannot glue your way out of a meeting.
+NOTE_glue_4,Is the glue okay? Are YOU okay? Is the glue paying you?
+NOTE_wasted_1,The Grinder sends its regards. And a small invoice.
+NOTE_wasted_2,That is a lot of parts. Were they unhappy? They looked fine.
+NOTE_wasted_3,Parts are people too. Smaller. Wooden.
+NOTE_wasted_4,We are renaming the Grinder after you. Or after hunger.
+NOTE_dropped_1,Gravity: 1. You: 0. Gravity wants a rematch.
+NOTE_dropped_2,The floor is not a conveyor belt.
+NOTE_dropped_3,Toys bounce. Dignity does not.
+NOTE_dropped_4,Butterfingers is a candy bar. It is also your nickname now.
+NOTE_stolen_1,Kevin sends thanks. He also sends an invoice for the thanks.
+NOTE_stolen_2,Robbed by the Employee of the Month. Again. Respect.
+NOTE_stolen_3,He carried it away with such confidence. We promoted him.
+NOTE_stolen_4,Tip: guard the toy. Tip 2: be faster than Kevin. Tip 3: no.
+NOTE_falls_1,Is the floor comfortable? Be honest.
+NOTE_falls_2,Banana: 1. You: 0. The banana filed a report. It was better.
+NOTE_falls_3,"That is not a fall, it is a pattern. Please walk on the ground."
+NOTE_falls_4,Next time try the other way: feet first.
+NOTE_aura_up_1,+aura?! Who gave you aura?? Put it back.
+NOTE_aura_up_2,Positive aura. I have asked HR to look into it. I am HR.
+NOTE_aura_down_1,Negative aura. A rare gift. It is not a gift.
+NOTE_aura_down_2,You owe the vibe money. The vibe is calling.
+NOTE_clean_1,Nothing went wrong. I don't trust it.
+NOTE_clean_2,A clean sheet. We shall find something. We always do.
+NOTE_none_1,You did nothing. I wrote it down. It took a while.
+PHOTO_banana_1,"Exhibit A: you, in your natural habitat, the floor."
+PHOTO_banana_2,The moment of impact. The banana remains employed.
+PHOTO_banana_3,Elf vs. fruit. Fruit wins on points.
+PHOTO_banana_4,"'I saw it coming' - you, seconds after not seeing it."
+PHOTO_bite_1,A present bit you. Not in the handbook. It is now.
+PHOTO_bite_2,"Your own work, turning on you. We call this 'feedback'."
+PHOTO_bite_3,Toys have teeth now. HR has no policy. Please hold still.
+PHOTO_bite_4,"Yes, it is smiling. No, that is not a good thing."
+PHOTO_moon_1,"You, going to the moon. Nobody filed the paperwork."
+PHOTO_moon_2,One small step for elf. One giant leap for reimbursement forms.
+PHOTO_moon_3,Wish you were here. (You were. Awkward.)
+PHOTO_moon_4,Moon: reviewed. One star. Too far. No snacks.
+PHOTO_reject_1,The face you make when you reject somebody's Christmas. Hold it.
+PHOTO_reject_2,"You, rejecting a child's present, caught in the act."
+PHOTO_reject_3,Rejection: the one thing you did on purpose.
+PHOTO_crash_1,Blue Screen of Elf. The elf is fine. The screen is the issue.
+PHOTO_crash_2,"Technical difficulties, captured. Technical difficulties, laughing."
+PHOTO_bonk_1,Ceiling: 1. Head: 0. The ceiling was low. So was the head.
+PHOTO_bonk_2,Taller than the ceiling. Briefly. Now flat.
+PHOTO_kevin_1,"Kevin, mid-heist. Employee of the Month, mid-month."
+PHOTO_kevin_2,That was your present. That is Kevin's present now.
+PHOTO_kevin_3,Kevin carried your work off like a trophy.
+PHOTO_drop_1,Toy meets floor. Floor accepts toy.
+PHOTO_drop_2,Butterfingers: now a job title.
+PHOTO_none_1,No bad moment was photographed. We suspect the camera was bribed.
+PHOTO_none_2,No incidents. The camera is concerned.
+PHOTO_none_3,Employee shown here doing nothing wrong. Unsettling.
+TEASE_LABEL,TOMORROW
+TEASE_TOY_bear,TOMORROW: bears. Some assembly. Some therapy.
+TEASE_TOY_vacuum,TOMORROW: a robot vacuum. It has opinions about the floor. And you.
+TEASE_TOY_rocket,TOMORROW: a rocket. Indoors.
+TEASE_TOY_monkey,TOMORROW: a monkey with cymbals. Bring earplugs. And a lawyer.
+TEASE_TOY_goose,TOMORROW: a goose. HR cannot be held responsible for the goose.
+TEASE_TOY_drone,TOMORROW: a drone. Also indoors. We have a theme.
+TEASE_TOY_nutcracker,TOMORROW: a nutcracker. It cracks. Do not ask what.
+TEASE_EVT_update,TOMORROW: a mandatory update. It starts at 9:00. It ends in spring.
+TEASE_EVT_ducks,TOMORROW: ducks. You will know. You will hear.
+TEASE_EVT_lunch,TOMORROW: lunch. Optional. By which we mean unavoidable.
+TEASE_EVT_tos,"TOMORROW: new Terms of Service. 4,096 pages. Scroll with your whole heart."
+TEASE_EVT_fake_end,TOMORROW: a surprise ending. It will not be the ending.
+TEASE_EVT_captcha,"TOMORROW: a captcha. Prepare to be an elf, or whatever is lower."
+TEASE_EVT_reply_all,TOMORROW: a reply-all storm. Do not open the thing. You will open the thing.
+TEASE_EVT_mannequin,TOMORROW: a mannequin joins the team. It does not move. (It moves.)
+TEASE_EVT_fire_drill,TOMORROW: a fire drill. Please walk. Not run. Not 'zoom'.
+TEASE_EVT_gravity,"TOMORROW: gravity, on loan. Terms apply."
+TEASE_EVT_blackout,TOMORROW: the lights are having a meeting. We are not invited.
+TEASE_EVT_turbo,TOMORROW: the belt takes a creatine. Briefly.
+TEASE_EVT_low_ceiling,TOMORROW: a lower ceiling. Duck. Or become shorter.
+TEASE_EVT_bsod,TOMORROW: a Blue Screen of Elf. Save often. (You cannot. You are an elf.)
+TEASE_EVT_disco,"TOMORROW: a disco. Mandatory. Rhythm not required, only presence."
+TEASE_EVT_survey,TOMORROW: a survey. The answers are 10. All of them.
+TEASE_VILLAINS_1,TOMORROW: a visitor from the Naughty List. They are punctual.
+TEASE_VILLAINS_2,TOMORROW: {n} visitors from the Naughty List. They RSVP'd 'maybe'. They are coming.
+TEASE_MINE,TOMORROW: the Coal Mine. Bring your own hope. The hope is rationed.
+TEASE_BACK,TOMORROW: back upstairs. Coal dust included. Free.
+TEASE_END,TOMORROW: Christmas. Allegedly.
+TEASE_SAME,"TOMORROW: the same, but with more tomorrow."

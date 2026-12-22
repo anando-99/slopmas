@@ -1,0 +1,380 @@
+keys,en
+MOD_modes,ok
+TW_GOOSE_TITLE,Goose Monday
+TW_GOOSE_TEXT,Every toy is a goose.
+TW_GOOSE_SAY,Today is Goose Monday. Every toy is a goose. The geese were not consulted either.
+TW_TRAIN_TITLE,Train Tuesday
+TW_TRAIN_TEXT,Every toy is a train.
+TW_TRAIN_SAY,It is Train Tuesday. Please be enthusiastic about trains. Enthusiasm is tracked.
+TW_BEAR_TITLE,Bear Hug Wednesday
+TW_BEAR_TEXT,Every toy is a bear.
+TW_BEAR_SAY,Bear Hug Wednesday. Every toy is a bear. They are not emotional support. Officially.
+TW_ROCKET_TITLE,Rocket Science Thursday
+TW_ROCKET_TEXT,Every toy is a rocket.
+TW_ROCKET_SAY,Rocket Science Thursday. You do not need a degree. You need fins.
+TW_JACK_TITLE,Surprise Friday
+TW_JACK_TEXT,Every toy is a jack-in-the-box.
+TW_JACK_SAY,Surprise Friday. Every toy is a jack-in-the-box. Please act surprised. It is in the contract.
+TW_GRAVITY_TITLE,Gravity Is On Leave
+TW_GRAVITY_TEXT,Everything floats. Mostly your problems.
+TW_GRAVITY_SAY,Gravity has taken personal leave. HR respects its boundaries. Please catch things yourself.
+TW_HEAVY_TITLE,Gravity Works Doubles
+TW_HEAVY_TEXT,Everything is heavier than it looks.
+TW_HEAVY_SAY,"Gravity is working double shifts and it shows. Everything is heavy. Lift with your knees, if you have any."
+TW_DARK_TITLE,Lights Out Policy
+TW_DARK_TEXT,HR saved on electricity. You save the toys.
+TW_DARK_SAY,The lights are out to save the planet. The planet has not said thank you.
+TW_DISCO_TITLE,Mandatory Disco
+TW_DISCO_TEXT,The ball is spinning. The vibe is not optional.
+TW_DISCO_SAY,Mandatory Disco. The vibe is not optional. The vibe is also not measured. Yet.
+TW_TUNNEL_TITLE,Tunnel Vision
+TW_TUNNEL_TEXT,You see less. HR sees everything.
+TW_TUNNEL_SAY,Tunnel Vision Day. HR has narrowed your focus. It is called alignment.
+TW_TURBO_TITLE,Belt On Espresso
+TW_TURBO_TEXT,The belt never calms down.
+TW_TURBO_SAY,The belt has had espresso. It would like to move forward in life. Quickly.
+TW_SLOWBELT_TITLE,Belt Wellness Day
+TW_SLOWBELT_TEXT,The belt takes it slow. So should you.
+TW_SLOWBELT_SAY,"Belt Wellness Day. The belt is taking it slow. HR encourages you to find your own pace. Not slower, though."
+TW_BUFFET_TITLE,Parts Buffet
+TW_BUFFET_TEXT,Twice the parts. Half the sense.
+TW_BUFFET_SAY,Parts Buffet. Twice the parts. Please take what you need and then also the rest.
+TW_SUGAR_TITLE,Sugar Rush
+TW_SUGAR_TEXT,You walk too fast. Corners are suggestions.
+TW_SUGAR_SAY,The cocoa vats have been lost track of. You are fast now. Please do not run into the toys.
+TW_STICKY_TITLE,Sticky Floor
+TW_STICKY_TEXT,The floor was mopped with glue.
+TW_STICKY_SAY,The floor has been mopped with glue. Walking is now a privilege.
+TW_NOODLE_TITLE,Noodle Arms
+TW_NOODLE_TEXT,You can only reach half as far.
+TW_NOODLE_SAY,Noodle Arms Initiative. Your reach has been right-sized. Please do not reach for the stars.
+TW_UPSIDE_TITLE,Upside-Down Brain
+TW_UPSIDE_TEXT,Up is down. Down is a feeling.
+TW_UPSIDE_SAY,Upside-Down Brain Day. Up is down. Down is the new up. Please adjust.
+TW_TWIN_TITLE,Kevin Has an Identical Twin
+TW_TWIN_TEXT,Do not ask which one is Kevin.
+TW_TWIN_SAY,Kevin has an identical twin. We do not know which one is Kevin. Neither does Kevin.
+TW_KEVIN_FAST_TITLE,Kevin Took a Course
+TW_KEVIN_FAST_TEXT,Kevin finished a leadership course.
+TW_KEVIN_FAST_SAY,Kevin has completed a leadership course. He is very motivated. Please protect your toys.
+TW_DUCKS_TITLE,Duck Season
+TW_DUCKS_TEXT,HR books a duck every few seconds.
+TW_DUCKS_SAY,Duck Season. HR schedules a flock every so often. This is called wildlife engagement.
+TW_BANANAS_TITLE,Banana Republic
+TW_BANANAS_TEXT,Bananas appear. Slips follow.
+TW_BANANAS_SAY,Banana Republic Day. The bananas are free. The slips are also free.
+TW_REVERSE_TITLE,Ship It In Reverse
+TW_REVERSE_TEXT,Every present must ship upside down.
+TW_REVERSE_SAY,Today all presents ship in reverse. Upside down. It is a delivery innovation. Nobody asked for it.
+TW_ALIVE_TITLE,Only the Living Ship
+TW_ALIVE_TEXT,Every present must be wound up and alive.
+TW_ALIVE_SAY,Presents must show signs of life. HR says this is also true of staff.
+TW_TAPE_TITLE,Tape Austerity
+TW_TAPE_TEXT,"One strip of tape, maximum. Budget cuts."
+TW_TAPE_SAY,Tape Austerity Day. Maximum one strip per present. The budget has feelings.
+TW_WHEELS_TITLE,Wheel Budget
+TW_WHEELS_TEXT,"Three wheels, maximum. Per toy."
+TW_WHEELS_SAY,Wheel Budget Day. Maximum three wheels per toy. Wheels are expensive and morale is not.
+TW_SLOPPY_TITLE,Approachable Toys
+TW_SLOPPY_TEXT,Toys must look a bit sloppy. Perfect is scary.
+TW_SLOPPY_SAY,Approachable Toys Day. Perfect toys are intimidating. Please be slightly worse.
+TW_PERFECT_TITLE,Perfectionist Friday
+TW_PERFECT_TEXT,Anything under 60 is rejected. Perfect means 95.
+TW_PERFECT_SAY,Perfectionist Friday. High standards. HR calls this 'a growth opportunity' for you.
+TW_SILENT_TITLE,Silent Shift
+TW_SILENT_TEXT,Every noise costs aura.
+TW_SILENT_SAY,Silent Shift. Every noise costs aura. Whispering is free. Screaming has a fee.
+TW_WRAPPED_TITLE,Already Wrapped
+TW_WRAPPED_TEXT,Every part comes wrapped. Lift it to unwrap it.
+TW_WRAPPED_SAY,Everything is wrapped already. Please unwrap it. The surprise is the job.
+OR_TRAIN_NOWHEELS_FROM,Mrs. Pemberton
+OR_TRAIN_NOWHEELS_ASK,A train with no wheels. She will understand.
+OR_TRAIN_NOWHEELS_THANKS,"Dear Elf, it came. It does not roll, exactly as I hoped. The cat has moved in. The cat pays rent in glances. Warmly, Mrs. P."
+OR_TRAIN_THREEWHEELS_FROM,Gary from Accounts
+OR_TRAIN_THREEWHEELS_ASK,A train with three wheels. Do not ask which one is the fourth.
+OR_TRAIN_THREEWHEELS_THANKS,"Elf. Received. It limps with dignity. I have named it Audit. It has already found an error in my breakfast. Regards, Gary."
+OR_TRAIN_NOCHIMNEY_FROM,A Concerned Uncle
+OR_TRAIN_NOCHIMNEY_ASK,A train that does not smoke. For the kids. And my lungs.
+OR_TRAIN_NOCHIMNEY_THANKS,Thank you. The train is healthy and sad. I told it about my back and it understood. Uncle R.
+OR_TRAIN_NOCAB_FROM,Madame Zora
+OR_TRAIN_NOCAB_ASK,A train with nobody in charge. The cab must be missing. I have seen it.
+OR_TRAIN_NOCAB_THANKS,"The train arrived and drove itself into a wall. Exactly as the cards said. Eternally yours, Zora."
+OR_TRAIN_ALIVE_FROM,"Little Tobias, age 41"
+OR_TRAIN_ALIVE_ASK,A running train. Wound up. Alive. Do not be modest about it.
+OR_TRAIN_ALIVE_THANKS,It ran straight into my mum's shin. Best present of my life. She is still talking about it. T.
+OR_JACK_NOLID_FROM,Sir Reginald Crumb
+OR_JACK_NOLID_ASK,A jack-in-the-box with no lid. He is shy. He wants to come out slowly.
+OR_JACK_NOLID_THANKS,"Marvellous. Jack peeks. I peek back. We have an understanding now, and no lid. Sir R. Crumb"
+OR_JACK_NOHEAD_FROM,The Duke of Elsewhere
+OR_JACK_NOHEAD_ASK,A box with a spring and no clown. The surprise is that there is no surprise.
+OR_JACK_NOHEAD_THANKS,Splendid. I opened it for an hour. Nothing came out. Best day of my reign. The Duke
+OR_JACK_NOSPRING_FROM,Brenda (Legal)
+OR_JACK_NOSPRING_ASK,A jack-in-the-box with no spring. Liability reasons. Do not elaborate.
+OR_JACK_NOSPRING_THANKS,The clown stays seated. My insurer wept with joy. Please never contact me again. Brenda
+OR_JACK_CROOKED_FROM,A Man Named Steve
+OR_JACK_CROOKED_ASK,A crooked jack-in-the-box. At least 20 degrees. It matches my house.
+OR_JACK_CROOKED_THANKS,Level with my house at last. The neighbours stopped looking at both. Steve
+OR_BEAR_HEADLESS_FROM,Professor Plum-Ashby
+OR_BEAR_HEADLESS_ASK,A headless bear. For a poem. I will not say which poem.
+OR_BEAR_HEADLESS_THANKS,The bear and I have workshopped the silence. The poem is now eleven lines shorter. Prof. P-A.
+OR_BEAR_TWOPAWS_FROM,Aunt Marguerite
+OR_BEAR_TWOPAWS_ASK,"A bear with exactly two paws. One for hugging, one for judging."
+OR_BEAR_TWOPAWS_THANKS,He judges beautifully. He hugs once and then reconsiders. Aunt M. (do not visit)
+OR_BEAR_PAWLESS_FROM,Someone's Nan
+OR_BEAR_PAWLESS_ASK,"A bear with no paws. For hugging, not grabbing."
+OR_BEAR_PAWLESS_THANKS,He hugs by leaning. I have never felt safer or more leaned on. Nan
+OR_BEAR_GLUED_FROM,The Landlord
+OR_BEAR_GLUED_ASK,A bear with glue on it. At least once. Do not ask where.
+OR_BEAR_GLUED_THANKS,The bear now holds the lease shut. Tenants love him. I do not recommend this. The Landlord
+OR_ROCKET_NOFINS_FROM,"Nigel, Competitor"
+OR_ROCKET_NOFINS_ASK,A rocket with no fins. We are testing a theory. The theory is Gravity.
+OR_ROCKET_NOFINS_THANKS,"The theory held. It went down. Thank you for your service. Nigel, a competitor, still"
+OR_ROCKET_NONOSE_FROM,Dr. Halvorsen (retired)
+OR_ROCKET_NONOSE_ASK,A rocket with no nose. It is for a dentist. Do not elaborate.
+OR_ROCKET_NONOSE_THANKS,Flat-topped and proud. It fits in my coat pocket and is a conversation piece. Dr. H.
+OR_ROCKET_ONEFIN_FROM,A Very Calm Child
+OR_ROCKET_ONEFIN_ASK,A rocket with one fin. It is a leader. It is also tired.
+OR_ROCKET_ONEFIN_THANKS,Mum says it will spin. It spins. I am calm. I am watching it spin. Calmly.
+OR_ROCKET_ALIVE_FROM,The Ghost of Marketing
+OR_ROCKET_ALIVE_ASK,A rocket that is already running when it arrives. Synergy.
+OR_ROCKET_ALIVE_THANKS,It left the building on arrival. We did not synergise. We just watched. Marketing (Ghost)
+OR_GOOSE_WINGLESS_FROM,Mr. Oduya
+OR_GOOSE_WINGLESS_ASK,A goose that has accepted its fate. No wings. It knows.
+OR_GOOSE_WINGLESS_THANKS,It sits. It stares. It has not bitten me. I trust it more than my manager. Oduya
+OR_GOOSE_NECKLESS_FROM,Mrs. Tilbury-Novak
+OR_GOOSE_NECKLESS_ASK,A goose with no neck. Finally some peace and quiet.
+OR_GOOSE_NECKLESS_THANKS,"The silence is incredible. It just sits, a calm round object. I wept. T-N"
+OR_GOOSE_ONEWING_FROM,A Local Farmer
+OR_GOOSE_ONEWING_ASK,A goose with one wing. Like me. Do not say anything.
+OR_GOOSE_ONEWING_THANKS,We sat together. Neither of us said anything. It was exactly right. Farmer
+OR_GOOSE_ALIVE_FROM,Camille from Wellness
+OR_GOOSE_ALIVE_ASK,"A goose, wound up, wrapped, furious. For a team-building exercise."
+OR_GOOSE_ALIVE_THANKS,The team bonded under the table. We are closer. Four of us are on leave. Camille
+OR_ANY_CROOKED_FROM,An Architect
+OR_ANY_CROOKED_ASK,"Any toy at all, as crooked as you can manage. At least 20 degrees. It is for a client."
+OR_ANY_CROOKED_THANKS,The client loved the lean. He said it was 'honest'. He has been honest ever since. Arch.
+OR_ANY_GLUED_FROM,The Pope of Pasta
+OR_ANY_GLUED_ASK,Any toy with at least three blobs of glue on it. I know what I want.
+OR_ANY_GLUED_THANKS,It is the stickiest present I have ever received. I am still holding it. Cannot stop. Help. PoP
+OR_ANY_ALIVE_FROM,Mrs. Kowalczyk
+OR_ANY_ALIVE_ASK,Anything that is alive when it arrives. I want it to greet me.
+OR_ANY_ALIVE_THANKS,It greeted me. Loudly. Then it greeted the carpet. Then the cat. Mrs. K.
+OR_ANY_TAPE_SIX_FROM,A Nervous Stranger
+OR_ANY_TAPE_SIX_ASK,Anything with at least six strips of tape on it. I do not trust the post.
+OR_ANY_TAPE_SIX_THANKS,It took forty minutes to open. I feel safe. I am keeping the tape. N.S.
+OR_ANY_TAPE_ONE_FROM,The Minimalist
+OR_ANY_TAPE_ONE_ASK,Anything wrapped with exactly one strip of tape. One. No more. I will know.
+OR_ANY_TAPE_ONE_THANKS,Beautiful restraint. One strip. I framed the tape. The toy is in the bin. The Minimalist
+OR_ANY_CASUAL_FROM,Kevin's Cousin
+OR_ANY_CASUAL_ASK,Anything barely wrapped. Under 40 percent paper. It is a casual gift.
+OR_ANY_CASUAL_THANKS,Casual and cool. I opened it with one finger. Kevin's cousin (no relation)
+OR_ANY_UPSIDE_FROM,The Landlord's Dog
+OR_ANY_UPSIDE_ASK,Anything delivered upside down. The dog likes it like this.
+OR_ANY_UPSIDE_THANKS,The dog sat on it correctly. The dog's human thanks you. Woof (translated)
+OR_TRAIN_CROOKED_FROM,Lord Fennimore
+OR_TRAIN_CROOKED_ASK,A crooked train. At least 20 degrees. The tracks are the same.
+OR_TRAIN_CROOKED_THANKS,Perfectly derailed. We cried and ate soup. Lord F.
+OR_BEAR_ALIVE_FROM,Old Mrs. Baptiste
+OR_BEAR_ALIVE_ASK,A bear that is alive and dancing when it arrives. I am old and I deserve it.
+OR_BEAR_ALIVE_THANKS,We danced. I fell over. He did not help. Best Tuesday ever. Mrs. B.
+OR_JACK_ALIVE_FROM,The Intern From Upstairs
+OR_JACK_ALIVE_ASK,A jack-in-the-box that goes off the moment it is opened. Wound up. I am sorry.
+OR_JACK_ALIVE_THANKS,I screamed. They heard it on floor nine. I got a promotion. I do not know why. The Intern
+TH_TINSEL_NAME,The Great Tinsel Audit
+TH_TINSEL_INTRO,Week {week}: The Great Tinsel Audit. HR is counting every strand. Shiny things are now a liability.
+TH_TINSEL_SIGN,TINSEL AUDIT IN PROGRESS
+TH_SNOW_NAME,"Snow Day, Unfortunately"
+TH_SNOW_INTRO,"Week {week}: Snow Day, Unfortunately. The workshop is open. The snow is also open. Please wipe your boots on the toys."
+TH_SNOW_SIGN,SNOW DAY (WORK DAY)
+TH_REINDEER_NAME,Reindeer Wellness Week
+TH_REINDEER_INTRO,Week {week}: Reindeer Wellness Week. The reindeer are on leave. You are the reindeer now. Please be well on the belt.
+TH_REINDEER_SIGN,REINDEER WELLNESS WEEK
+TH_SWEATER_NAME,Ugly Sweater Compliance
+TH_SWEATER_INTRO,Week {week}: Ugly Sweater Compliance. Your sweater is not ugly enough. HR will tell you how to fix that.
+TH_SWEATER_SIGN,SWEATERS ARE MANDATORY
+TH_CANDY_NAME,Candy Cane Lockdown
+TH_CANDY_INTRO,Week {week}: Candy Cane Lockdown. Nothing leaves the building. Sugar enters it. Please stay hydrated with syrup.
+TH_CANDY_SIGN,CANDY CANE LOCKDOWN
+TH_FAIR_NAME,Mandatory Fun Fair
+TH_FAIR_INTRO,Week {week}: Mandatory Fun Fair. Fun is scheduled. Attendance is tracked. Laughter is audited.
+TH_FAIR_SIGN,"MANDATORY FUN, 9 TO 5"
+TH_SUMMIT_NAME,Year-End Synergy Summit
+TH_SUMMIT_INTRO,Week {week}: Year-End Synergy Summit. We will leverage the holiday spirit going forward. Please nod in the correct places.
+TH_SUMMIT_SIGN,SYNERGY SUMMIT: DO NOT LOOK DIRECTLY
+TH_COCOA_NAME,Cocoa Shortage Awareness Week
+TH_COCOA_INTRO,Week {week}: Cocoa Shortage Awareness Week. We are aware of the shortage. We have raised the awareness. The cocoa remains short.
+TH_COCOA_SIGN,COCOA SHORTAGE: AWARE
+EP_GOOSE,Outlived by a goose.
+EP_KEVIN,Outsmarted by Kevin. Kevin is fine.
+EP_BANANA,Slipped on a banana. In a toy workshop. Naturally.
+EP_GRINDER,Fed the Grinder generously. It sends its regards.
+EP_REJECT,"Rejected by Quality, then by Gretchen."
+EP_GLUE,Got stuck at work. Literally.
+EP_DROP,Dropped the toy. Then the standards.
+EP_BUTTON,Pressed the red button. Twice. For science.
+EP_QUACK,Quacked under pressure.
+EP_COCOA,Died of cocoa. Worth it.
+EP_FISH,Listened to the fish for too long.
+EP_SIGMA,Went full sigma and forgot to stop.
+EP_CLEAN,Never rejected. Never thanked. Perfect attendance.
+EP_NOSHIP,Clocked in. Looked around. Left.
+EP_SHORT,Was here. Briefly.
+EP_LONG,Went the distance. HR is confused.
+EP_FALL_1,Worked unpaid overtime. HR is moved. HR did not pay.
+EP_FALL_2,Retired to a better inbox.
+EP_FALL_3,Became a cautionary slide in a safety briefing.
+EP_FALL_4,Clocked out the hard way.
+EP_FALL_5,Overtime was never a suggestion.
+EP_FALL_6,Left the building. The building noticed.
+EP_FALL_7,Died doing what HR asked: nothing in particular.
+OT_TITLE,OVERTIME
+OT_SMALL,Endless. Unpaid. Yours.
+OT_LOCKED,LOCKED
+OT_LOCKED_SMALL,Finish one shift. HR must see you cope first.
+OT_BEST,Best: {n}
+OT_NO_BEST,No best yet. Be the old you.
+OT_CARD_DAY,OVERTIME
+OT_COUNT,SHIPPED
+OT_ABSURD,New absurdity: {title}
+OT_ABSURD_TAG,Absurdity {n}: {title}
+OT_ABSURD_NONE,Absurdities: none. Yet.
+OT_GHOST_AHEAD,{n} s ahead of the old you
+OT_GHOST_BEHIND,{n} s behind the old you
+OT_GHOST_EVEN,Dead even with the old you
+OT_GHOST_NONE,No old you yet. Make one.
+OT_GHOST_BEST,Old you: {n}
+OT_TIMES_UP,CLOCKED OUT
+OT_PLUS,+{n} s
+OT_RES_HEAD,OVERTIME REPORT
+OT_RES_SCORE,Aura earned
+OT_RES_TIME,Survived
+OT_RES_TOYS,Presents
+OT_RES_PERFECT,Perfect
+OT_RES_ABSURD,Absurdities
+OT_RES_TABLE,Personal best table
+OT_RES_NEW_BEST,NEW BEST
+OT_RES_AGAIN,AGAIN
+OT_RES_TITLE,Title screen
+OT_RES_EPITAPH,Here lies your shift:
+OT_RES_MEDAL_NONE,No medal. HR keeps the paperwork anyway.
+OT_RES_MEDAL_NEXT,Next medal at {n}.
+OT_RES_EMPTY,empty
+MEDAL_BRONZE,Intern of the Hour
+MEDAL_SILVER,Employee of the Minute
+MEDAL_GOLD,Employee of the Month (Kevin Second)
+MEDAL_PLATINUM,Eternal Employee
+MEDAL_STAMP_BRONZE,BRONZE
+MEDAL_STAMP_SILVER,SILVER
+MEDAL_STAMP_GOLD,GOLD
+MEDAL_STAMP_PLATINUM,PLATINUM
+OT_ABSURD_SAY_1,HR has added one more absurdity. Please absorb it.
+OT_ABSURD_SAY_2,A new initiative begins now. Nobody voted.
+OT_ABSURD_SAY_3,"Another minute, another absurdity. This is called momentum."
+OT_ABSURD_SAY_4,Please welcome today's new absurdity. It has been here all along.
+OT_ABSURD_SAY_5,"Overtime innovation: more of everything, sooner."
+DY_TITLE,SHIFT OF THE DAY
+DY_SMALL,"Same for everyone, today only."
+DY_DONE,Done today.
+DY_LOCKED_SMALL,Finish one shift. HR must see you cope first.
+DY_HEAD,TODAY'S SHIFT
+DY_NUMBER,Shift #{n}
+DY_GOAL,Goal
+DY_GOAL_SHIP,Ship {n} presents.
+DY_GOAL_PERFECT,Ship {n} perfect presents.
+DY_GOAL_CLEAN,Ship {n} presents. Zero rejections.
+DY_GOAL_AURA,Earn {n} aura.
+DY_PROGRESS,{a} / {b}
+DY_PROGRESS_AURA,{a} / {b} aura
+DY_CLOCK_IN,CLOCK IN
+DY_BACK,Back to the desk
+DY_CAL,Past shifts
+DY_CAL_TODAY,today
+DY_CAL_PICK,Pick a day. Missing one costs nothing.
+DY_SECONDS,{n} s on the clock
+DY_RES_HEAD,SHIFT OF THE DAY
+DY_RES_STAMP_MET,STAMPED
+DY_RES_STAMP_MISS,CLOCKED OUT
+DY_RES_AGAIN,Try again
+DY_RES_COPY,Copy summary
+DY_RES_COPIED,Copied. Nothing personal in it.
+DY_RES_TITLE,Title screen
+DY_RES_CAL,Calendar
+DY_RES_SHIPPED,Presents
+DY_RES_PERFECT,Perfect
+DY_RES_REJECTED,Rejected
+DY_RES_AURA,Aura
+DY_RES_TIME,Time left
+DY_SHARE_TITLE,SLOPMAS Shift #{n}
+DY_SHARE_MET,Goal met
+DY_SHARE_MISS,Goal missed
+DY_SHARE_TIME,{m}:{s} left
+DY_START_SAY,"Today's shift. One twist, one goal, same for everyone. Do not compare notes."
+DY_GOAL_SAY_SHIP,Ship {n} presents.
+DY_GOAL_SAY_PERFECT,Ship {n} perfect presents.
+DY_GOAL_SAY_CLEAN,Ship {n} presents without a single rejection.
+DY_GOAL_SAY_AURA,Earn {n} aura.
+DY_DONE_SAY,Goal complete. HR is not impressed. HR is also not disappointed. HR is a wall.
+DY_QUOTA,GOAL
+WD_0,Sunday
+WD_1,Monday
+WD_2,Tuesday
+WD_3,Wednesday
+WD_4,Thursday
+WD_5,Friday
+WD_6,Saturday
+MO_1,Jan
+MO_2,Feb
+MO_3,Mar
+MO_4,Apr
+MO_5,May
+MO_6,Jun
+MO_7,Jul
+MO_8,Aug
+MO_9,Sep
+MO_10,Oct
+MO_11,Nov
+MO_12,Dec
+DY_RES_LINE_MET_1,Goal met. HR has stamped it before reading it.
+DY_RES_LINE_MET_2,Stamped. Do not frame it.
+DY_RES_LINE_MET_3,The goal is met. The goalposts have been moved for tomorrow.
+DY_RES_LINE_MET_4,Done. Gretchen nodded. It might have been a twitch.
+DY_RES_LINE_MISS_1,Not quite. HR counts this as 'engagement'.
+DY_RES_LINE_MISS_2,Missed. Missing a day costs nothing. Missing a goal costs a sigh.
+DY_RES_LINE_MISS_3,Close. HR defines close as 'not at all'.
+DY_RES_LINE_MISS_4,Clocked out without the goal. It will keep. It is paper.
+CL_TAG,Clause: {title}
+CL_INTRO_1,Today's contract clause: {title}. {text}
+CL_INTRO_2,"Clause four point two, sub-b: {title}. {text}"
+CL_INTRO_3,"Please note today's addendum, {title}. {text}"
+CL_INTRO_4,The contract was amended while you slept. {title}. {text}
+CL_INTRO_5,"New clause, signed on your behalf: {title}. {text}"
+OR_SLIP_HEAD,CUSTOMER ORDER
+OR_SLIP_FROM,From: {from}
+OR_SLIP_REWARD,Big reward. Thank-you letter included.
+OR_LETTER_HEAD,A LETTER FOR YOU
+OR_LETTER_PS,HR has read it first.
+OR_ARRIVES_1,A customer has requested something specific. It is on your wall. She says you will understand.
+OR_ARRIVES_2,Special order. Exactly one odd present. HR will not be taking questions.
+OR_ARRIVES_3,A customer wrote in. The request is odd. HR calls this 'a premium client'.
+OR_ARRIVES_4,Order slip on the wall. The customer is very sure. The customer is not available for comment.
+OR_DONE_1,Order fulfilled. The customer has been informed. The customer will write a letter.
+OR_DONE_2,Exact odd present delivered. The customer will cry. Possibly with joy.
+OR_DONE_3,That is the one. HR has never been prouder of an irregular result.
+REASON_ORDER_1,Exactly what the customer ordered. Nobody knows why.
+REASON_ORDER_2,It matches the order slip. The inspector gave up arguing.
+REASON_ORDER_3,"Wrong by every rule, right by the order slip."
+REASON_ORDER_4,Special order. Reasons classified.
+OR_MISSED_1,The order slip expired. The customer understands. Customers usually do.
+OR_MISSED_2,The special order is withdrawn. No penalty. HR says 'it happens'.
+MD_NEW,NEW
+OT_GHOST_BEYOND,Past the old you. Uncharted overtime.
+DY_CARD_DAY,TODAY
+OT_PAUSE_GOAL,Survive. Each present buys time. Nothing else does.
+OT_START_SAY_1,Overtime. You have ninety seconds. Every present buys you more. Nothing else does.
+OT_START_SAY_2,"Overtime begins. Nobody asked you to stay. Nobody asked you to leave, either."
+OT_START_SAY_3,Voluntary overtime. Your enthusiasm has been noted and not repaid.
+OT_START_SAY_4,The clock is ninety seconds. Presents add time. HR adds absurdity. This is a fair deal.
+OT_TIMES_SAY_1,Overtime is over. Thank you for your unpaid contribution.
+OT_TIMES_SAY_2,You have been clocked out. The workshop will manage. It will not manage well.
+OT_TIMES_SAY_3,Time. Please surrender your hat. It was never yours.
+OT_TIMES_SAY_4,The clock has stopped. The report is ready. It is mostly about you.

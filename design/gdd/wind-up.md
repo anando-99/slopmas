@@ -45,3 +45,18 @@ Depends on: Toy Assembly. Used by: Wrap and Ship (breath holding, hopping presen
 - The same train wound 3 times from the same spot ends within 15% of the same distance.
 - A straight train veers under 5 degrees; one with a single wheel 25 degrees off veers over 10.
 - A jack with a straight head jumps up (sideways drift under 0.3 m); with a 25 degree head it drifts more.
+
+## Added 2026-12-20: bear, rocket, goose
+
+- **Bear** (dance, 6 s): bounces on the spot every 0.45 s. Drifts the way its head leans; each missing paw makes it spin faster.
+- **Rocket** (fly): ticks like the jack, then one second of thrust along its nose. Each missing fin adds tumble. No nose: fizzle.
+- **Goose** (chase, 8 s): hops at you and bites, which makes you drop what you hold. Each missing wing pulls it off course; without a neck it runs in circles.
+
+## Added 2026-12-20: monkey, drone, nutcracker, vacuum
+
+All numbers in `tuning.gifts.toys`.
+
+- **Cymbal monkey** (clap, 7 s): every 0.9 s it claps (the cymbals move apart 0.4 s before: the tell). Everything within 1.7 m is pushed away, you included (5.5 m/s, `clap_hit`, -80 aura), and every second clap wakes the other finished toys on the bench. Each missing cymbal weakens it (no cymbals: 40 %); a crooked head turns the push sideways; a glued head claps 1.4 x as hard. No arms: fizzle.
+- **Drone** (hover, 9 s): wanders at 2 m height. For its last 3.6 s it picks the worst place and says so (`LOW BATTERY. HEADING FOR ...`): the Grinder (45 %), your head (35 %), the chute (20 %; a battery down the chute is a rejected shipment). Over it, the battery drops out for real (a loose part, and the socket is open again: put it back). Each missing leg adds wobble, a crooked dome drifts, a glued dome flies lower. No battery: fizzle. Lifting it stops the dash.
+- **Nutcracker** (march, 8 s): marches at the nearer of you and Kevin, and bites when within 0.95 m. You: shoved and made to drop what you hold (-150). Kevin: it lunges at him fast enough to bonk him. No walnut: bites 1.6 x as hard. No head: marches in circles. Missing arms bend its path; a crooked head aims sideways.
+- **Robot vacuum** (vacuum, 9 s): drives about, steering at loose parts within 2.8 m and swallowing them (up to 9). When it stops it burps them out in a heap. No bin: it only shoves things. No brush: it drives in circles. No lidar: it turns late. Swallowed parts are lost if it is ground first.

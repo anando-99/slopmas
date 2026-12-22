@@ -43,3 +43,7 @@ Depends on: Shift and Quota, Inspection. Presentation: Funny Sound (voice), Come
 
 - Each grade is reachable and shown for the right ratio (automated test on the limits).
 - A player can skip the typing with one click and start the next shift with a second.
+
+## Added 2026-12-20
+
+Two more numbers: things lost to Kevin, and times you ate the floor. A missed quota prints the write-up in red.

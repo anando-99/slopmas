@@ -7,20 +7,31 @@ extends Node3D
 var held: Part:
 	get:
 		return held if is_instance_valid(held) else null
+	set(v):
+		held = v
+		if v == null:
+			_pass_through(null, null)
+			_ghost(null)
 var target: Node3D:                ## lit right now: a Part or a Machine
 	get:
 		return target if is_instance_valid(target) else null
 var paper_point := -1              ## or a bit of paper
 var camera: Camera3D
+var shoot: Callable                ## set by Guns: holding a gun, a click fires it
 var assembly: Assembly
 var wrapping: Wrapping
 var wind_up: WindUp
+var shift: Shift                   ## set by Main so Review swallows no workshop input
 
 var _data: GameData
 var _events: Events
 var _t: Dictionary
 var _rel := Basis()                ## held object's angle relative to the view
 var _dist := 1.2
+var _strain := 0.0                 ## seconds the held thing has been too far behind
+var _home: Part = null             ## the toy the held part is passing through, see _pass_through
+var _passing: Part = null
+var _ghosting: Part = null         ## the held part that passes through the bench while it is being pulled into its place, see _ghost
 var _outline: ShaderMaterial
 var _dot: MeshInstance3D
 
@@ -60,6 +71,9 @@ func setup(data: GameData, ev: Events, cam: Camera3D, asm: Assembly, wrap: Wrapp
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
+	var elf := camera.get_parent().get_parent() as Elf
+	if (elf != null and (elf.is_down() or elf.frozen)) or (shift != null and shift.state == Shift.State.REVIEW):
+		return
 	if event is InputEventMouseMotion and held != null and Input.is_action_pressed(&"turn"):
 		_rel = Basis(Vector3.UP, event.relative.x * 0.006) * Basis(Vector3.RIGHT, event.relative.y * 0.006) * _rel
 	elif event.is_action_pressed(&"use"):
@@ -82,6 +96,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func use() -> void:
 	if held != null:
+		if shoot.is_valid() and shoot.call(held):
+			return
 		let_go()
 	elif wrapping.holding():
 		wrapping.let_go()
@@ -137,6 +153,8 @@ func prompts() -> Array[String]:
 	if wrapping.holding():
 		return ["PROMPT_PAPER_HELD"]
 	if held != null:
+		if _data.parts[held.id].get("gun", false):
+			return ["PROMPT_SHOOT"]
 		var out: Array[String] = ["PROMPT_HELD"]
 		if not held.is_present():
 			out.append("PROMPT_GLUE")
@@ -174,7 +192,7 @@ func _look() -> void:
 	if held == null and not wrapping.holding():
 		now = _direct_hit()
 		if now == null:
-			paper_point = wrapping.nearest_point(camera.global_position, -camera.global_basis.z, _t.aim_cone, _t.reach)
+			paper_point = wrapping.nearest_point(camera.global_position, -camera.global_basis.z, float(_t.aim_cone) * 2.0, _t.reach)      # paper is big; be generous
 			if paper_point < 0:
 				now = _near_miss()
 	if now != target:
@@ -225,13 +243,69 @@ func _light(n: Variant, on: bool) -> void:
 
 # ---------------------------------------------------------------- floating
 
+## Things you carry rise over the bench and the table by themselves instead of bumping into the side.
+func _over_edges(want: Vector3) -> Vector3:
+	var clear := float(_t.clear_toy) if held.toy != "" else float(_t.clear_part)
+	var elf := camera.get_parent().get_parent() as Elf
+	if held.toy != "" and elf != null and elf.velocity.length() > 1.0:      # carried at chest height, clear of every edge
+		want.y = maxf(want.y, Room.BENCH.y + clear)
+	for top: Array in [[Room.BENCH, Room.BENCH_SIZE], [Room.TABLE, Room.TABLE_SIZE]]:
+		var mid: Vector3 = top[0]
+		var half: Vector2 = (top[1] as Vector2) / 2.0 + Vector2.ONE * 0.45
+		if absf(want.x - mid.x) < half.x and absf(want.z - mid.z) < half.y:
+			want.y = maxf(want.y, mid.y + clear)
+			var here := held.global_position
+			var beside := absf(here.x - mid.x) > half.x - 0.45 or absf(here.z - mid.z) > half.y - 0.45
+			if beside and here.y < mid.y + clear - 0.15:       # up first, then across
+				want.x = here.x
+				want.z = here.z
+	return want
+
+
+## A part on its way to a toy that needs it does not bump into the bench: sockets near the front edge or below the toy's belly would
+## otherwise pin it against the side or the underside, and it would never get there. Put back when it lets go, clicks on or moves away.
+func _ghost(p: Part) -> void:
+	if is_instance_valid(_ghosting) and _ghosting != p:
+		_ghosting.collision_mask |= Part.WORLD
+	_ghosting = p
+	if p != null:
+		p.collision_mask &= ~Part.WORLD
+
+
+## A part goes through the toy that still needs it. Otherwise it sweeps the toy off the bench, or a chimney keeps it out for ever.
+func _pass_through(p: Part, home: Part) -> void:
+	if is_instance_valid(_home) and _home != home and is_instance_valid(_passing):
+		for b: Part in [_home] + _home.wheels:
+			if is_instance_valid(b):
+				_passing.remove_collision_exception_with(b)
+	if home != null and home != _home:
+		for b: Part in [home] + home.wheels:
+			p.add_collision_exception_with(b)
+	_home = home
+	_passing = p
+
+
 func _float(delta: float) -> void:
 	if held.is_queued_for_deletion() or held.hinged_to != null:   # eaten, merged, or just clicked onto an axle
+		_ghost(null)
 		held = null
 		return
 	assembly.touch(held)
-	var offset := camera.global_position - camera.global_basis.z * _dist - held.global_position
-	if offset.length() > _t.drop_distance:
+	var want := camera.global_position - camera.global_basis.z * _dist
+	var pulled := assembly.magnet(held)
+	# the pull only wins while you aim near the socket, so you can always walk off with the part
+	var home := assembly.home_of(held)
+	_ghost(held if home != null else null)
+	if pulled != null and want.distance_to(pulled.global_position) < float(_data.tuning.assembly.assist_distance):
+		want = pulled.global_position
+	else:
+		want = _over_edges(want)
+	_pass_through(held, home)
+	var offset := want - held.global_position
+	# a quick turn of the head is not a reason to drop things; being stuck behind a table is
+	_strain = _strain + delta if offset.length() > float(_t.drop_distance) else 0.0
+	if _strain > float(_t.strain_time):
+		_strain = 0.0
 		_events.tell(&"slipped", held.global_position)
 		_events.say("MSG_SLIPPED")
 		held = null

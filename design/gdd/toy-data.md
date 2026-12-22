@@ -35,3 +35,15 @@ None upstream. Used by: Elf-Magic Handling, Toy Assembly, Conveyor, Inspection (
 
 - Every part named by a socket exists in the part list (automated test).
 - Adding a new fixed part to a toy needs a data change only.
+
+## Added 2026-12-20
+
+- Toys have `day`, the first weekday they appear (0 is Monday). Parts can have `head` (aims the toy), `slippery`, and `land` (the sound it makes when it lands). Any part marked `junk` can arrive on the belt.
+- New junk: banana, metal pipe, rubber chicken, tiny toilet.
+
+## Added 2026-12-20: models, four toys
+
+- Every part has a glb in `assets/models/gifts/<part id>.glb` (made by `tools/models/gifts.py`; built in Godot's axes, front +Z, inside the part's collision size). `PartFactory.looks()` loads it once, caches the meshes and puts them under one node as direct children, each with a toon material of the model's colour (alpha kept). Parts without a glb fall back to the JSON meshes. Socket outlines keep using the JSON body mesh.
+- A model may have a second named mesh with its pivot at a joint (the nutcracker's `jaw`).
+- Each toy part knows its socket (`socket` meta) and collision shape (`part` meta), so `Part.eject(id)` can take it out again and reopen the socket.
+- New toys (day, behaviour): **vacuum** (1, vacuum): body, lidar, bin, 2 brushes. **Monkey** (2, clap): body, head, 2 arms, 2 cymbals. **Drone** (3, hover): hull, dome, 3 legs, battery. **Nutcracker** (4, march): body, head, hat, 2 arms, walnut. Each has `eyes`, a `PART_` name and HR reactions (`GIFTG_*` pools).

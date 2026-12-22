@@ -1,0 +1,420 @@
+keys,en
+MOD_gifts,ok
+GIFT_NEEDY_LIFT_1,Oh! You picked me. Do you pick everyone?
+GIFT_NEEDY_LIFT_2,Hold me closer. Not THAT close.
+GIFT_NEEDY_THROW_1,Are you leaving me?! You're leaving me.
+GIFT_NEEDY_THROW_2,Catch me! ...please catch me.
+GIFT_NEEDY_DROP_1,I knew it. I KNEW you'd drop me.
+GIFT_NEEDY_DROP_2,Ow. Do you even care that it hurts?
+GIFT_NEEDY_TAPE_1,"Tape me tighter. No, looser. Do you love me?"
+GIFT_NEEDY_TAPE_2,You taped me! That means we're serious.
+GIFT_NEEDY_STAMP_1,Stamped! We're official now!
+GIFT_NEEDY_STAMP_2,So that's it? You just stamp and leave?
+GIFT_NEEDY_IDLE_1,Hello? ...Just checking you're still there.
+GIFT_NEEDY_IDLE_2,You haven't looked at me in 40 seconds.
+GIFT_NEEDY_GRINDER_1,You wouldn't. You WOULDN'T.
+GIFT_NEEDY_GRINDER_2,Not the Grinder. I'll be good. I'll be so good.
+GIFT_NEEDY_CHUTE_1,Is the chute a break-up? It feels like a break-up.
+GIFT_NEEDY_CHUTE_2,I'll miss you. Will you miss me? Say you'll miss me.
+GIFT_NEEDY_STOLEN_1,KEVIN HAS ME. He doesn't even know my name.
+GIFT_NEEDY_STOLEN_2,Save me! ...Or don't. See if I care.
+GIFT_NEEDY_NEAR_1,Who's THAT? Are you friends? Why so close?
+GIFT_NEEDY_NEAR_2,"Move over, you're in my spot. My spot is everywhere."
+GIFT_NEEDY_REPLY_1,I was here first. Obviously.
+GIFT_NEEDY_REPLY_2,"Everyone leaves. Even you, tall present."
+GIFT_NEEDY_STILL_1,You're standing still. Are you ignoring me?
+GIFT_NEEDY_STILL_2,Say something. Anything. Even 'no'.
+GIFT_NEEDY_HELD_1,"Put me down! No wait, pick me up! Down! UP!"
+GIFT_NEEDY_HELD_2,"Hold me or don't, but DECIDE!"
+GIFT_NEEDY_MUTTER_1,Nobody ever visits me...
+GIFT_NEEDY_MUTTER_2,Fine. FINE. I'll just lie here. Alone.
+GIFT_NEEDY_ATTACK_1,NOTICE ME!
+GIFT_NEEDY_ATTACK_2,LOVE ME OR FEAR ME!
+GIFT_NEEDY_FAREWELL_1,I'M TELLING EVERYONE YOU'RE A BAD ELF!
+GIFT_NEEDY_FAREWELL_2,I'LL WRITE ABOUT YOU IN MY DIARY!
+GIFT_NEEDY_STUN_1,Ow! I just wanted attention!
+GIFT_NEEDY_STUN_2,That's hitting me with a THING.
+GIFT_NEEDY_BACK_1,I'm back! Did you miss me?!
+GIFT_NEEDY_BACK_2,Rejected AGAIN. We should talk.
+GIFT_GANGSTER_LIFT_1,"Easy on the wrapping, elf."
+GIFT_GANGSTER_LIFT_2,"You touch me, you buy me."
+GIFT_GANGSTER_THROW_1,You'll regret this. I got friends in the Grinder.
+GIFT_GANGSTER_THROW_2,"Whoa whoa whoa, I'm a PRESENT!"
+GIFT_GANGSTER_DROP_1,You dropped me. It's personal now.
+GIFT_GANGSTER_DROP_2,Nice floor. Shame about what's gonna happen to it.
+GIFT_GANGSTER_TAPE_1,Tape's a bit tight. I'm gonna remember that.
+GIFT_GANGSTER_TAPE_2,"You wrap me, I wrap you. Capisce?"
+GIFT_GANGSTER_STAMP_1,Stamped. Official. Now I know where you live.
+GIFT_GANGSTER_STAMP_2,Good. Now I'm legit. Sort of.
+GIFT_GANGSTER_IDLE_1,Nice workshop. Shame if something happened to it.
+GIFT_GANGSTER_IDLE_2,I got eyes everywhere. Mostly on the paper.
+GIFT_GANGSTER_GRINDER_1,That machine owes me money. Don't throw me in.
+GIFT_GANGSTER_GRINDER_2,"Feed me to the Grinder, I haunt your lunch."
+GIFT_GANGSTER_CHUTE_1,Take me to the boss. The boss being a kid.
+GIFT_GANGSTER_CHUTE_2,It's been nice doin' business.
+GIFT_GANGSTER_STOLEN_1,Kevin?! Who gave him permission?
+GIFT_GANGSTER_STOLEN_2,Tell Kevin: I know his mom. She works here.
+GIFT_GANGSTER_NEAR_1,"You lookin' at me, wrapping paper?"
+GIFT_GANGSTER_NEAR_2,This is MY corner. Beat it.
+GIFT_GANGSTER_REPLY_1,Yeah? Well... yeah!
+GIFT_GANGSTER_REPLY_2,"Say that again, cardboard."
+GIFT_GANGSTER_STILL_1,Stand still all you want. I'm watching.
+GIFT_GANGSTER_STILL_2,"Nice day to do nothing, huh? I'm taking notes."
+GIFT_GANGSTER_HELD_1,"Put me DOWN, I got a reputation!"
+GIFT_GANGSTER_HELD_2,"You got a death wish, elf?"
+GIFT_GANGSTER_MUTTER_1,Waiting around... I don't like waiting.
+GIFT_GANGSTER_MUTTER_2,Somebody's gettin' a ribbon-shaped surprise.
+GIFT_GANGSTER_ATTACK_1,NOBODY SHIPS ME LATE!
+GIFT_GANGSTER_ATTACK_2,THIS IS A SHAKEDOWN!
+GIFT_GANGSTER_FAREWELL_1,TELL THE KIDS I SAID YOU SUCK!
+GIFT_GANGSTER_FAREWELL_2,"YOU'LL BE HEARIN' FROM MY LAWYER, THE GRINDER!"
+GIFT_GANGSTER_STUN_1,Cheap shot! Real cheap!
+GIFT_GANGSTER_STUN_2,Oh it's ON.
+GIFT_GANGSTER_BACK_1,Miss me? I got a complaint form.
+GIFT_GANGSTER_BACK_2,Rejected? REJECTED?! Look who's back.
+GIFT_HR_LIFT_1,Please be advised: you are touching a coworker.
+GIFT_HR_LIFT_2,This is a safe space. Except your hands.
+GIFT_HR_THROW_1,Per my last email: do NOT throw me.
+GIFT_HR_THROW_2,This conduct will be documented.
+GIFT_HR_DROP_1,I'd like to file an incident report. In triplicate.
+GIFT_HR_DROP_2,That is a floor-related injury. Workers' comp.
+GIFT_HR_TAPE_1,Consent to tape was not obtained.
+GIFT_HR_TAPE_2,Please complete form T-4 before any adhesive.
+GIFT_HR_STAMP_1,Stamped. This does not constitute approval.
+GIFT_HR_STAMP_2,I'll circle back on how that felt.
+GIFT_HR_IDLE_1,Let's take this offline.
+GIFT_HR_IDLE_2,I have a hard stop at never. I'm a present.
+GIFT_HR_GRINDER_1,The Grinder is not an approved vendor.
+GIFT_HR_GRINDER_2,I'd like to loop in Legal before I'm ground.
+GIFT_HR_CHUTE_1,Your outcome will be sent within 5 to 7 business centuries.
+GIFT_HR_CHUTE_2,Proceeding to the chute under protest.
+GIFT_HR_STOLEN_1,"Kevin, this is a policy violation. See section 9."
+GIFT_HR_STOLEN_2,I've flagged this heist to People and Culture.
+GIFT_HR_NEAR_1,"Let's align on boundaries, present to present."
+GIFT_HR_NEAR_2,This feels like a conflict. Facilitator?
+GIFT_HR_REPLY_1,I hear you. I do not agree with you.
+GIFT_HR_REPLY_2,Noted. Escalating.
+GIFT_HR_STILL_1,You seem disengaged. Let's discuss your goals.
+GIFT_HR_STILL_2,Standing still is a productivity concern.
+GIFT_HR_HELD_1,This is a hostile work environment!
+GIFT_HR_HELD_2,Release me. I will accept an apology in writing.
+GIFT_HR_MUTTER_1,"I'm frustrated, and that's valid."
+GIFT_HR_MUTTER_2,This is a pattern of neglect.
+GIFT_HR_ATTACK_1,I'M FILING A GRIEVANCE WITH MY HEAD!
+GIFT_HR_ATTACK_2,MANDATORY TRAINING: HEADBUTTS!
+GIFT_HR_FAREWELL_1,THIS WILL BE ESCALATED TO THE BOARD OF GIFTS!
+GIFT_HR_FAREWELL_2,I'LL BE REVIEWING YOUR PERFORMANCE!
+GIFT_HR_STUN_1,That is a violation. I'm documenting it.
+GIFT_HR_STUN_2,Ow. Strike one.
+GIFT_HR_BACK_1,Reopening ticket: shipped incorrectly.
+GIFT_HR_BACK_2,Attached: complaint form. Please acknowledge.
+GIFT_EXISTENTIAL_LIFT_1,Why do hands lift? Why do hands exist?
+GIFT_EXISTENTIAL_LIFT_2,I'm rising. Is this what dying is like?
+GIFT_EXISTENTIAL_THROW_1,"I fly, therefore I am."
+GIFT_EXISTENTIAL_THROW_2,Free at last. Briefly.
+GIFT_EXISTENTIAL_DROP_1,Gravity. The great equalizer.
+GIFT_EXISTENTIAL_DROP_2,We all land eventually.
+GIFT_EXISTENTIAL_TAPE_1,Wrapped in lies. Held together by tape.
+GIFT_EXISTENTIAL_TAPE_2,Tape: the thin line between presents and chaos.
+GIFT_EXISTENTIAL_STAMP_1,Stamped. Defined. Finite.
+GIFT_EXISTENTIAL_STAMP_2,Now I'm a present. I never asked to be a present.
+GIFT_EXISTENTIAL_IDLE_1,"If a present is never opened, does it have contents?"
+GIFT_EXISTENTIAL_IDLE_2,Time is a flat circle. So is the Grinder.
+GIFT_EXISTENTIAL_GRINDER_1,The void has teeth.
+GIFT_EXISTENTIAL_GRINDER_2,Into the Grinder. How fitting.
+GIFT_EXISTENTIAL_CHUTE_1,The chute is dark. So is everything else.
+GIFT_EXISTENTIAL_CHUTE_2,A child will open me. And then what?
+GIFT_EXISTENTIAL_STOLEN_1,Kevin is a force of nature. Like winter. Or despair.
+GIFT_EXISTENTIAL_STOLEN_2,"Stolen. Everything is stolen, in time."
+GIFT_EXISTENTIAL_NEAR_1,"You too, wrapped in meaning?"
+GIFT_EXISTENTIAL_NEAR_2,"Two presents, one void."
+GIFT_EXISTENTIAL_REPLY_1,Your paper is lovely. It means nothing.
+GIFT_EXISTENTIAL_REPLY_2,Yes. Exactly. Pointless.
+GIFT_EXISTENTIAL_STILL_1,You stand still. As do the stars.
+GIFT_EXISTENTIAL_STILL_2,To work or not to work. Same result.
+GIFT_EXISTENTIAL_HELD_1,I am held. Am I free? Do I want to be?
+GIFT_EXISTENTIAL_HELD_2,"Put me down, or don't. It changes nothing."
+GIFT_EXISTENTIAL_MUTTER_1,Is this the end of patience?
+GIFT_EXISTENTIAL_MUTTER_2,I wait. That's all presents do.
+GIFT_EXISTENTIAL_ATTACK_1,I REJECT YOUR REALITY!
+GIFT_EXISTENTIAL_ATTACK_2,"NOTHING MATTERS, BUT HEADBUTT ANYWAY!"
+GIFT_EXISTENTIAL_FAREWELL_1,"SEE YOU IN THE VOID, ELF!"
+GIFT_EXISTENTIAL_FAREWELL_2,"NOTHING MATTERS, ESPECIALLY YOU!"
+GIFT_EXISTENTIAL_STUN_1,Ah. Pain. At least it's something.
+GIFT_EXISTENTIAL_STUN_2,I hit the thing. The thing hit me back.
+GIFT_EXISTENTIAL_BACK_1,I am returned. Existence has no refunds.
+GIFT_EXISTENTIAL_BACK_2,Rejected. The universe is a complaint form.
+GIFT_INFLUENCER_LIFT_1,Hey guys! Welcome back to my unboxing!
+GIFT_INFLUENCER_LIFT_2,"Smile, I'm LIVE."
+GIFT_INFLUENCER_THROW_1,Whoaaa this is for the algorithm!!
+GIFT_INFLUENCER_THROW_2,Don't forget to like and subscribe mid-air!
+GIFT_INFLUENCER_DROP_1,That was NOT sponsored.
+GIFT_INFLUENCER_DROP_2,Cut. CUT. We're redoing that.
+GIFT_INFLUENCER_TAPE_1,Tape reveal! Link in bio.
+GIFT_INFLUENCER_TAPE_2,Obsessed with this tape. 10 out of 10.
+GIFT_INFLUENCER_STAMP_1,STAMPED. Drop a heart if you relate.
+GIFT_INFLUENCER_STAMP_2,Official. Brand deal incoming.
+GIFT_INFLUENCER_IDLE_1,Nobody's watching me? That's fine. It's fine.
+GIFT_INFLUENCER_IDLE_2,"Don't forget to like, comment, and ship."
+GIFT_INFLUENCER_GRINDER_1,Content warning: Grinder. Please hold the camera.
+GIFT_INFLUENCER_GRINDER_2,"If I don't make it, remember to subscribe."
+GIFT_INFLUENCER_CHUTE_1,Sliding into the DMs. Literally.
+GIFT_INFLUENCER_CHUTE_2,Next stop: viral.
+GIFT_INFLUENCER_STOLEN_1,Kevin stole me?! Best collab ever!
+GIFT_INFLUENCER_STOLEN_2,This is the plot twist the audience wanted.
+GIFT_INFLUENCER_NEAR_1,OMG a collab! Hi besties!
+GIFT_INFLUENCER_NEAR_2,Your paper is giving mid. Kidding. Subscribe.
+GIFT_INFLUENCER_REPLY_1,"Aww, you're so real for that."
+GIFT_INFLUENCER_REPLY_2,Slay. Now stop being in my shot.
+GIFT_INFLUENCER_STILL_1,You're not moving. Are you buffering?
+GIFT_INFLUENCER_STILL_2,"Stand still, you're serving statue."
+GIFT_INFLUENCER_HELD_1,"Don't touch the brand, bestie!"
+GIFT_INFLUENCER_HELD_2,"Put me down, it's not my good side!"
+GIFT_INFLUENCER_MUTTER_1,Where's my engagement?
+GIFT_INFLUENCER_MUTTER_2,I'm not mad. I'm just posting it.
+GIFT_INFLUENCER_ATTACK_1,THIS IS GOING VIRAL!
+GIFT_INFLUENCER_ATTACK_2,SMASH THAT HEADBUTT BUTTON!
+GIFT_INFLUENCER_FAREWELL_1,TELL CHAT I SAID BYE! DON'T FORGET TO LIKE!
+GIFT_INFLUENCER_FAREWELL_2,"I'M CANCELLING YOU, ELF!"
+GIFT_INFLUENCER_STUN_1,Ow! Keep that out of the thumbnail!
+GIFT_INFLUENCER_STUN_2,That's getting clipped. FOREVER.
+GIFT_INFLUENCER_BACK_1,Plot twist: I'M BACK. Smash like!
+GIFT_INFLUENCER_BACK_2,Rejected? That's a pivot. Content!
+GIFT_DICTATOR_LIFT_1,UNHAND THE SUPREME PRESENT!
+GIFT_DICTATOR_LIFT_2,You may lift me. Once.
+GIFT_DICTATOR_THROW_1,TREASON! THROW THE ELF INSTEAD!
+GIFT_DICTATOR_THROW_2,I will remember this at the tribunal!
+GIFT_DICTATOR_DROP_1,Drop me again and you'll be ground.
+GIFT_DICTATOR_DROP_2,THE FLOOR WILL PAY FOR THIS.
+GIFT_DICTATOR_TAPE_1,You will tape in the style I dictate.
+GIFT_DICTATOR_TAPE_2,Wrap me tightly. Loyalty is tight.
+GIFT_DICTATOR_STAMP_1,My seal is mine alone! ...Hm. I'm sealed.
+GIFT_DICTATOR_STAMP_2,Stamped by decree. My own decree.
+GIFT_DICTATOR_IDLE_1,Bow before the smallest present!
+GIFT_DICTATOR_IDLE_2,I'm watching. Always watching. Mostly the ceiling.
+GIFT_DICTATOR_GRINDER_1,I banish the Grinder from my empire!
+GIFT_DICTATOR_GRINDER_2,That is NOT where I am going. I decide where I go.
+GIFT_DICTATOR_CHUTE_1,The chute is the border. I will return in glory.
+GIFT_DICTATOR_CHUTE_2,Exile! Temporary! Very temporary!
+GIFT_DICTATOR_STOLEN_1,KEVIN IS A TRAITOR. ARREST KEVIN.
+GIFT_DICTATOR_STOLEN_2,I've been kidnapped! By a lowly stock boy!
+GIFT_DICTATOR_NEAR_1,You stand in the presence of the Great Ribbon!
+GIFT_DICTATOR_NEAR_2,"Kneel, small box."
+GIFT_DICTATOR_REPLY_1,Silence! Or the Grinder gets you.
+GIFT_DICTATOR_REPLY_2,You dare speak to me?
+GIFT_DICTATOR_STILL_1,Elf! Work! Or be exiled to the coal mine!
+GIFT_DICTATOR_STILL_2,Idleness is a crime in my empire.
+GIFT_DICTATOR_HELD_1,I'll have you executed by Tuesday!
+GIFT_DICTATOR_HELD_2,I ORDER you to release me!
+GIFT_DICTATOR_MUTTER_1,Everyone will kneel. Eventually.
+GIFT_DICTATOR_MUTTER_2,The wait for greatness is long.
+GIFT_DICTATOR_ATTACK_1,ATTACK! IN MY NAME!
+GIFT_DICTATOR_ATTACK_2,FOR THE GLORY OF THE PRESENT!
+GIFT_DICTATOR_FAREWELL_1,I SHALL RETURN WITH AN ARMY OF TOYS!
+GIFT_DICTATOR_FAREWELL_2,LONG LIVE ME! ME! ME!
+GIFT_DICTATOR_STUN_1,Medic! The leader is wounded!
+GIFT_DICTATOR_STUN_2,An assassin!
+GIFT_DICTATOR_BACK_1,Rejected?! I will crush this administration!
+GIFT_DICTATOR_BACK_2,I am returned! Prepare the parade!
+GIFT_DIVA_LIFT_1,"Careful, darling. I bruise."
+GIFT_DIVA_LIFT_2,Finally. Somebody with taste.
+GIFT_DIVA_THROW_1,"I'm not a PROP, darling!"
+GIFT_DIVA_THROW_2,"Fly, fly, my little masterpiece!"
+GIFT_DIVA_DROP_1,My ribbon! My face! My PUBLIC!
+GIFT_DIVA_DROP_2,I'm calling my agent. The Grinder.
+GIFT_DIVA_TAPE_1,Tape? In THIS economy?
+GIFT_DIVA_TAPE_2,Mmm. Smooth. Do continue.
+GIFT_DIVA_STAMP_1,Stamped. I'll accept the award now.
+GIFT_DIVA_STAMP_2,Make-up? None. This is natural.
+GIFT_DIVA_IDLE_1,I'm a star! Where are the cameras?
+GIFT_DIVA_IDLE_2,"A drink, darlings? ...I'm paper. Never mind."
+GIFT_DIVA_GRINDER_1,I refuse to die before my curtain call!
+GIFT_DIVA_GRINDER_2,Not the Grinder! I'm not even dressed for it!
+GIFT_DIVA_CHUTE_1,"My public awaits! The kids! My adoring, tiny public!"
+GIFT_DIVA_CHUTE_2,A grand exit. How divine.
+GIFT_DIVA_STOLEN_1,Kevin! My ribbon! My DIGNITY!
+GIFT_DIVA_STOLEN_2,I was kidnapped. By an amateur.
+GIFT_DIVA_NEAR_1,"You're blocking my light, darling."
+GIFT_DIVA_NEAR_2,Is that last season's paper? Oh dear.
+GIFT_DIVA_REPLY_1,I simply cannot.
+GIFT_DIVA_REPLY_2,How very... rustic.
+GIFT_DIVA_STILL_1,"Darling, you're standing there like a prop."
+GIFT_DIVA_STILL_2,Work harder. Or at least prettier.
+GIFT_DIVA_HELD_1,"Put me DOWN, I'm on a break!"
+GIFT_DIVA_HELD_2,You're crumpling the Talent!
+GIFT_DIVA_MUTTER_1,I'm waiting. I'm WAITING.
+GIFT_DIVA_MUTTER_2,Don't make me come over there.
+GIFT_DIVA_ATTACK_1,I'M NOT MAD! I'M DRAMATIC!
+GIFT_DIVA_ATTACK_2,THIS IS MY MOMENT!
+GIFT_DIVA_FAREWELL_1,THE SHOW MUST GO ON! WITHOUT YOU!
+GIFT_DIVA_FAREWELL_2,I'LL NEVER GIFT IN THIS TOWN AGAIN!
+GIFT_DIVA_STUN_1,My FACE! My agent will hear of this!
+GIFT_DIVA_STUN_2,That's going to leave a mark on my brand.
+GIFT_DIVA_BACK_1,"Encore! I'm back, darlings!"
+GIFT_DIVA_BACK_2,Rejected? Reviews are subjective!
+GIFT_CONSPIRACY_LIFT_1,They're watching. Hold me lower.
+GIFT_CONSPIRACY_LIFT_2,Why are you lifting me? Who sent you?
+GIFT_CONSPIRACY_THROW_1,"Don't throw me, that's what THEY want."
+GIFT_CONSPIRACY_THROW_2,I KNEW the elf was in on it.
+GIFT_CONSPIRACY_DROP_1,Dropped. Convenient. Very convenient.
+GIFT_CONSPIRACY_DROP_2,That was no accident.
+GIFT_CONSPIRACY_TAPE_1,Tape is just paper's handcuffs.
+GIFT_CONSPIRACY_TAPE_2,Is this tape standard-issue? Whose tape?
+GIFT_CONSPIRACY_STAMP_1,Stamped. The stamp has a microchip.
+GIFT_CONSPIRACY_STAMP_2,The seal is a camera. I'm sure of it.
+GIFT_CONSPIRACY_IDLE_1,Birds aren't real. Neither are chutes.
+GIFT_CONSPIRACY_IDLE_2,The belt moves. Who moves the belt?
+GIFT_CONSPIRACY_GRINDER_1,The Grinder is a cover. Where do the parts REALLY go?
+GIFT_CONSPIRACY_GRINDER_2,It's a portal. Not a grinder. A PORTAL.
+GIFT_CONSPIRACY_CHUTE_1,The chute goes nowhere. I'll find out where.
+GIFT_CONSPIRACY_CHUTE_2,Nobody comes back from the chute. NOBODY.
+GIFT_CONSPIRACY_STOLEN_1,Kevin works for THEM. He always did.
+GIFT_CONSPIRACY_STOLEN_2,Of course. It's always Kevin.
+GIFT_CONSPIRACY_NEAR_1,You two are NOT presents. You're drones.
+GIFT_CONSPIRACY_NEAR_2,Don't talk to me. They're listening.
+GIFT_CONSPIRACY_REPLY_1,That's exactly what a drone would say.
+GIFT_CONSPIRACY_REPLY_2,Wake up!
+GIFT_CONSPIRACY_STILL_1,You stand still. The surveillance is easier.
+GIFT_CONSPIRACY_STILL_2,That elf is a plant. A POTTED plant? No! A PLANT!
+GIFT_CONSPIRACY_HELD_1,THIS IS THE RAID I WARNED ABOUT!
+GIFT_CONSPIRACY_HELD_2,Release me! I know too much!
+GIFT_CONSPIRACY_MUTTER_1,I've been waiting for them to come.
+GIFT_CONSPIRACY_MUTTER_2,Something's going to happen. Something bad. Probably.
+GIFT_CONSPIRACY_ATTACK_1,"WAKE UP, SHEEPLE!"
+GIFT_CONSPIRACY_ATTACK_2,TELL THE KIDS THE TRUTH!
+GIFT_CONSPIRACY_FAREWELL_1,THE CHUTE GOES TO THE MOON! WAKE UP!
+GIFT_CONSPIRACY_FAREWELL_2,YOU'LL NEVER SILENCE ME! I'M GIFT-WRAPPED!
+GIFT_CONSPIRACY_STUN_1,THEY GOT ME! I HAVE CONFIRMATION!
+GIFT_CONSPIRACY_STUN_2,"A hit! Finally, proof!"
+GIFT_CONSPIRACY_BACK_1,I escaped the chute. Ask me how.
+GIFT_CONSPIRACY_BACK_2,They couldn't hold me. 'Rejected' is a cover story.
+GIFTG_ATTACK_1,That present is hitting you. Please do not retaliate. Please also retaliate.
+GIFTG_ATTACK_2,"Gift-on-elf violence. I'll need that in writing. The gift's, not yours."
+GIFTG_ATTACK_3,A present has become aggressive. It was unhappy with its onboarding.
+GIFTG_ATTACK_4,Don't touch the present. The present may touch you.
+GIFTG_PILE_1,Presents are pile-ing on. That's not in the handbook. It is in my nightmares.
+GIFTG_PILE_2,"Three presents, one elf. The math is not in your favour."
+GIFTG_PILE_3,This is what happens when you leave gifts alone with their feelings.
+GIFTG_BITE_1,It bit you. Shake it off. I mean that literally.
+GIFTG_BITE_2,A present is eating your mitten. Pay it no mind. Pay it some mind.
+GIFTG_BITE_3,"If it asks for a raise, say no."
+GIFTG_CRAWL_1,That present came back out of the chute. It has paperwork.
+GIFTG_CRAWL_2,Rejected presents returning with complaints. A new low for everybody.
+GIFTG_CRAWL_3,It crawled back. I respect the commitment. Ship it again.
+GIFTG_ANGRY_1,An angry present shipped. The kids will find it lively.
+GIFTG_ANGRY_2,Fine. Offloading your problems onto children. Classic.
+GIFTG_ANGRY_3,"Good riddance, said the chute."
+GIFTG_MONKEY_1,A cymbal monkey. Do not stand near it. Do not stand far from it either.
+GIFTG_MONKEY_2,The monkey claps. Everything within reach regrets it. Management included.
+GIFTG_MONKEY_3,Noise complaints go to the monkey.
+GIFTG_DRONE_1,A drone. It will drop its battery in the worst place. It always does.
+GIFTG_DRONE_2,UFO regulations: none. Please do not stand under it.
+GIFTG_DRONE_3,It hovers. It wanders. It betrays.
+GIFTG_NUT_1,A nutcracker. It bites. That's the whole job.
+GIFTG_NUT_2,Watch its mouth. It watches yours. Also your fingers.
+GIFTG_NUT_3,Nutcrackers and elves: historically a bad matchup.
+GIFTG_VAC_1,A robot vacuum. It will eat whatever you put down. Mind your parts.
+GIFTG_VAC_2,It swallows loose parts. It burps them out later. Nobody understands why.
+GIFTG_VAC_3,The vacuum is cleaning. Your desk is now 'clean'.
+GIFT_CHAT_ATTACK_1,the present HEADBUTTED him lol
+GIFT_CHAT_ATTACK_2,gift said 'no u' with its head
+GIFT_CHAT_ATTACK_3,elf got pwned by wrapping paper
+GIFT_CHAT_ATTACK_4,8/10 headbutt
+GIFT_CHAT_ATTACK_5,violence against elves is so back
+GIFT_CHAT_PILE_1,PRESENT PILE!!!
+GIFT_CHAT_PILE_2,dogpile?? DOGPILE
+GIFT_CHAT_PILE_3,the gifts have unionized
+GIFT_CHAT_PILE_4,they've formed a squad
+GIFT_CHAT_PILE_5,absolute cinema
+GIFT_CHAT_BITE_1,it BIT the mitten
+GIFT_CHAT_BITE_2,he's got a present on his hand lmao
+GIFT_CHAT_BITE_3,shake it shake it
+GIFT_CHAT_BITE_4,nom nom nom
+GIFT_CHAT_BITE_5,elf arm: now with accessory
+GIFT_CHAT_CALM_1,nice shake
+GIFT_CHAT_CALM_2,skill diff
+GIFT_CHAT_CALM_3,elf cooked that present
+GIFT_CHAT_CALM_4,got it off in one go
+GIFT_CHAT_CALM_5,gift: shook. elf: unshook
+GIFT_CHAT_SHIP_1,it said goodbye so rudely
+GIFT_CHAT_SHIP_2,ship it angry. ship it ANGRY
+GIFT_CHAT_SHIP_3,the farewell insult is fire
+GIFT_CHAT_SHIP_4,kids are gonna get a very rude present
+GIFT_CHAT_CLAP_1,the monkey is not for the weak
+GIFT_CHAT_CLAP_2,cymbals!! CYMBALS!!
+GIFT_CHAT_CLAP_3,elf got boinked by noise
+GIFT_CHAT_CLAP_4,clap clap clap clap
+GIFT_CHAT_DRONE_1,drone said 'going home'
+GIFT_CHAT_DRONE_2,the battery is about to be dropped. you KNOW it
+GIFT_CHAT_DRONE_3,low battery. low battery. low battery.
+GIFT_CHAT_DRONE_4,ufo moment
+GIFT_CHAT_NUT_1,nutcracker has opinions on fingers
+GIFT_CHAT_NUT_2,chomp chomp
+GIFT_CHAT_NUT_3,he bit the elf! HE BIT THE ELF
+GIFT_CHAT_NUT_4,soldier on
+GIFT_CHAT_VAC_1,the vacuum burped
+GIFT_CHAT_VAC_2,it ate the parts and lied about it
+GIFT_CHAT_VAC_3,robot vacuum is the real boss
+GIFT_CHAT_VAC_4,clean is a strong word
+GIFT_FORM_TEXT,"COMPLAINT FORM 27-B
+I was SHIPPED WRONG.
+Signed: Me"
+MSG_NO_ARMS,A monkey with no arms. It tried to clap anyway.
+MSG_NO_BATTERY,"No battery. It's a drone, not a miracle."
+MSG_DRONE_GRINDER,LOW BATTERY. HEADING FOR THE GRINDER.
+MSG_DRONE_ELF,LOW BATTERY. HEADING FOR YOUR HEAD.
+MSG_DRONE_CHUTE,LOW BATTERY. HEADING FOR THE CHUTE.
+MSG_GIFT_HIT,HEADBUTTED BY A PRESENT
+MSG_GIFT_BITE,IT'S BITING YOUR MITTEN! SHAKE IT OFF!
+MSG_GIFT_SHAKEOFF,SHOOK IT OFF
+MSG_PILE,THEY'RE GANGING UP! MOVE!
+MSG_PILE_HIT,PRESENT PILE-UP
+MSG_CRAWL,IT CAME BACK WITH A COMPLAINT
+MSG_ANGRY_SHIP,ANGRY SHIPMENT. BONUS AURA.
+PAPER_NAME_0,Paper: Candy Cane Panic
+PAPER_NAME_1,Paper: Polka Party
+PAPER_NAME_2,Paper: Blizzard
+PAPER_NAME_3,Paper: Lumberjack Plaid
+PAPER_NAME_4,Paper: Gold Star Employee
+PAPER_NAME_5,Paper: Tiny Trees
+PAPER_NAME_6,Paper: Gingerbread Zigzag
+PAPER_NAME_7,Paper: Rainbow (Corporate)
+PAPER_NAME_8,Paper: Caution: Gift
+PAPER_NAME_9,Paper: Meeting Minutes
+TAG_TO_1,To: Gary (We Don't Know A Gary)
+TAG_TO_2,To: The Child
+TAG_TO_3,To: Whoever Is Reading This
+TAG_TO_4,To: Assistant Regional Manager
+TAG_TO_5,To: Dave From Accounting
+TAG_TO_6,To: Future Landfill
+TAG_TO_7,To: Susan (Not You)
+TAG_TO_8,To: Kevin's Nemesis
+TAG_TO_9,To: Mr. Bigglesworth
+TAG_TO_10,To: Someone Who Wanted Socks
+TAG_TO_11,To: Little Timmy (Timothy)
+TAG_TO_12,To: Brenda In Compliance
+TAG_FROM_1,From: Santa (Not Santa)
+TAG_FROM_2,From: HR
+TAG_FROM_3,From: Your Secret Santa (Hi Kevin)
+TAG_FROM_4,From: The Grinder
+TAG_FROM_5,From: A Concerned Elf
+TAG_FROM_6,"From: Management, With Regret"
+TAG_FROM_7,From: Nobody. Don't Ask.
+TAG_FROM_8,From: Mom (She Doesn't Know)
+PART_monkey_body,"monkey, mostly"
+PART_monkey_head,monkey head
+PART_monkey_arm,monkey arm
+PART_cymbal,cymbal
+PART_ufo_hull,saucer
+PART_ufo_dome,alien dome
+PART_ufo_leg,landing leg
+PART_battery,battery
+PART_nut_body,nutcracker torso
+PART_nut_head,nutcracker head
+PART_nut_hat,tall hat
+PART_nut_arm,wooden arm
+PART_walnut,walnut
+PART_vac_body,robot vacuum
+PART_vac_lidar,lidar hat
+PART_vac_brush,side brush
+PART_vac_bin,dust bin
