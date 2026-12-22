@@ -47,6 +47,13 @@ All actions work with Keyboard + Mouse or Gamepad (registered at startup in [`go
 
 ---
 
+## Videos
+
+- [Trailer](https://github.com/anando-99/slopmas/releases/download/v1.0.1/SLOPMAS-trailer.mp4) (1:26)
+- [Gameplay demo](https://github.com/anando-99/slopmas/releases/download/v1.0.1/SLOPMAS-demo.mp4) (1:47): one gift, then the moon
+
+---
+
 ## Download (Windows)
 
 Get `SLOPMAS-windows.zip` from the [latest release](https://github.com/anando-99/slopmas/releases/latest), unzip it and run `SLOPMAS.exe`. The game is not code-signed, so Windows may warn you the first time: choose **More info**, then **Run anyway**. Needs a 64-bit PC with a graphics card that supports Vulkan.
