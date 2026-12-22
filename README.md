@@ -47,6 +47,12 @@ All actions work with Keyboard + Mouse or Gamepad (registered at startup in [`go
 
 ---
 
+## Download (Windows)
+
+Get `SLOPMAS-windows.zip` from the [latest release](https://github.com/anando-99/slopmas/releases/latest), unzip it and run `SLOPMAS.exe`. The game is not code-signed, so Windows may warn you the first time: choose **More info**, then **Run anyway**. Needs a 64-bit PC with a graphics card that supports Vulkan.
+
+---
+
 ## Running from Source
 
 ### Requirements
@@ -93,6 +99,12 @@ Run the unit and integration suite headlessly via gdUnit4 6.2.3:
 
 ```bash
 godot --headless --path godot -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests --ignoreHeadlessMode
+```
+
+Build the Windows download (needs the Godot 4.7.2 export templates):
+
+```bash
+mkdir -p build/windows && godot --headless --path godot --export-release Windows ../build/windows/SLOPMAS.exe
 ```
 
 Quick headless boot smoke check:

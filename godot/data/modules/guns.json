@@ -176,6 +176,7 @@
    "ak47_burst": 3,
    "ak47_gap": 0.08,
    "ak47_cone": 1.5,
+   "first": "ak47",
    "every_min": 10,
    "every_max": 15,
    "steps": [

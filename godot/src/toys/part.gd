@@ -32,7 +32,6 @@ var plan := {}                     ## what a running toy is up to right now: Win
 
 var events: Events
 var _data: GameData
-var _belt_zones := 0
 
 
 func setup(data: GameData, ev: Events, part_id: String) -> void:
@@ -42,26 +41,6 @@ func setup(data: GameData, ev: Events, part_id: String) -> void:
 	kinds = {part_id: 1}
 	toy = data.toy_of_base(part_id)
 	body_entered.connect(_on_hit)
-	sleeping_state_changed.connect(_on_sleeping_changed)
-
-
-func set_on_belt(inside: bool) -> void:
-	if inside:
-		_belt_zones += 1
-		can_sleep = false
-		sleeping = false
-		set_physics_process(true)
-	else:
-		_belt_zones = maxi(0, _belt_zones - 1)
-		can_sleep = (_belt_zones <= 0)
-
-
-func _on_sleeping_changed() -> void:
-	if sleeping:
-		fast = Vector3.ZERO
-		set_physics_process(false)
-	else:
-		set_physics_process(true)
 
 
 ## The toy this belongs to: a spinning wheel answers with its train.

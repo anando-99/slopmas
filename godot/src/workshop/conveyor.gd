@@ -25,6 +25,7 @@ var _belt: StaticBody3D
 var _next := 0.0
 var _last: Array[String] = []
 var _extra := ""                   ## part a memo asked for
+var _first_gun := true             ## the first gun of a shift is always the obvious one
 var _until_gun := 0                ## parts left until the next gun
 var _first_two: Array[String] = ["train", "jack"]
 var _stripes: ShaderMaterial
@@ -79,22 +80,6 @@ func setup(factory: PartFactory, ev: Events, rng: RandomNumberGenerator) -> void
 	mouth.position = Vector3(LENGTH / 2.0 + 0.3, TOP + 0.2, 0)
 	mouth.body_entered.connect(_eat)
 	add_child(mouth)
-	var wake := Area3D.new()
-	wake.collision_layer = 0
-	wake.collision_mask = Part.LAYER
-	var ws := CollisionShape3D.new()
-	var wb := BoxShape3D.new()
-	wb.size = Vector3(LENGTH + 0.5, 1.1, WIDTH + 0.3)
-	ws.shape = wb
-	wake.add_child(ws)
-	wake.position = Vector3(0, TOP + 0.45, 0)
-	wake.body_entered.connect(func(body: Node3D) -> void:
-		if body is Part:
-			(body as Part).set_on_belt(true))
-	wake.body_exited.connect(func(body: Node3D) -> void:
-		if body is Part:
-			(body as Part).set_on_belt(false))
-	add_child(wake)
 
 
 ## `on_day` decides which toys are in the mix. A toy's first day starts with that toy.
@@ -109,6 +94,7 @@ func start(on_day := 0, coal_mine := false) -> void:
 	_last.clear()
 	_extra = ""
 	_until_gun = 0
+	_first_gun = true
 	_first_two = ["jack", "train"]      # fewest parts first
 	for id: String in _factory.data.toys:
 		if day > 0 and int(_factory.data.toys[id].day) == day:
@@ -163,6 +149,9 @@ func next_part() -> String:
 				_until_gun = _roll_gun_gap()
 			_until_gun -= 1
 			if _until_gun <= 0:
+				if _first_gun:
+					_first_gun = false
+					return String(_factory.data.tuning.guns.first)
 				return guns[_rng.randi_range(0, guns.size() - 1)]
 	if bag.is_empty():
 		bag = fill_bag()

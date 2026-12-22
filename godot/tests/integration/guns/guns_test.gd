@@ -112,12 +112,13 @@ func test_guns_spawn_on_the_first_morning_too() -> void:
 	main.conveyor.start(0, false)
 	await ticks(2)
 	var hi := int(main.data.tuning.guns.every_max)
-	var seen := false
+	var first := ""
 	for i in hi:
-		if main.conveyor.next_part() in ["gun", "ak47"]:
-			seen = true
+		var id := main.conveyor.next_part()
+		if id in ["gun", "ak47"]:
+			first = id
 			break
-	assert_bool(seen).is_true()
+	assert_str(first).is_equal("ak47")          # the first one of a shift is always the obvious one
 
 
 func test_guns_appear_every_10_to_15_parts() -> void:
@@ -184,3 +185,13 @@ func test_the_ak47_fires_a_burst_that_counts_as_one_shot() -> void:
 	main.magic.throw_held()
 	await ticks(30)
 	assert_int(guns._tracer_idx).is_equal(used)
+
+
+func test_a_part_falls_when_what_it_lies_on_goes() -> void:
+	var low := main.factory.make("chassis", Vector3(-2.0, 0.4, 2.6))
+	var duck := main.factory.make("duck", Vector3(-2.0, 0.9, 2.6))
+	await ticks(150)                              # long enough to fall asleep
+	var y := duck.global_position.y
+	low.discard()
+	await ticks(60)
+	assert_float(duck.global_position.y).is_less(y - 0.03)

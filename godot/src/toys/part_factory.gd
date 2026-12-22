@@ -38,7 +38,7 @@ func make(part_id: String, at: Vector3) -> Part:
 	p.contact_monitor = true
 	p.max_contacts_reported = 8
 	p.mass = d.mass
-	p.can_sleep = true             # Conveyor's belt-wake Area3D keeps parts on the belt awake
+	p.can_sleep = false            # a sleeping part would not ride the belt, and would hang in the air when what it lies on goes
 	p.physics_material_override = _phys_mat(float(d.get("friction", 0.8)), 0.15)
 	p.add_to_group(&"parts")
 	var cs := CollisionShape3D.new()

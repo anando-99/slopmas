@@ -9,3 +9,4 @@ production/session-state/*
 !production/session-state/.gitkeep
 *.tmp
 reports/
+build/
