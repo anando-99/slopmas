@@ -216,6 +216,19 @@ func _late() -> void:
 	_rig.reduced = _reduced
 
 
+## A white dot that fades out towards its edge.
+func _soft_dot() -> GradientTexture2D:
+	var g := Gradient.new()
+	g.colors = PackedColorArray([Color.WHITE, Color.WHITE, Color(1, 1, 1, 0)])
+	g.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	var t := GradientTexture2D.new()
+	t.gradient = g
+	t.fill = GradientTexture2D.FILL_RADIAL
+	t.fill_from = Vector2(0.5, 0.5)
+	t.fill_to = Vector2(1.0, 0.5)
+	return t
+
+
 ## Soft round puffs or snow: a particle system without textures to import.
 func _particles(at: Vector3, box: Vector3, amount: int, life: float, gravity: Vector3, speed: float, color: Color, size: Vector2) -> CPUParticles3D:
 	var p := CPUParticles3D.new()
@@ -236,6 +249,8 @@ func _particles(at: Vector3, box: Vector3, amount: int, life: float, gravity: Ve
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	m.albedo_color = color
+	m.vertex_color_use_as_albedo = true      # or the fade below does nothing
+	m.albedo_texture = _soft_dot()
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	q.material = m
 	p.mesh = q
@@ -522,7 +537,7 @@ func _smash() -> void:
 	main.room._sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	main.room._sun.directional_shadow_max_distance = 80.0
 	_blow.emitting = true
-	_burst(Vector3(WALL_LOOK.x, 1.7, 4.7), 90, 2.6)
+	_burst(Vector3(WALL_LOOK.x, 1.7, 4.7), 36, 1.1)
 	_audio.play("santa_crash", 4.0)
 	_audio.play("santa_creak", -2.0, 0.6)
 	_jolt(3.0)
