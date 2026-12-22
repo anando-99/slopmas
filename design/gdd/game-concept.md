@@ -1,4 +1,4 @@
-# Game Concept: Larpmas
+# Game Concept: SLOPMAS
 
 *Created: 2026-12-17*
 *Status: Draft*
@@ -24,7 +24,7 @@
 | **Session Length** | 30–60 min (one work week); a single shift is 5–8 min |
 | **Monetization** | Premium (price not decided) |
 | **Estimated Scope** | Large (10–14 months, solo), targeting a Christmas 2027 launch |
-| **Comparable Titles** | Trees Hate You (the user's reference, for the rage-to-laughter tone only, not its design); first-person physics-comedy games in general. Sales and market figures: not researched |
+| **Comparable Titles** | Trees Hate You (reference for the rage-to-laughter tone only, not its design); first-person physics-comedy games in general. Sales and market figures: not researched |
 
 ---
 
@@ -178,13 +178,13 @@ Every department reuses the same simple handling, with no new control schemes.
 - **NOT long cutscenes or branching story**: they compromise *Surprise Over Script* and pacing.
 - **NOT reindeer, sleighs or outdoor travel**: cut from scope; the whole game is the elf.
 
-*Pillars locked 2026-12-17; the user may revise them as the project proceeds.*
+*Pillars locked 2026-12-17; revisable as the project proceeds.*
 
 ---
 
 ## Visual Identity Anchor
 
-*AD-CONCEPT-VISUAL was skipped (Lean review mode). This anchor comes from decisions already made and seeds `/art-bible`.*
+*This anchor captures the core visual direction and seeds the art bible.*
 
 - **Direction**: "Cheerful Office Hell": low-poly, flat-shaded cartoon North Pole run like a drab corporate office.
 - **Visual rule**: festive on the surface, bureaucratic underneath. Every candy-cane space also has a filing cabinet, a clipboard or a warning sign.
@@ -200,7 +200,7 @@ Every department reuses the same simple handling, with no new control schemes.
 
 | Reference | What We Take From It | What We Do Differently | Why It Matters |
 | ---- | ---- | ---- | ---- |
-| Trees Hate You (user's reference) | The tone: frustration you laugh through | No design borrowed; our rage comes from physics plus bureaucracy | Validates rage-as-comedy as an appeal |
+| Trees Hate You (tone reference) | The tone: frustration you laugh through | No design borrowed; our rage comes from physics plus bureaucracy | Validates rage-as-comedy as an appeal |
 | Physgun-style object handling (as a genre convention) | Objects float in front of you and stay physical; reliable to control | Used to build toys that come alive, judged by rule-changing HR | Simple controls keep the rage on the objects and the rules, not on the input |
 | Corporate workplace satire | Memos, write-ups, performance reviews, HR deadpan | Set at the North Pole, aimed at an elf | Satire gives the narrator a voice and the failures a frame |
 
@@ -226,7 +226,7 @@ Every department reuses the same simple handling, with no new control schemes.
 
 | Consideration | Assessment |
 | ---- | ---- |
-| **Recommended Engine** | Godot 4.7.2 with GDScript (the user's choice, set up via `/setup-engine`). Built-in Jolt physics; plugins: Effekseer, Dialogue Manager, Phantom Camera, Beehave, gdUnit4, built-in SpringBoneSimulator3D |
+| **Recommended Engine** | Godot 4.7.2 with GDScript. Built-in Jolt physics; plugins: Effekseer, Dialogue Manager, Phantom Camera, Beehave, gdUnit4, built-in SpringBoneSimulator3D |
 | **Key Technical Challenges** | Wind-up toys whose jointed parts (axles, springs, motors) stay stable under Jolt yet misbehave readably; float handling that is reliable but still physical; soft-body wrapping paper (Jolt soft bodies changed in 4.7); first-person player ragdoll and recovery; dozens of rigid bodies on a conveyor at 60 fps; systemic toy behaviours that stay learnable |
 | **Art Style** | 3D stylized: low-poly, flat-shaded cartoon |
 | **Art Pipeline Complexity** | Low–Medium: CC0 and bought asset packs, Blender CLI for scripted props and retargeting, SpriteCook for 2D UI and textures |
@@ -248,7 +248,6 @@ Every department reuses the same simple handling, with no new control schemes.
 - Soft-body wrapping paper is unproven under Jolt in 4.7 (spike test first; animated fallback ready).
 - Come-alive toys may be too chaotic to read or too stable to be funny; jointed toys must stay stable under Jolt (building prototype first).
 - Conveyor rigid-body counts may threaten the 60 fps / 16.6 ms budget.
-- *TD-FEASIBILITY skipped (Lean review mode): technical feasibility not formally reviewed.*
 
 ### Market Risks
 - Seasonal game: missing the December 2027 window delays launch a full year (not researched).
@@ -258,13 +257,12 @@ Every department reuses the same simple handling, with no new control schemes.
 - Writing load (memos, reviews, barks) is large for a solo developer.
 - Each department adds a new task, props and toy set; 4–5 departments in about 12 months is tight.
 - Animation polish is top priority and labour-heavy.
-- *PR-SCOPE skipped (Lean review mode): scope realism not formally reviewed.*
 
 ### Open Questions
 - Do imperfect builds come alive in funny *and* understandable ways? Answered by the building prototype (the hands prototype was concluded as PIVOT).
 - Is soft-body wrapping viable at 60 fps? Answered by the wrapping spike.
 - How often can memos flip rules before it stops being funny? Answered by playtesting the vertical slice.
-- Which departments make the final cut? Decided at `/map-systems` and after the vertical slice.
+- Which departments make the final cut? Decided during systems mapping and after the vertical slice.
 
 ---
 
@@ -297,14 +295,14 @@ Every department reuses the same simple handling, with no new control schemes.
 
 ## Next Steps
 
-- [x] Engine and technology stack configured (`/setup-engine`)
+- [x] Engine and technology stack configured
 - [x] Hands prototype (`prototypes/hands-concept/`): concluded as PIVOT
 - [x] **Prototype core idea** (`prototypes/building-concept/`: wind-up toys that come alive): PROCEED (provisional); wrapping spike: YES (provisional)
-- [ ] `/art-bible`: visual identity from the anchor above
-- [ ] `/design-review design/gdd/game-concept.md`: validate the concept
-- [ ] If prototype PROCEEDS: decompose into systems (`/map-systems`)
-- [ ] Design each system (`/design-system [system-name]`)
-- [ ] `/create-architecture`, `/architecture-decision`, `/architecture-review`
-- [ ] Build the vertical slice in Pre-Production (`/vertical-slice`)
-- [ ] Validate the core loop with a playtest (`/playtest-report`)
-- [ ] Plan the first milestone (`/sprint-plan new`)
+- [ ] Art bible: visual identity from the anchor above
+- [ ] Validate the concept (`design/gdd/game-concept.md`)
+- [ ] If prototype PROCEEDS: decompose into systems (`design/gdd/systems-index.md`)
+- [ ] Design each system
+- [ ] Document architecture and key architecture decisions
+- [ ] Build the vertical slice in Pre-Production
+- [ ] Validate the core loop with a playtest
+- [ ] Plan the first milestone

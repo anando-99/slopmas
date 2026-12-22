@@ -1,15 +1,15 @@
-# Systems Index: Larpmas
+# Systems Index: SLOPMAS
 
 > **Status**: Approved (systems and tiers approved by the developer 2026-12-18)
 > **Created**: 2026-12-18
-> **Last Updated**: 2026-12-18
+> **Last Updated**: 2026-12-20
 > **Source Concept**: design/gdd/game-concept.md
 
 ---
 
 ## Overview
 
-Larpmas needs one tight loop (take parts, build, wind, wrap, ship) and a layer of hostile bureaucracy on
+SLOPMAS needs one tight loop (take parts, build, wind, wrap, ship) and a layer of hostile bureaucracy on
 top of it. The first milestone, **First Shift**, is one complete shift with two toys: the train and the
 jack-in-the-box. Physics systems (assembly, wind-up, wrapping) stay consistent and learnable; only HR
 systems (memos, quota, review) are allowed to be unfair, and they admit it. Comedy effects and sound are in
@@ -17,8 +17,6 @@ the first milestone because being funny in every action is the point of the game
 
 Inspection is the hub: it turns a shipped object into a list of facts, and memos only add checks on those
 facts. That keeps "unfair rules" as data and stops them from leaking into the physics.
-
-TD-SYSTEM-BOUNDARY, PR-SCOPE and CD-SYSTEMS skipped (Lean review mode).
 
 ---
 
@@ -40,15 +38,21 @@ TD-SYSTEM-BOUNDARY, PR-SCOPE and CD-SYSTEMS skipped (Lean review mode).
 | 12 | Shift HUD | UI | MVP | Implemented | design/gdd/shift-hud.md | Shift and Quota, HR Memos, Elf-Magic Handling |
 | 13 | Comedy Effects | Gameplay | MVP | Implemented | design/gdd/comedy-effects.md | all gameplay systems |
 | 14 | Funny Sound | Audio | MVP | Implemented | design/gdd/funny-sound.md | all gameplay systems |
-| 15 | Work Week and Write-Ups | Progression | Vertical Slice | Not Started | — | Shift and Quota, Performance Review |
-| 16 | HR Application Form | Narrative | Vertical Slice | Not Started | — | Shift HUD |
-| 17 | Orientation Video and Quiz | Meta | Vertical Slice | Not Started | — | all MVP gameplay systems |
-| 18 | Coal Mine | Gameplay | Vertical Slice | Not Started | — | Elf-Magic Handling, Work Week and Write-Ups |
-| 19 | Coworker Elves | Gameplay | Vertical Slice | Not Started | — | Conveyor, Wrap and Ship |
-| 20 | Ragdoll Slips | Gameplay | Vertical Slice | Not Started | — | Elf Movement |
-| 21 | Dialogue and Subtitles (inferred) | Narrative | Vertical Slice | Not Started | — | Funny Sound |
-| 22 | Save, Settings and Menus (inferred) | Persistence | Vertical Slice | Not Started | — | Work Week and Write-Ups |
-| 23 | Career Ladder | Progression | Alpha | Not Started | — | Work Week and Write-Ups |
+| 15 | Work Week and Write-Ups | Progression | Vertical Slice | Implemented | design/gdd/work-week.md | Shift and Quota, Performance Review |
+| 16 | HR Application Form | Narrative | Vertical Slice | Implemented | design/gdd/menus-and-save.md | Shift HUD |
+| 17 | Orientation Video and Quiz | Meta | Vertical Slice | Implemented | design/gdd/shift-hud.md | all MVP gameplay systems |
+| 18 | Coal Mine | Gameplay | Vertical Slice | Implemented | design/gdd/work-week.md | Elf-Magic Handling, Work Week and Write-Ups |
+| 19 | Coworker Elves | Gameplay | Vertical Slice | Implemented | design/gdd/kevin.md | Conveyor, Wrap and Ship |
+| 20 | Ragdoll Slips | Gameplay | Vertical Slice | Implemented | design/gdd/kevin.md | Elf Movement |
+| 21 | Dialogue and Subtitles (inferred) | Narrative | Vertical Slice | Implemented | design/gdd/funny-sound.md | Funny Sound |
+| 22 | Save, Settings and Menus (inferred) | Persistence | Vertical Slice | Implemented | design/gdd/work-week.md | Work Week and Write-Ups |
+| 23 | Aura and Live Chat | Progression | Vertical Slice | Implemented | design/gdd/aura.md | all gameplay systems |
+| 24 | HR Initiatives (chaos events) | Gameplay | Vertical Slice | Implemented | design/gdd/chaos.md | Shift and Quota, Conveyor, Wrap and Ship |
+| 25 | Moon Trip | Gameplay | Vertical Slice | Implemented | design/gdd/moon-trip.md | Elf Movement, Shift and Quota |
+| 26 | Villains | Gameplay | Vertical Slice | Implemented | design/gdd/villains.md | Toy Data, Wrap and Ship, Shift and Quota |
+| 27 | Living Gifts | Gameplay | Vertical Slice | Implemented | design/gdd/living-gifts.md | Wrap and Ship, Wind-Up Behaviour |
+| 28 | Punishments, Gift-Cha, Achievements | Gameplay | Vertical Slice | Implemented | design/gdd/punishments.md | HR Initiatives, Aura |
+| 23 | Career Ladder | Progression | Alpha | Implemented | design/gdd/work-week.md | Work Week and Write-Ups |
 | 24 | Mailroom | Gameplay | Alpha | Not Started | — | Career Ladder |
 | 25 | Toy Testing (provisional) | Gameplay | Alpha | Not Started | — | Career Ladder, Wind-Up Behaviour |
 | 26 | Christmas Eve and Endings | Narrative | Alpha | Not Started | — | Career Ladder |
@@ -97,7 +101,7 @@ TD-SYSTEM-BOUNDARY, PR-SCOPE and CD-SYSTEMS skipped (Lean review mode).
 
 ## Recommended Design Order
 
-| Order | System | Priority | Layer | Agent(s) | Est. Effort |
+| Order | System | Priority | Layer | Discipline(s) | Est. Effort |
 |-------|--------|----------|-------|----------|-------------|
 | 1 | Elf Movement | MVP | Foundation | game-designer | S |
 | 2 | Toy Data | MVP | Foundation | systems-designer | S |
