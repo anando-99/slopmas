@@ -6,7 +6,7 @@
 
 ## Overview
 
-HR has run out of warnings (the guns feature gives up on you and calls `BigSanta.go("shooting" | "shot_hr")`). Santa, who sleeps in the flat above the workshop one night a year, wakes up, comes down through the wall, picks you up, carries you across the North Pole to the Naughty Wing, throws you in a cell and feeds you charcoal until the screen goes dark. Then a Notice of Permanent Termination and one button, RESTART. It is the only way to lose the whole game, and it is meant to be both terrifying and the best joke in it. About 47 seconds; skippable by holding the use action for 1.5 s from the second time it is seen.
+HR has run out of warnings (the guns feature gives up on you and calls `BigSanta.go("shooting" | "shot_hr")`). Santa, who sleeps in the flat above the workshop one night a year, wakes up, comes down through the wall, picks you up, carries you across the North Pole to the Naughty Wing, throws you in a cell and feeds you charcoal until the screen goes dark. Then a Notice of Permanent Termination and one button, RESTART. It is the only way to lose the whole game, and it is meant to be both terrifying and the best joke in it. About 49 seconds; skippable by holding the use action for 1.5 s from the second time it is seen.
 
 ## Player Fantasy
 
@@ -23,7 +23,7 @@ The sequence is a clock-driven state machine (so pausing pauses it, and a test c
 3. **GRAB** (14 to 21.8). He walks to you, the open hand comes up under your view, giant fingers close round the camera (they are fixed to it, so you are always inside them), you are lifted to his face. He says one line.
 4. **CARRY** (21.8 to 28.4). Dragged at his side across the snow, looking back at the workshop (now with a roof) shrinking, then turned round for a giant candy-cane gate. "NO REFUNDS".
 5. **THE CHRISTMAS DUNGEON** (28.4 to 37.4). Stone, candy-cane bars, chains with ornaments, green torches, a toaster-sized barred window with snow, a straw bed shaped like a wreath, skeletons in elf hats in the next cells, a warden elf, a portrait of Gretchen across the corridor labelled *she is watching*. You are carried past the cells, thrown (camera tumbles, thud, straw), the bars slam, the keys jingle away, he says one line.
-6. **CHARCOAL** (37.4 to 46.8). A hatch opens in the door and a giant hand with a very long spoon feeds you five lumps: "Open wide." Each lump: the spoon comes to your face, a crunch, the screen gets dirtier and darker from the edges, the tally on the wall goes up (CHARCOAL: n), a line from Santa or the guard. After the fifth the screen goes black.
+6. **CHARCOAL** (37.4 to 49.2). You are at the hatch in the door; he squats outside it and glares at you through the bars, a long spoon in his fist and a bucket of charcoal at his feet. Five spoonfuls: "Open wide." Each one: he scoops from the bucket, brings the spoon through the hatch to your mouth and tips it, a crunch and crumbs, the empty spoon goes back, the screen gets dirtier and darker from the edges, the tally on the wall goes up (CHARCOAL: n), a line from Santa or the guard. After the fifth the screen goes black.
 7. **NOTICE**. A desk screen (the Menu, screen id `santa_over`): NOTICE OF PERMANENT TERMINATION with the reason, a slip with the numbers of the career that ended (toys shipped, aura, rank, week and day, write-ups, wallet forfeited, charcoal eaten, rounds discharged if `shots` is set), a charcoal-stained coffee ring, a TERMINATED stamp, two sticky notes (Santa and Kevin, or Gretchen if you shot her), and RESTART. RESTART calls `main.start_over()` (career, wallet and tools wiped; seen things and achievements kept), which goes to the title, and then the whole scene is reloaded so the broken building is new. When Main is not the current scene (tests) the building is put back in place instead.
 
 **Skipping**: the flag `seen` is kept in `<save>.santa.json`. Once true, holding the use action for `skip_hold` seconds (a bar and a hint show) jumps to the notice; the first time it cannot be skipped.
@@ -32,9 +32,10 @@ The sequence is a clock-driven state machine (so pausing pauses it, and a test c
 
 ## Formulas
 
-- Total length = 10 + 4 + 7.8 + 6.6 + 9 + 9.4 = 46.8 s (35 to 50 was the brief).
+- Total length = 10 + 4 + 7.8 + 6.6 + 9 + 11.8 = 49.2 s (35 to 50 was the brief).
 - Debris: at most `debris.cap` (120) loose bodies at once: `chunks` (44) wall + ceiling tiles (about 20) + decor groups and bulbs (about 15) + `props` (24), each source stopping at the cap. A piece sleeping for `life` (9 s) shrinks away over 1.2 s; one that falls out of the world goes at once. Wall and ceiling pieces are on collision layer 128: they hit the world, toys and each other, never the player.
 - Voice: a line is `1.6 + 0.04 x characters` seconds (2.5 to 6), spoken as gibberish syllables of the workshop voice at 0.44 to 0.5 times the pitch, one every `0.1 / pitch x 1.3` s.
+- The spoon: a child of his hand. `SPOONFUL` in `big_santa.gd` says where the bowl is at each share of `feed.gap`; the fist goes 1.9 m behind it and a two-bone reach (`SantaRig.hold_at`) bends the shoulder and elbow to suit.
 - The hand: closes (fingers sweep in over 0.7 s) at `grab.close_at`; the camera rises along an arc to a point 3.4 m in front of his face, looking at it.
 
 ## Edge Cases

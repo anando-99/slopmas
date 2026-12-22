@@ -61,7 +61,7 @@ COL = {
   ("chicken", "Rubber Chicken", "??? Last seen in week 2. It had a plan.", "A rubber chicken. It is thinking about something."),
   ("toilet", "Tiny Toilet", "??? Rumoured. Nobody will say where it came from.", "A tiny toilet. It is clean. It is somehow not for you."),
   ("gun", "Handgun", "??? It came on the belt. Nobody ordered it. Somebody is asleep upstairs.", "A handgun with an orange tip. HR says that makes it a toy. HR is wrong."),
-  ("blunderbuss", "Blunderbuss", "??? A brass trumpet that is not a trumpet.", "A blunderbuss with a bow on it. Festive. Loud. Never again."),
+  ("ak47", "AK-47", "??? It has a banana, and it is not a banana.", "An AK-47 with a bow on it. Festive. Loud. Procurement is not taking questions."),
  ],
  "villains": [
   ("krampus", "Krampus", "??? Last seen in week 1, near the sack. The sack was very full.", "He came, he saw, he wanted a word with you about the list."),

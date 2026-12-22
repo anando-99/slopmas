@@ -116,7 +116,7 @@
 				{"id": "sentence", "tier": "silly", "ev": "bubble_done", "n": 1},
 				{"id": "win_rhyme", "tier": "silly", "ev": "mari_good", "n": 1, "needs": "villain_all"},
 				{"id": "hit_krampus", "tier": "silly", "ev": "krampus_hit", "n": 1, "needs": "villain_all"},
-				{"id": "tape_5", "tier": "silly", "ev": "accepted", "n": 1, "shown_n": 5, "min": {"tapes": 5}},
+				{"id": "tape_5", "tier": "silly", "ev": "accepted", "n": 1, "min": {"tapes": 5}},
 				{"id": "pen_use", "tier": "silly", "ev": "pen_used", "n": 1, "tool": "pen"},
 				{"id": "slipper_use", "tier": "silly", "ev": "slipper_saved", "n": 1, "tool": "slippers", "supply": "banana"},
 				{"id": "bell_ring", "tier": "silly", "ev": "bell_rung", "n": 1, "tool": "bell"},
@@ -152,7 +152,7 @@
 				{"id": "week_1", "kind": "week", "key": "week", "n": 1, "reward": 500},
 				{"id": "week_5", "kind": "week", "key": "week", "n": 5, "reward": 2500}
 			],
-			"collection": {"toys": ["train", "jack", "bear", "rocket", "goose", "vacuum", "monkey", "drone", "nutcracker"], "presents": ["train", "jack", "bear", "rocket", "goose", "vacuum", "monkey", "drone", "nutcracker"], "junk": ["duck", "fish", "banana", "pipe", "chicken", "toilet", "gun", "blunderbuss"], "villains": ["krampus", "humbug", "cat", "mari"], "memos": [], "incidents": ["bananaslip", "bitten", "heist", "snatched", "bonked", "kevin_slipped", "pressed", "fish", "consequence", "moon_launch", "gacha", "popup_closed"]}
+			"collection": {"toys": ["train", "jack", "bear", "rocket", "goose", "vacuum", "monkey", "drone", "nutcracker"], "presents": ["train", "jack", "bear", "rocket", "goose", "vacuum", "monkey", "drone", "nutcracker"], "junk": ["duck", "fish", "banana", "pipe", "chicken", "toilet", "gun", "ak47"], "villains": ["krampus", "humbug", "cat", "mari"], "memos": [], "incidents": ["bananaslip", "bitten", "heist", "snatched", "bonked", "kevin_slipped", "pressed", "fish", "consequence", "moon_launch", "gacha", "popup_closed"]}
 		}
 	}
 }

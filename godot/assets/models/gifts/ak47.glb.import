@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bp5c8qmqxelf5"
-path="res://.godot/imported/blunderbuss.glb-a5627b0c16b5444411030f61fd4a3d0e.scn"
+path="res://.godot/imported/ak47.glb-1e1b874eedbd688d47261127a61c4489.scn"
 
 [deps]
 
-source_file="res://assets/models/gifts/blunderbuss.glb"
-dest_files=["res://.godot/imported/blunderbuss.glb-a5627b0c16b5444411030f61fd4a3d0e.scn"]
+source_file="res://assets/models/gifts/ak47.glb"
+dest_files=["res://.godot/imported/ak47.glb-1e1b874eedbd688d47261127a61c4489.scn"]
 
 [params]
 

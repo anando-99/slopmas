@@ -83,71 +83,86 @@
     }
    ]
   },
-  "blunderbuss": {
+  "ak47": {
    "mass": 1.2,
    "junk": true,
    "gun": true,
    "land": "gun_click",
    "shape": "box",
    "size": [
-    0.7,
-    0.2,
-    0.1
+    0.96,
+    0.3,
+    0.09
    ],
    "meshes": [
     {
      "shape": "box",
      "size": [
-      0.36,
-      0.09,
-      0.08
+      0.27,
+      0.1,
+      0.055
      ],
      "pos": [
-      -0.15,
-      -0.02,
+      0,
+      0.05,
       0
      ],
-     "color": "7a4a22"
+     "color": "3a3f47"
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.28,
+      0.09,
+      0.05
+     ],
+     "pos": [
+      -0.27,
+      0,
+      0
+     ],
+     "color": "a0561f"
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.17,
+      0.08,
+      0.06
+     ],
+     "pos": [
+      0.21,
+      0.045,
+      0
+     ],
+     "color": "a0561f"
     },
     {
      "shape": "cylinder",
      "size": [
-      0.035,
-      0.42
+      0.015,
+      0.26
      ],
      "pos": [
-      0.18,
-      0.03,
+      0.43,
+      0.04,
       0
      ],
-     "color": "c9962e"
-    },
-    {
-     "shape": "cone",
-     "size": [
-      0.09,
-      0.12
-     ],
-     "pos": [
-      0.42,
-      0.03,
-      0
-     ],
-     "color": "c9962e"
+     "color": "1d2024"
     },
     {
      "shape": "box",
      "size": [
       0.08,
-      0.06,
-      0.03
+      0.26,
+      0.04
      ],
      "pos": [
-      0.0,
-      -0.05,
+      0.1,
+      -0.12,
       0
      ],
-     "color": "3a3f47"
+     "color": "1d2024"
     }
    ]
   }
@@ -158,8 +173,9 @@
    "push": 9.0,
    "cooldown": 0.28,
    "kick_degrees": 4.0,
-   "blunderbuss_spread": 6,
-   "blunderbuss_cone": 7.0,
+   "ak47_burst": 3,
+   "ak47_gap": 0.08,
+   "ak47_cone": 1.5,
    "every_min": 10,
    "every_max": 15,
    "steps": [
@@ -174,7 +190,12 @@
     1.9,
     1.35
    ],
-   "hold_distance": 0.9
+   "hold": [
+    0.25,
+    -0.24,
+    0.78
+   ],
+   "hold_inwards": 7.0
   }
  },
  "aura": {

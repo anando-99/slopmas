@@ -35,6 +35,7 @@ var _ghosting: Part = null         ## the held part that passes through the benc
 var _outline: ShaderMaterial
 var _dot: MeshInstance3D
 var _ray := PhysicsRayQueryParameters3D.new()
+var carry := Vector3.ZERO          ## held this far off the middle of the view (guns sit low and to the right)
 
 
 func setup(data: GameData, ev: Events, cam: Camera3D, asm: Assembly, wrap: Wrapping, wu: WindUp) -> void:
@@ -114,6 +115,7 @@ func use() -> void:
 
 func lift(p: Part) -> void:
 	held = p
+	carry = Vector3.ZERO
 	_rel = camera.global_basis.inverse() * p.global_basis
 	_dist = clampf(camera.global_position.distance_to(p.global_position), 0.8, _t.far)
 	_events.tell(&"lifted", p.global_position, {"part": p})
@@ -294,7 +296,7 @@ func _float(delta: float) -> void:
 		held = null
 		return
 	assembly.touch(held)
-	var want := camera.global_position - camera.global_basis.z * _dist
+	var want := camera.global_position + camera.global_basis * (Vector3.FORWARD * _dist + carry)
 	var near := assembly.nearby_sockets(held)
 	var pulled := near["magnet"] as Marker3D
 	# the pull only wins while you aim near the socket, so you can always walk off with the part

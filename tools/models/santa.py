@@ -15,7 +15,7 @@ _mats = {}
 
 SKIN, SKIN2, RED, RED2, GREEN, GREEN2 = "f0a07f", "e48b6e", "d0202a", "a8161f", "3a8c5a", "f3f1e6"
 WHITE, GREY, STORM, GOLD, GOLD2, LEATHER = "fbfbff", "dfe5f0", "a3afc6", "f2c21a", "c28f0e", "1c1a1e"
-MASK, PINK, DARK, TEETH = "2b2f6b", "ff9fb8", "5a1424", "fff4dc"
+PINK, DARK, TEETH = "ff9fb8", "5a1424", "fff4dc"
 
 
 def reset():
@@ -244,37 +244,35 @@ def build():
     sph("skull", (0, 0.05, 4.86), (0.74, 0.7, 0.78), SKIN, head)
     sph("cheek_l", (0.4, -0.38, 4.5), (0.3, 0.26, 0.28), "ee8a84", head)
     sph("cheek_r", (-0.4, -0.38, 4.5), (0.3, 0.26, 0.28), "ee8a84", head)
-    sph("nose", (0, -0.7, 4.62), (0.26, 0.28, 0.24), "f58aa0", head)
-    sph("nose_shine", (0.06, -0.86, 4.7), (0.06, 0.03, 0.05), "ffd8d8", head, seg=8, ring=5)
+    sph("nose", (0, -0.7, 4.56), (0.2, 0.22, 0.18), "f58aa0", head)
+    sph("nose_shine", (0.05, -0.88, 4.62), (0.05, 0.03, 0.04), "ffd8d8", head, seg=8, ring=5)
     for s2 in (-1, 1):
         t = "l" if s2 > 0 else "r"
         sph("ear_" + t, (0.72 * s2, 0.08, 4.72), (0.12, 0.2, 0.26), SKIN, head)
         sph("sideburn_" + t, (0.62 * s2, -0.12, 4.52), (0.18, 0.3, 0.44), WHITE, head)
-        sph("eye_" + t, (0.27 * s2, -0.6, 4.88), (0.17, 0.12, 0.17), "ffffff", head)
-        sph("pupil_" + t, (0.27 * s2, -0.71, 4.86), (0.075, 0.04, 0.085), "111111", head, seg=10, ring=6)
-        sph("bag_" + t, (0.27 * s2, -0.6, 4.7), (0.2, 0.1, 0.07), SKIN2, head)       # he was asleep
+        sph("eye_" + t, (0.27 * s2, -0.56, 4.88), (0.2, 0.17, 0.2), "ffffff", head)
+        sph("pupil_" + t, (0.25 * s2, -0.7, 4.87), (0.085, 0.05, 0.095), "111111", head, seg=10, ring=6)
+        sph("bag_" + t, (0.28 * s2, -0.58, 4.69), (0.19, 0.1, 0.05), SKIN2, head)       # he was asleep
         # half closed, bored, furious
         lid = pivot("lid_" + t, (0.27 * s2, -0.6, 4.95), head)
-        sph("lid_mesh_" + t, (0.27 * s2, -0.62, 4.97), (0.19, 0.13, 0.12), SKIN, lid)
-        br = pivot("brow_" + t, (0.28 * s2, -0.62, 5.12), head)
-        sph("brow_mesh_" + t, (0.28 * s2, -0.66, 5.12), (0.3, 0.1, 0.1), WHITE, br, rot=(0, -0.28 * s2, 0))
-        sph("brow_tuft_" + t, (0.12 * s2, -0.68, 5.1), (0.14, 0.09, 0.09), GREY, br)
-        sph("brow_tuft2_" + t, (0.44 * s2, -0.6, 5.16), (0.12, 0.08, 0.09), WHITE, br)
+        sph("lid_mesh_" + t, (0.27 * s2, -0.57, 5.05), (0.22, 0.19, 0.1), SKIN, lid)
+        br = pivot("brow_" + t, (0.3 * s2, -0.62, 5.18), head)
+        sph("brow_mesh_" + t, (0.3 * s2, -0.66, 5.18), (0.25, 0.1, 0.085), WHITE, br)
+        sph("brow_tuft_" + t, (0.16 * s2, -0.68, 5.17), (0.11, 0.09, 0.08), GREY, br)
+        sph("brow_tuft2_" + t, (0.46 * s2, -0.6, 5.2), (0.12, 0.08, 0.08), WHITE, br)
         sph("mustache_" + t, (0.3 * s2, -0.72, 4.42), (0.34, 0.2, 0.17), WHITE, head, rot=(0, 0.35 * s2, 0.3 * s2))
         sph("mustache_tip_" + t, (0.62 * s2, -0.6, 4.28), (0.16, 0.13, 0.14), GREY, head, rot=(0, 0, 0.4 * s2))
         # hair: a white storm round the sides and the back
         sph("hair_side_" + t, (0.66 * s2, 0.12, 5.02), (0.22, 0.36, 0.34), WHITE, head)
         sph("hair_back_" + t, (0.4 * s2, 0.5, 4.9), (0.4, 0.3, 0.42), GREY, head)
-    sph("hair_top", (0, 0.2, 5.38), (0.58, 0.46, 0.22), WHITE, head)
-    for i, (x, y, z, r) in enumerate([(-0.3, 0.1, 5.5, 0.22), (0.25, 0.0, 5.55, 0.24), (0.0, 0.34, 5.46, 0.26), (-0.5, 0.2, 5.28, 0.18)]):
-        sph("tuft%d" % i, (x, y, z), (r, r * 0.9, r * 0.8), WHITE, head)
-    # sleep mask pushed up: a navy band round the brow with two printed eyes, wide open
-    torus("mask_strap", (0, 0.1, 5.2), 0.66, 0.045, MASK, head, scale=(1.04, 1.0, 1.0), seg=32, tseg=6)
-    box("mask", (0, -0.62, 5.3), (0.92, 0.1, 0.34), MASK, head, rot=(0.55, 0, 0), bevel=0.06)
-    for s2 in (-1, 1):
-        sph("mask_eye_%d" % s2, (0.22 * s2, -0.67, 5.33), (0.15, 0.03, 0.1), "ffffff", head, rot=(0.55, 0, 0), seg=12, ring=6)
-        sph("mask_pupil_%d" % s2, (0.22 * s2, -0.7, 5.34), (0.05, 0.02, 0.05), "111111", head, rot=(0.55, 0, 0), seg=8, ring=5)
-    sph("mask_zzz", (0.0, -0.69, 5.46), (0.12, 0.02, 0.04), "9fb0ff", head, rot=(0.55, 0, 0.3), seg=8, ring=5)
+    # the nightcap: he was asleep. It flops to his left, bobble and all
+    torus("cap_fur", (0, 0.06, 5.36), 0.6, 0.15, WHITE, head, scale=(1.05, 1.0, 1.0), seg=28, tseg=10)
+    cap = [((0, 0.08, 5.34), 0.64), ((0.02, 0.12, 5.68), 0.54), ((0.16, 0.16, 5.96), 0.38), ((0.44, 0.18, 6.06), 0.27), ((0.74, 0.18, 5.92), 0.18), ((0.92, 0.16, 5.62), 0.1)]
+    for i, (at, rad) in enumerate(cap):
+        if i > 0:
+            limb("cap%d" % i, cap[i - 1][0], at, cap[i - 1][1], rad, RED, head, 20)
+        sph("cap_bend%d" % i, at, rad, RED, head)
+    sph("cap_bobble", (0.95, 0.15, 5.46), 0.2, WHITE, head)
     # the mouth, behind the moustache
     sph("mouth_in", (0, -0.52, 4.2), (0.3, 0.2, 0.17), DARK, head)
     for s2 in (-1, 1):
@@ -344,7 +342,7 @@ def main():
         shoot(os.path.join(prev, "santa_front.png"), (0, 0, 2.7), (4.0, -13.0, 4.0), lens=50)
         shoot(os.path.join(prev, "santa_side.png"), (0, 0, 2.7), (14.0, -2.0, 3.5), lens=50)
         shoot(os.path.join(prev, "santa_back.png"), (0, 0, 2.7), (-5.0, 13.0, 4.0), lens=50)
-        shoot(os.path.join(prev, "santa_head.png"), (0, -0.4, 4.4), (1.8, -4.2, 4.7), lens=50)
+        shoot(os.path.join(prev, "santa_head.png"), (0, -0.4, 4.7), (1.4, -4.8, 4.9), lens=50)
         shoot(os.path.join(prev, "santa_hand.png"), (1.8, 0, 1.2), (4.0, -3.5, 2.0), lens=50)
     bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, "big_santa.glb"), export_format="GLB", export_yup=True, export_apply=False,
                               export_materials="EXPORT", export_cameras=False, export_lights=False)

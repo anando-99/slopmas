@@ -9,6 +9,13 @@ extends Node
 const REASONS := ["shooting", "shot_hr"]
 const KEVIN_SPOT := Vector3(1.4, 0.05, -1.1)         ## under the bench
 const WALL_LOOK := Vector3(2.2, 2.0, 4.6)            ## where the ceiling is about to come from
+const SPOON := 1.9                                   ## from his fist to the middle of the bowl
+const MOUTH := Vector3(0.0, 1.3, 0.5)                ## your eyes in the cell at dinner time, close to the hatch
+## One spoonful: [share of the gap, where the bowl is in the cell, how much the handle slopes]. Bucket, hatch, mouth, tip, out, bucket.
+const SPOONFUL := [
+	[0.0, Vector3(0.0, 0.5, 3.0), -0.55], [0.12, Vector3(0.0, 0.62, 3.0), -0.4], [0.28, Vector3(0.0, 1.28, 2.45), -0.04],
+	[0.5, Vector3(0.0, 1.17, 1.12), 0.0], [0.6, Vector3(0.0, 1.2, 1.02), -0.12], [0.7, Vector3(0.0, 1.18, 1.2), 0.0],
+	[0.86, Vector3(0.0, 1.28, 2.5), -0.04], [1.0, Vector3(0.0, 0.5, 3.0), -0.55]]
 const CELL_AT := Vector3(600.0, 0.0, 0.0)            ## the Naughty Wing is a long way away, and a little to the left
 
 var active := false:                                 ## the sequence is running; the room is not yours
@@ -747,7 +754,6 @@ func _enter_cell() -> void:
 	_cue(0.5, func() -> void: _speak(main._line("SANTA_THROW")))
 	_cue(float(c.throw_at), func() -> void: _throw())
 	_cue(float(c.slam_at), func() -> void:
-		_dungeon.slam(1.0)
 		_audio.play("santa_bars", 2.0)
 		_jolt(1.4)
 		_ui.caption(tr("SANTA_CAP_BARS"), 2.0))
@@ -807,7 +813,8 @@ func _tick_cell(dt: float) -> void:
 		pos.y += sin(u * PI) * float(c.arc)
 		_cam.global_position = pos
 		_fingers.closed = 1.0 - smoothstep(0.0, 0.45, _throw_t)
-		arm.sh = Vector3(lerpf(0.2, -1.4, smoothstep(0.0, 0.3, _throw_t)), 0, 0)
+		# the arm swings in with the throw and is out again before the door comes down
+		arm.sh = Vector3(lerpf(0.2, -1.4, smoothstep(0.0, 0.3, _throw_t) - smoothstep(0.8, 1.6, _throw_t)), 0, 0)
 		if u < 1.0:
 			if not _reduced:
 				_cam.rotation += _tumble * dt * (1.0 - u)
@@ -827,6 +834,8 @@ func _tick_cell(dt: float) -> void:
 		_rig.stride = 0.0
 		_rig.rotation.y = lerp_angle(_rig.rotation.y, PI, 0.1)
 		_rig.crouch = lerpf(_rig.crouch, 0.5, 0.05)
+	var fall := clampf((_pt - float(c.slam_at)) / 0.16 + 1.0, 0.0, 1.0)       # the door drops, and lands on the clang
+	_dungeon.slam(fall * fall)
 	if _leaving:
 		var k := smoothstep(0.0, 1.0, _pt - float(c.keys_at))
 		_rig.rotation.y = lerp_angle(_rig.rotation.y, -PI / 2.0, 0.08)
@@ -847,21 +856,21 @@ func _enter_feed() -> void:
 	_fingers.closed = 0.0
 	_rig.visible = true
 	_rig.stride = 0.0
-	_rig.crouch = 1.0
-	_rig.lean = 0.2
+	# he squats down beside the hatch to look at you through the bars, spoon in his fist
+	_rig.crouch = 1.5
+	_rig.lean = 0.45
 	_rig.look = Vector2.ZERO
-	_place(CELL_AT + Vector3(-0.2, 0.0, 4.6), PI)
-	var arm: Dictionary = _rig.arms.r
-	arm.sh = Vector3(-1.45, 0.0, 0.0)
-	arm.el = -0.1
-	arm.fist = 0.9
-	arm.roll = Vector3.ZERO
-	arm.swing = 0.0
-	_cam.global_position = CELL_AT + Vector3(-0.2, 1.3, -0.9)
-	_cam.global_basis = Basis.looking_at(Vector3(0, 0.1, 1.0), Vector3.UP)
-	_aim = CELL_AT + Vector3(0, 1.1, 3.0)
+	var at := CELL_AT + Vector3(-1.1, 0.0, 5.35)
+	_place(at, atan2(CELL_AT.x + MOUTH.x - at.x, CELL_AT.z + MOUTH.z - at.z))
+	_cam.global_position = CELL_AT + MOUTH
+	_aim = CELL_AT + Vector3(-0.3, 1.65, 3.0)
 	_aim_rate = 2.0
+	_cam.look_at(_aim)
+	_lamp.light_energy = 0.5
 	_spoon = _make_spoon()
+	_rig.give(_spoon)
+	_offer_t = 0.0
+	_spoonful(0.0)
 	_ui.tally(true, tr("SANTA_TALLY_HEAD"), 0, tr("SANTA_TALLY").format({"n": 0}))
 	_ui.big(tr("SANTA_STAMP_DINNER"), Desk.STAMP_RED, 2.0)
 	_ui.caption(tr("SANTA_CAP_SLOT"), 2.0)
@@ -880,6 +889,7 @@ var _offer_t := -1.0
 
 func _offer(k: int) -> void:
 	_offer_t = 0.0
+	(_spoon.get_node("Lump") as Node3D).visible = true          # fresh out of the bucket
 	var text := tr("SANTA_FEED_%d" % (k + 1))
 	_ui.say(text, float(_t.feed.gap) + 0.4)
 	_audio.say(text, 0.46 if k != 2 else 0.9, float(_t.feed.gap) - 0.2)
@@ -890,19 +900,21 @@ func _offer(k: int) -> void:
 
 func _chew(k: int) -> void:
 	charcoal = k + 1
+	var lump := _spoon.get_node("Lump") as Node3D
+	lump.visible = false
+	main.comedy.burst(lump.get_child(0).global_position, 14, [Color("040405"), Color("0b0b0e")], 1.3)
 	_audio.play("santa_crunch_%d" % (k % 3), 2.0, _rng.randf_range(0.9, 1.1))
 	_jolt(1.2)
 	_ui.soot(float(charcoal) / float(_t.feed.lumps), 0.5)
 	_ui.tally(true, tr("SANTA_TALLY_HEAD"), charcoal, tr("SANTA_TALLY").format({"n": charcoal}))
 
 
-## A long wooden spoon, held by the end that is outside the door. Its origin is the hand; the bowl is 2.4 m on.
+## A long wooden spoon. Its origin is where he grips it; the bowl is SPOON further on, along +Z.
 func _make_spoon() -> Node3D:
 	var s := Node3D.new()
-	add_child(s)
-	var handle := SantaWorld.cyl(s, 0.05, 2.4, Vector3(0, 0, 1.2), Color("a8693a"))
+	var handle := SantaWorld.cyl(s, 0.05, SPOON + 0.6, Vector3(0, 0, SPOON / 2.0 - 0.3), Color("a8693a"))
 	handle.rotation.x = PI / 2.0
-	var bowl := SantaWorld.ball(s, Vector3(0.2, 0.07, 0.28), Vector3(0, 0.0, 2.45), Color("a8693a"))
+	var bowl := SantaWorld.ball(s, Vector3(0.2, 0.07, 0.28), Vector3(0, 0.0, SPOON), Color("a8693a"))
 	bowl.name = "Bowl"
 	# charcoal: a few chunky black lumps, never round
 	var lump := Node3D.new()
@@ -915,33 +927,34 @@ func _make_spoon() -> Node3D:
 		sm.rings = 3
 		m.mesh = sm
 		m.scale = Vector3(0.12 - k * 0.012, 0.09, 0.13 - k * 0.012)
-		m.position = Vector3((k - 1.5) * 0.07, 0.1 + 0.02 * (k % 2), 2.45 + (k % 2) * 0.05)
+		m.position = Vector3((k - 1.5) * 0.07, 0.08 + 0.02 * (k % 2), SPOON + (k % 2) * 0.05)
 		m.rotation = Vector3(k * 0.7, k * 1.3, k * 0.4)
 		m.material_override = Toon.mat(Color("17161a") if k % 2 == 0 else Color("2a2a32"))
 		lump.add_child(m)
-	s.rotation.y = PI                        # the bowl end points into the cell
 	return s
 
 
 func _tick_feed(dt: float) -> void:
 	var f: Dictionary = _t.feed
-	var cam_at := CELL_AT + Vector3(-0.2, 1.3, -0.9)
-	var u := 0.0
-	if _offer_t >= 0.0:
+	if _pt >= float(f.first):
 		_offer_t += dt
-		var span := float(f.crunch) * 2.0
-		u = sin(clampf(_offer_t / span, 0.0, 1.0) * PI)
-		u = u * u * (3.0 - 2.0 * u)
-	# the hand stays near the hatch; the spoon slides through it until the bowl is under your nose
-	var hand_at := CELL_AT + Vector3(-0.2, lerpf(1.0, 0.95, u), lerpf(3.6, 1.8, u))
-	_spoon.global_position = hand_at
-	_cam.global_position = _cam.global_position.lerp(cam_at, 1.0 - exp(-6.0 * dt))
+	_spoonful(clampf(_offer_t / float(f.gap), 0.0, 1.0))
+	_cam.global_position = _cam.global_position.lerp(CELL_AT + MOUTH, 1.0 - exp(-6.0 * dt))
 	_aim_at(dt)
-	var arm: Dictionary = _rig.arms.r
-	arm.sh = Vector3(-1.45 + 0.1 * u, 0.0, 0.0)
-	_rig.position.z = CELL_AT.z + lerpf(4.7, 4.2, u)
 	if _phase_over(float(f.len)):
 		_to_over()
+
+
+## Move his fist so that the bowl is where it belongs at this share of a spoonful.
+func _spoonful(share: float) -> void:
+	var i := 1
+	while i < SPOONFUL.size() - 1 and share > float(SPOONFUL[i][0]):
+		i += 1
+	var a: Array = SPOONFUL[i - 1]
+	var b: Array = SPOONFUL[i]
+	var u := smoothstep(float(a[0]), float(b[0]), share)
+	var along := Vector3(0.0, lerpf(float(a[2]), float(b[2]), u), -1.0).normalized()
+	_rig.hold_at(CELL_AT + (a[1] as Vector3).lerp(b[1], u) - along * SPOON, along)
 
 
 # ---------------------------------------------------------------- 6. GAME OVER

@@ -399,9 +399,9 @@ PG_C_junk_toilet_BLURB,A tiny toilet. It is clean. It is somehow not for you.
 PG_C_junk_gun,Handgun
 PG_C_junk_gun_CLUE,??? It came on the belt. Nobody ordered it. Somebody is asleep upstairs.
 PG_C_junk_gun_BLURB,A handgun with an orange tip. HR says that makes it a toy. HR is wrong.
-PG_C_junk_blunderbuss,Blunderbuss
-PG_C_junk_blunderbuss_CLUE,??? A brass trumpet that is not a trumpet.
-PG_C_junk_blunderbuss_BLURB,A blunderbuss with a bow on it. Festive. Loud. Never again.
+PG_C_junk_ak47,AK-47
+PG_C_junk_ak47_CLUE,"??? It has a banana, and it is not a banana."
+PG_C_junk_ak47_BLURB,An AK-47 with a bow on it. Festive. Loud. Procurement is not taking questions.
 PG_C_villains_krampus,Krampus
 PG_C_villains_krampus_CLUE,"??? Last seen in week 1, near the sack. The sack was very full."
 PG_C_villains_krampus_BLURB,"He came, he saw, he wanted a word with you about the list."

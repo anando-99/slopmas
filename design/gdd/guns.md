@@ -10,8 +10,8 @@ The developer asked for guns on the belt, HR warning you about waking somebody, 
 
 ## Detailed Rules
 
-1. A handgun and a blunderbuss are junk: one comes down the belt once every 10–15 parts (`every_min`–`every_max`) on every workshop shift, including the first morning (never in the Coal Mine).
-2. Holding a gun, a click shoots instead of letting go (right click still throws it). The blunderbuss fires a spread. Bullets push parts and toys, knock Kevin over, ricochet off walls.
+1. A handgun and an AK-47 are junk: one comes down the belt once every 10–15 parts (`every_min`–`every_max`) on every workshop shift, including the first morning (never in the Coal Mine).
+2. A gun is held low and to the right with both mittens on it (`hold`: right, up, forward in metres; `hold_inwards` degrees). Holding a gun, a click shoots instead of letting go (right click still throws it). The AK-47 fires a burst of three (`ak47_burst`, `ak47_gap`), which HR counts as one shot. Bullets push parts and toys, knock Kevin over, ricochet off walls.
 3. Every shot costs 67 aura and counts. HR warns at 1, 3, 6 and 9 shots, each time more scared; the snoring from upstairs gets louder, then stops.
 4. At 12 shots, or the moment a bullet goes through Gretchen's screen, HE wakes up: the Big Santa.
 5. One shot is forgiven every 30 seconds without shooting.
@@ -23,4 +23,4 @@ The developer asked for guns on the belt, HR warning you about waking somebody, 
 
 ## Acceptance Criteria
 
-- Shooting, warnings, forgiving, first-morning spawning, and the 10–15 part belt cadence are covered by `tests/integration/guns`.
+- The burst counting as one shot, shooting, warnings, forgiving, first-morning spawning, and the 10–15 part belt cadence are covered by `tests/integration/guns`.

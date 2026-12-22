@@ -114,7 +114,7 @@ func test_guns_spawn_on_the_first_morning_too() -> void:
 	var hi := int(main.data.tuning.guns.every_max)
 	var seen := false
 	for i in hi:
-		if main.conveyor.next_part() in ["gun", "blunderbuss"]:
+		if main.conveyor.next_part() in ["gun", "ak47"]:
 			seen = true
 			break
 	assert_bool(seen).is_true()
@@ -127,13 +127,13 @@ func test_guns_appear_every_10_to_15_parts() -> void:
 	main.conveyor.start(0, false)
 	main.conveyor.guns_ok = true
 	for i in 40:
-		assert_bool(main.conveyor.fill_bag().any(func(id: String) -> bool: return id in ["gun", "blunderbuss"])).is_false()
+		assert_bool(main.conveyor.fill_bag().any(func(id: String) -> bool: return id in ["gun", "ak47"])).is_false()
 	# (b) across 200 draws of next_part() (seeded), hits[0] and every gap is in [every_min, every_max]
 	main.rng.seed = 42
 	main.conveyor.start(0, false)
 	var hits: Array[int] = []
 	for i in 200:
-		if main.conveyor.next_part() in ["gun", "blunderbuss"]:
+		if main.conveyor.next_part() in ["gun", "ak47"]:
 			hits.append(i + 1)
 	assert_int(hits.size()).is_greater(10)
 	assert_int(hits[0]).is_between(lo, hi)
@@ -142,13 +142,13 @@ func test_guns_appear_every_10_to_15_parts() -> void:
 	# (c) Coal Mine yields 0 guns
 	main.conveyor.start(0, true)
 	for i in 40:
-		assert_bool(main.conveyor.next_part() in ["gun", "blunderbuss"]).is_false()
+		assert_bool(main.conveyor.next_part() in ["gun", "ak47"]).is_false()
 	# (d) live _physics_process delivery emits 1 gun on &"delivered" within every_max drops
 	var delivered_guns := [0]
 	var on_delivered := func(what: StringName, _at: Vector3, info: Dictionary) -> void:
 		if what == &"delivered":
 			var p := info.get("part") as Part
-			if p != null and p.id in ["gun", "blunderbuss"]:
+			if p != null and p.id in ["gun", "ak47"]:
 				delivered_guns[0] += 1
 	main.events.happened.connect(on_delivered)
 	main.rng.seed = 99
@@ -158,10 +158,29 @@ func test_guns_appear_every_10_to_15_parts() -> void:
 		main.conveyor._physics_process(0.016)
 	main.events.happened.disconnect(on_delivered)
 	assert_int(delivered_guns[0]).is_equal(1)
-	# (e) firing blunderbuss at Gretchen emits &"shot_hr" only once
+	# (e) a burst at Gretchen emits &"shot_hr" only once
 	news.clear()
-	hold("blunderbuss")
+	hold("ak47")
 	main.elf.global_position = Vector3(-1.0, 0.05, 1.0)
 	main.elf.camera.look_at(main.gretchen.global_position)
 	await fire(1)
+	await ticks(20)
 	assert_int(news.count(&"shot_hr")).is_equal(1)
+
+
+func test_the_ak47_fires_a_burst_that_counts_as_one_shot() -> void:
+	hold("ak47")
+	main.elf.camera.look_at(Vector3(0, 0.3, 3.0))       # at the floor, nowhere near HR
+	var used := guns._tracer_idx
+	await fire(1)
+	assert_int(guns._tracer_idx - used).is_equal(1)
+	await ticks(30)
+	assert_int(guns._tracer_idx - used).is_equal(int(main.data.tuning.guns.ak47_burst))
+	assert_int(guns.shots).is_equal(1)
+	assert_int(news.count(&"shot")).is_equal(1)
+	# letting go in the middle of a burst ends it
+	await fire(1)
+	used = guns._tracer_idx
+	main.magic.throw_held()
+	await ticks(30)
+	assert_int(guns._tracer_idx).is_equal(used)

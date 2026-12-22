@@ -216,3 +216,30 @@ func test_every_text_key_exists() -> void:
 			"SANTA_CARRY_1", "SANTA_THROW_1", "SANTA_SLAM_1", "SANTA_FEED_5", "SANTA_OVER_TITLE", "SANTA_OVER_REASON_SHOOTING", "SANTA_OVER_REASON_SHOT_HR", "SANTA_OVER_RESTART",
 			"SANTA_OVER_NOTE_SHOOTING", "SANTA_OVER_NOTE2_SHOT_HR", "SANTA_SIGN_WING", "SANTA_CAP_STEP_3"]:
 		assert_str(tr(k)).override_failure_message(k).is_not_equal(k)
+
+
+func test_the_cell_door_is_in_the_doorway_once_it_has_slammed() -> void:
+	var d: SantaDungeon = auto_free(SantaDungeon.new())
+	add_child(d)
+	d.build()
+	var bars := func() -> Array: return d.door.get_children().filter(func(c: Node) -> bool: return c is MeshInstance3D)
+	for m: MeshInstance3D in bars.call():
+		assert_float(m.global_position.y).is_greater(SantaDungeon.LOW)      # up and out of the way while you are thrown in
+	d.slam(1.0)
+	for m: MeshInstance3D in bars.call():
+		assert_float(m.global_position.y).is_between(0.0, SantaDungeon.LOW)
+
+
+func test_the_spoon_is_in_his_hand_and_the_bowl_reaches_your_mouth() -> void:
+	await working()
+	assert_bool(santa.go("shooting")).is_true()
+	assert_bool(await until(&"feed")).is_true()
+	var hand := santa._rig.joint("hand_r")
+	assert_object(santa._spoon.get_parent()).is_same(hand)
+	for key: Array in BigSanta.SPOONFUL:
+		santa._spoonful(float(key[0]))
+		santa._rig.pose_now()
+		var bowl := santa._spoon.to_global(Vector3(0, 0, BigSanta.SPOON))
+		assert_float(bowl.distance_to(BigSanta.CELL_AT + (key[1] as Vector3))).override_failure_message("cannot reach %s" % [key]).is_less(0.03)
+		# the hand is still on the end of his arm
+		assert_float((santa._rig.joint("forearm_r").global_transform * (santa._rig._rest["hand_r"] as Transform3D).origin).distance_to(hand.global_position)).is_less(0.03)

@@ -8,6 +8,8 @@ const CELL := 2.2                  ## half width of a cell
 const HIGH := 6.4                  ## the corridor is tall enough for the warden
 const LOW := 3.4                   ## the cells are not
 const DOOR_X := 0.95
+const HATCH := Vector2(0.86, 0.72)  ## the opening dinner comes through
+const HATCH_Y := 1.25              ## its middle, at the height of your mouth
 const WINDOW := """shader_type spatial;
 render_mode unshaded;
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -30,7 +32,6 @@ var flap: Node3D                   ## the slot in the door
 var guard: Node3D
 var beam: SpotLight3D
 var env: Environment
-var spoke_at := Vector3(0, 0.9, 2.2)       ## where the slot is
 var _torches: Array[Dictionary] = []
 var _chains: Array[Node3D] = []
 var _time := 0.0
@@ -100,7 +101,7 @@ func _bars() -> void:
 		_slab(Vector3(6.0 * CELL, 0.1, 0.1), Vector3(0, zrail, CELL), iron)
 	for i in range(-21, 22):
 		var x := i * 0.31
-		if absf(x) < DOOR_X + 0.15 and absf(x) > 0.0:
+		if absf(x) < DOOR_X + 0.15:
 			continue
 		if absf(x) > 3.0 * CELL - 0.1:
 			continue
@@ -108,19 +109,28 @@ func _bars() -> void:
 	for s in [-1.0, 1.0]:          # between the cells
 		for k in range(-6, 7):
 			_bar(self, Vector3(s * CELL, LOW / 2.0, k * 0.33), LOW)
+	# the door hangs from the ceiling: its parts are where they are when it is shut, and slam() lifts the whole of it
 	door = Node3D.new()
-	door.position = Vector3(0, LOW, 0)           # raised: it drops to 0 on the slam
 	add_child(door)
-	_slab_in(door, Vector3(2 * DOOR_X + 0.2, 0.1, 0.12), Vector3(0, 0.05 - LOW, CELL), iron)
-	_slab_in(door, Vector3(2 * DOOR_X + 0.2, 0.1, 0.12), Vector3(0, LOW - 0.05 - LOW, CELL), iron)
-	for i in range(-5, 6):
-		_bar(door, Vector3(i * 0.17, LOW / 2.0 - LOW, CELL), LOW)
-	_slab_in(door, Vector3(0.6, 0.45, 0.06), Vector3(0, 0.9 - LOW, CELL + 0.02), iron)       # the slot's frame
-	flap = Node3D.new()
-	flap.position = Vector3(0, 0.67 - LOW, CELL + 0.09)
+	for y: float in [0.05, LOW - 0.05]:
+		_slab_in(door, Vector3(2 * DOOR_X + 0.2, 0.1, 0.12), Vector3(0, y, CELL), iron)
+	for i in range(-3, 4):
+		var x := i * 0.31
+		if absf(x) > HATCH.x / 2.0:
+			_bar(door, Vector3(x, LOW / 2.0, CELL), LOW)
+			continue
+		var top := HATCH_Y + HATCH.y / 2.0        # the bars stop above and below the hatch
+		var low := HATCH_Y - HATCH.y / 2.0
+		_bar(door, Vector3(x, (LOW + top) / 2.0, CELL), LOW - top)
+		_bar(door, Vector3(x, low / 2.0, CELL), low)
+	for s: float in [-1.0, 1.0]:                   # the hatch's frame
+		_slab_in(door, Vector3(HATCH.x + 0.16, 0.08, 0.14), Vector3(0, HATCH_Y + s * HATCH.y / 2.0, CELL), iron)
+		_slab_in(door, Vector3(0.08, HATCH.y, 0.14), Vector3(s * (HATCH.x / 2.0 + 0.04), HATCH_Y, CELL), iron)
+	flap = Node3D.new()                            # hinged at the bottom, falls open into the corridor
+	flap.position = Vector3(0, HATCH_Y - HATCH.y / 2.0 + 0.04, CELL + 0.1)
 	door.add_child(flap)
-	_slab_in(flap, Vector3(0.56, 0.4, 0.04), Vector3(0, 0.2, 0), Color("565a66"))
-	door.set_meta(&"up", LOW)
+	_slab_in(flap, Vector3(HATCH.x, HATCH.y - 0.08, 0.05), Vector3(0, HATCH.y / 2.0 - 0.04, 0), Color("565a66"))
+	slam(0.0)
 
 
 func _slab_in(parent: Node3D, size: Vector3, at: Vector3, what: Variant) -> void:
@@ -199,7 +209,7 @@ func _cell_bits() -> void:
 	# chains on the back wall: iron links, ornaments where the prisoner would be
 	for x in [-1.9, 1.9]:
 		_chain(Vector3(x, 2.9, -CELL + 0.1), 6, Color("c9c9d4"))
-	_sign(Vector3(0, 3.0, CELL + 0.1), tr("SANTA_SIGN_CELL_YOU"), 0.0, 34)
+	_sign(Vector3(0, LOW + 0.35, CELL + 0.44), tr("SANTA_SIGN_CELL_YOU"), 0.0, 34)
 
 
 func _chain(at: Vector3, links: int, color: Color) -> void:
@@ -253,6 +263,12 @@ func _corridor() -> void:
 	SantaWorld.label(board, tr("SANTA_SIGN_WING_SMALL"), Vector3(0, -0.5, 0.17), 44, Color("f5f0e0")).pixel_size = 0.0045
 	for dz in [-1.8, 1.8]:
 		_chain(Vector3(-6.0, HIGH, CELL + 1.5 + dz), 4, Color("8d8f9a"))
+	# dinner: a bucket of charcoal under your hatch
+	SantaWorld.cyl(self, 0.36, 0.5, Vector3(0, 0.25, CELL + 0.8), Color("565a66"))
+	for i in 9:
+		var a := i * 2.4
+		var lump := SantaWorld.ball(self, Vector3(0.12, 0.09, 0.11), Vector3(cos(a) * 0.028 * i, 0.52, CELL + 0.8 + sin(a) * 0.028 * i), Color("17161a") if i % 2 else Color("2a2a32"))
+		lump.rotation = Vector3(i, i * 1.7, 0)
 	# the warden: a small elf with a very large job
 	guard = Node3D.new()
 	guard.position = Vector3(2.6, 0.0, CELL + 2.2)
@@ -362,7 +378,7 @@ func slam(down: float) -> void:
 
 ## The slot in the door: 0 shut, 1 open.
 func slot(open: float) -> void:
-	flap.rotation.x = open * 1.45
+	flap.rotation.x = open * 2.6
 
 
 func _process(delta: float) -> void:

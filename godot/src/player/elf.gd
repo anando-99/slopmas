@@ -4,6 +4,7 @@ extends CharacterBody3D
 
 var camera: Camera3D
 var reaching := false              ## arms up while magic is in use
+var armed := false                 ## both mittens on a gun
 var shift: Shift                   ## set by Main so Review freezes walking behind the sheet
 var _head: Node3D
 var _t: Dictionary
@@ -204,6 +205,9 @@ func _process(delta: float) -> void:
 		if _panic > 0.0:
 			goal = Vector3(side * 0.34, 0.16, -0.6)
 			wild = 0.06
+		elif armed:                    # right on the grip, left under the barrel
+			goal = Vector3(0.24, -0.36, -0.62) if side > 0.0 else Vector3(0.2, -0.3, -0.92)
+			wild = 0.004
 		elif reaching:
 			goal = Vector3(side * 0.17, -0.17, -0.62)
 			wild = 0.028

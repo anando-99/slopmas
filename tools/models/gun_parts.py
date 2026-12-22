@@ -20,19 +20,35 @@ def gun():
 	return [b.join('gun')]
 
 
-def blunderbuss():
+def ak47():
 	b = Builder()
-	b.box((0.34, 0.085, 0.075), (-0.16, -0.03, 0), '7a4a22', 0.02, (0, 0, -6))    # stock
-	b.box((0.1, 0.11, 0.07), (-0.3, -0.05, 0), '6b3f1c', 0.02, (0, 0, -12))
-	b.cyl(0.032, 0.36, (0.16, 0.03, 0), 'c9962e', 'x', bevel=0.006)               # brass barrel
-	b.cyl(0.035, 0.1, (0.38, 0.03, 0), 'c9962e', 'x', r2=0.085, bevel=0.006)      # the bell
-	b.torus(0.085, 0.01, (0.43, 0.03, 0), 'e0b44a', 'x')
-	for x in (0.02, 0.24):
-		b.torus(0.036, 0.008, (x, 0.03, 0), 'e0b44a', 'x')
-	b.box((0.05, 0.05, 0.03), (-0.02, 0.06, 0), '3a3f47', 0.008)                  # flintlock
-	b.torus(0.028, 0.007, (-0.05, -0.07, 0), '3a3f47', 'z')
-	b.ball(0.02, (0.06, 0.09, 0.04), 'd0202a', (1.4, 0.6, 0.4), seg=8)           # a bow, because it is Christmas
-	return [b.join('blunderbuss')]
+	steel, dark, wood, wood2 = '3a3f47', '1d2024', 'a0561f', '7d3f14'
+	b.box((0.27, 0.07, 0.055), (0.0, 0.035, 0), steel, 0.008)                     # receiver
+	b.cyl(0.028, 0.25, (-0.005, 0.07, 0), dark, 'x', bevel=0.006)                 # rounded top cover
+	b.prism([(-0.13, 0.055), (-0.13, -0.005), (-0.4, -0.085), (-0.41, 0.03)], 0.05, (0, 0, 0), wood)     # stock
+	b.box((0.016, 0.125, 0.054), (-0.412, -0.027, 0), dark, 0.004, (0, 0, 4))     # butt plate
+	b.prism([(-0.105, 0.005), (-0.05, 0.005), (-0.085, -0.125), (-0.14, -0.11)], 0.045, (0, 0, 0), wood2)   # pistol grip
+	# the banana magazine: the part everybody knows it by
+	for k in range(6):
+		a = math.radians(6 + k * 8)
+		b.box((0.078, 0.052, 0.04), (0.07 + 0.3 * (1 - math.cos(a)) + 0.012 * k, -0.01 - 0.3 * math.sin(a) + 0.012, 0), dark if k % 2 else '2b2f35', 0.006, (0, 0, 6 + k * 8))
+	b.torus(0.026, 0.006, (-0.03, -0.018, 0), dark, 'z')                          # trigger guard
+	b.box((0.008, 0.03, 0.01), (-0.028, -0.012, 0), steel, 0.002)
+	b.box((0.17, 0.055, 0.062), (0.215, 0.03, 0), wood, 0.014)                    # lower handguard
+	b.box((0.14, 0.036, 0.05), (0.21, 0.078, 0), wood2, 0.012)                    # upper handguard
+	b.cyl(0.015, 0.09, (0.32, 0.08, 0), steel, 'x', bevel=0.003)                  # gas tube
+	b.cyl(0.013, 0.26, (0.4, 0.04, 0), dark, 'x', bevel=0.003)                    # barrel
+	b.cyl(0.02, 0.05, (0.535, 0.04, 0), steel, 'x', bevel=0.004)                  # muzzle
+	b.box((0.02, 0.055, 0.02), (0.365, 0.065, 0), steel, 0.004)                   # gas block
+	b.box((0.022, 0.05, 0.018), (0.475, 0.065, 0), steel, 0.004)                  # front sight
+	b.torus(0.017, 0.005, (0.475, 0.1, 0), steel, 'x')
+	b.box((0.04, 0.02, 0.026), (0.115, 0.1, 0), steel, 0.004)                     # rear sight
+	b.cyl(0.007, 0.05, (0.04, 0.055, 0.045), 'b9bec6', 'z', bevel=0.002)          # charging handle
+	b.box((0.1, 0.01, 0.006), (-0.02, 0.045, 0.029), 'b9bec6', 0.002, (0, 0, -8))   # selector
+	for s in (-1, 1):                                                             # a bow, because it is Christmas
+		b.ball(0.024, (-0.27 + 0.026 * s, 0.05, 0.0), 'd0202a', (1.2, 0.8, 0.7), seg=10)
+	b.ball(0.014, (-0.27, 0.052, 0.0), 'f2c21a', seg=8)
+	return [b.join('ak47')]
 
 
-MODELS = {'gun': gun, 'blunderbuss': blunderbuss}
+MODELS = {'gun': gun, 'ak47': ak47}

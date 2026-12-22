@@ -5,6 +5,7 @@ extends Node3D
 
 const MODEL := "res://assets/models/santa/big_santa.glb"
 const FINGERS := ["f1", "f2", "f3", "f4"]
+const GRIP := Vector3(0.0, -0.62, -0.4)            ## where a handle lies in a closed right hand, in the hand's own space
 
 # What a pose is made of. Set what you need, then it is applied on the next frame.
 var stride := 0.0                  ## 0 standing, 1 stomping
@@ -18,7 +19,11 @@ var look := Vector2.ZERO           ## head yaw and pitch, radians
 var reduced := false               ## reduced motion: no shake and no jiggle
 var arms := {"l": _arm(), "r": _arm()}   ## shoulder (euler), elbow (flex), roll (hand), fist (0 open, 1 closed), swing (walk weight)
 
+var holding := false               ## the right hand has a handle in it: the arm goes wherever hold_at() last put it
+
 var model: Node3D
+var _hold_at := Vector3.ZERO
+var _hold_along := Vector3.FORWARD
 var _j := {}
 var _rest := {}
 var _phase := 0.0
@@ -58,6 +63,19 @@ func palm(side: String) -> Vector3:
 	return (_j["hand_" + side] as Node3D).to_global(Vector3(0, -0.4, 0))
 
 
+## Put something in the right fist: it moves with the hand from now on. Its +Z runs along the handle, its +Y is up.
+func give(thing: Node3D) -> void:
+	(_j["hand_r"] as Node3D).add_child(thing)
+	thing.transform = Transform3D(Basis(Vector3.DOWN, Vector3.FORWARD, Vector3.RIGHT), GRIP)
+
+
+## Hold the handle at this point in the world, pointing `along`, palm up. The shoulder and elbow follow.
+func hold_at(at: Vector3, along: Vector3) -> void:
+	holding = true
+	_hold_at = at
+	_hold_along = along.normalized()
+
+
 ## The face, for a camera to be held up to.
 func face() -> Vector3:
 	return (_j["head"] as Node3D).to_global(Vector3(0, 0.55, 0.05))
@@ -92,6 +110,8 @@ func pose_now(delta := 0.0) -> void:
 	belly.scale = Vector3(breathe, breathe, breathe + sin(_phase * 2.0 + 1.0) * 0.05 * st * bob)
 	for side: String in ["l", "r"]:
 		_arm_pose(side, s, st)
+	if holding:
+		_hold_pose()
 	_face()
 
 
@@ -108,6 +128,41 @@ func _arm_pose(side: String, s: float, st: float) -> void:
 		_rot("%sb_%s" % [f, side], Vector3(0, 0, -sign_ * curl * 1.1))
 	_rot("thumb_" + side, Vector3(0, 0, -sign_ * curl * 0.5))
 	_rot("thumbb_" + side, Vector3(0, 0, -sign_ * curl * 0.7))
+
+
+## Two-bone reach for the right arm, then a fist round the handle.
+func _hold_pose() -> void:
+	var arm := _j["arm_r"] as Node3D
+	var fore := _j["forearm_r"] as Node3D
+	var hand := _j["hand_r"] as Node3D
+	var x := _hold_along
+	var z := -(Vector3.UP - x * x.dot(Vector3.UP)).normalized()        # the palm looks up
+	var grip := Basis(x, z.cross(x), z)
+	var wrist := _hold_at - grip * GRIP
+	var shoulder := arm.global_position
+	var upper: Vector3 = (_rest["forearm_r"] as Transform3D).origin
+	var lower: Vector3 = (_rest["hand_r"] as Transform3D).origin
+	var way := wrist - shoulder
+	var far := clampf(way.length(), 0.2, upper.length() + lower.length() - 0.01)
+	var dir := way.normalized()
+	var bend := acos(clampf((upper.length_squared() + far * far - lower.length_squared()) / (2.0 * upper.length() * far), -1.0, 1.0))
+	var out := Vector3.DOWN - global_basis.x * 0.6                     # the elbow hangs down and away from him
+	out = (out - dir * out.dot(dir)).normalized()
+	var elbow := shoulder + (dir * cos(bend) + out * sin(bend)) * upper.length()
+	_point(arm, "arm_r", upper, elbow - shoulder)
+	_point(fore, "forearm_r", lower, shoulder + dir * far - elbow)
+	hand.global_basis = grip
+	for f: String in FINGERS:
+		_rot(f + "_r", Vector3(1.35, 0, 0))
+		_rot(f + "b_r", Vector3(1.6, 0, 0))
+	_rot("thumb_r", Vector3(1.0, 0, 0))
+	_rot("thumbb_r", Vector3(0.9, 0, 0))
+
+
+## Turn a joint so that the bone, `bone` in its own space, points along `to` in the world.
+func _point(joint_: Node3D, n: String, bone: Vector3, to: Vector3) -> void:
+	var rest := (joint_.get_parent() as Node3D).global_basis.orthonormalized() * (_rest[n] as Transform3D).basis
+	joint_.global_basis = Basis(Quaternion((rest * bone).normalized(), to.normalized())) * rest
 
 
 func _face() -> void:

@@ -16,6 +16,9 @@ var _forgive := 0.0
 var _snore := 0.0
 var _tracer_pool: Array[MeshInstance3D] = []
 var _tracer_idx := 0
+var _burst: Part = null            ## the gun that is still firing its burst
+var _burst_left := 0
+var _burst_wait := 0.0
 
 
 func setup(m: Main) -> void:
@@ -31,6 +34,7 @@ func setup(m: Main) -> void:
 func start(_day: int) -> void:
 	shots = 0
 	warned = 0
+	_burst_left = 0
 	_snore = 8.0
 
 
@@ -39,11 +43,13 @@ func stop() -> void:
 	warned = 0
 
 
-## A gun is picked up the way guns are held: barrel forward, a little low and to the right.
+## A gun is picked up the way guns are held: barrel forward and a touch inwards, low and to the right, so you see its side.
 func _on_news(what: StringName, _where: Vector3, info: Dictionary) -> void:
 	if what == &"lifted" and is_gun(info.get("part") as Part):
-		main.magic._rel = Basis(Vector3.UP, PI / 2.0)
-		main.magic._dist = float(_t.hold_distance)
+		var at: Array = _t.hold
+		main.magic._rel = Basis(Vector3.UP, PI / 2.0 + deg_to_rad(float(_t.hold_inwards)))
+		main.magic.carry = Vector3(at[0], at[1], 0.0)
+		main.magic._dist = float(at[2])
 
 
 ## Is this a thing you can shoot with?
@@ -56,23 +62,12 @@ func shoot(p: Part) -> bool:
 	if not is_gun(p) or _wait > 0.0:
 		return is_gun(p)
 	_wait = float(_t.cooldown)
-	var cam := main.elf.camera
-	var from := cam.global_position
-	var many := int(_t.blunderbuss_spread) if p.id == "blunderbuss" else 1
-	var hit_hr := false
-	for i in many:
-		var dir := -cam.global_basis.z
-		if many > 1:
-			dir = dir.rotated(cam.global_basis.x, deg_to_rad(randf_range(-1, 1) * float(_t.blunderbuss_cone))).rotated(Vector3.UP, deg_to_rad(randf_range(-1, 1) * float(_t.blunderbuss_cone)))
-		if _bullet(from, dir, p):
-			hit_hr = true
-	main.sound.play("gun_bang_%d" % randi_range(0, 2), from)
-	main.sound.play("gun_shell", from + Vector3.DOWN * 0.8)
-	p.apply_central_impulse(cam.global_basis.z * 2.0 * p.mass)
-	main.comedy.burst(p.global_position + -cam.global_basis.z * 0.3, 10, [Color("fff3a0"), Color("ff9a1a")], 2.5)
-	if not main.data.tuning.fx.reduced_motion:
-		main.elf.look(Vector2(randf_range(-0.01, 0.01), -deg_to_rad(float(_t.kick_degrees))))
-		main.elf.shake()
+	var from := main.elf.camera.global_position
+	var hit_hr := _round(p, 0.0, float(_t.kick_degrees))
+	if p.id == "ak47" and not hit_hr:
+		_burst = p
+		_burst_left = int(_t.ak47_burst) - 1
+		_burst_wait = float(_t.ak47_gap)
 	if main.shift.state == Shift.State.WORKING and not main.shift.mine:
 		shots += 1
 		_forgive = float(_t.cool_down_every)
@@ -82,6 +77,41 @@ func shoot(p: Part) -> bool:
 		else:
 			_escalate()
 	return true
+
+
+## The rest of a burst. HR counts the burst once, but any round in it can still hit her.
+func _burst_tick(delta: float) -> void:
+	if _burst_left <= 0:
+		return
+	if not is_instance_valid(_burst) or main.magic.held != _burst or main.away:
+		_burst_left = 0
+		return
+	_burst_wait -= delta
+	if _burst_wait > 0.0:
+		return
+	_burst_wait = float(_t.ak47_gap)
+	_burst_left -= 1
+	if _round(_burst, float(_t.ak47_cone), float(_t.kick_degrees) * 0.4):
+		_burst_left = 0
+		_shot_hr()
+
+
+## One bullet with its bang, flash and kick. True when it went through Gretchen's screen.
+func _round(p: Part, cone: float, kick: float) -> bool:
+	var cam := main.elf.camera
+	var from := cam.global_position
+	var dir := -cam.global_basis.z
+	if cone > 0.0:
+		dir = dir.rotated(cam.global_basis.x, deg_to_rad(randf_range(-1, 1) * cone)).rotated(Vector3.UP, deg_to_rad(randf_range(-1, 1) * cone))
+	var hit_hr := _bullet(from, dir, p)
+	main.sound.play("gun_bang_%d" % randi_range(0, 2), from)
+	main.sound.play("gun_shell", from + Vector3.DOWN * 0.8)
+	p.apply_central_impulse(cam.global_basis.z * 2.0 * p.mass)
+	main.comedy.burst(p.global_position + -cam.global_basis.z * 0.3, 10, [Color("fff3a0"), Color("ff9a1a")], 2.5)
+	if not main.data.tuning.fx.reduced_motion:
+		main.elf.look(Vector2(randf_range(-0.01, 0.01), -deg_to_rad(kick)))
+		main.elf.shake()
+	return hit_hr
 
 
 func _bullet(from: Vector3, dir: Vector3, gun: Part) -> bool:
@@ -202,6 +232,9 @@ func _tracer(a: Vector3, b: Vector3) -> void:
 
 func _physics_process(delta: float) -> void:
 	_wait = maxf(0.0, _wait - delta)
+	if main != null:
+		_burst_tick(delta)
+		main.elf.armed = is_instance_valid(main.magic.held) and is_gun(main.magic.held)
 	if main == null or main.shift.state != Shift.State.WORKING:
 		return
 	_forgive -= delta

@@ -1,6 +1,6 @@
 keys,en
 PART_gun,handgun (why)
-PART_blunderbuss,blunderbuss (WHY)
+PART_ak47,AK-47 (WHY)
 PROMPT_SHOOT,Click  shoot (do not)     Right click  throw it far away
 GUN_STAMP,SHOTS FIRED
 GUN_MSG_1,HR HAS QUESTIONS
