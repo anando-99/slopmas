@@ -105,16 +105,18 @@ func test_shooting_hr_brings_him_and_the_game_ends_in_a_restart(timeout := 12000
 	assert_bool(main.away).is_false()
 
 
-func test_no_guns_on_the_first_morning() -> void:
-	main.first_day.teaching = true
+func test_guns_spawn_on_the_first_morning_too() -> void:
+	main.career.shipped = 0
+	main.first_day.start(true)
+	assert_bool(main.first_day.teaching).is_true()
+	main.conveyor.start(0, false)
 	await ticks(2)
-	for i in 40:
-		assert_bool(main.conveyor.next_part() in ["gun", "blunderbuss"]).is_false()
-	main.first_day.teaching = false
-	await ticks(2)
+	var hi := int(main.data.tuning.guns.every_max)
 	var seen := false
-	for i in 20:
-		seen = seen or (main.conveyor.next_part() in ["gun", "blunderbuss"])
+	for i in hi:
+		if main.conveyor.next_part() in ["gun", "blunderbuss"]:
+			seen = true
+			break
 	assert_bool(seen).is_true()
 
 

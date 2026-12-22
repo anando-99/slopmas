@@ -14,7 +14,7 @@ var bag: Array[String] = []
 var day := 0                       ## toys unlock through the week
 var mine := false                  ## coal only
 var turbo := false
-var guns_ok := true                ## guns only come once somebody has shipped a present
+var guns_ok := true                ## guns come down the belt on every workshop shift (never in the Coal Mine)
 var pool: Array[String] = []       ## when not empty, only these toys come (a daily twist)
 
 var _factory: PartFactory
@@ -76,6 +76,7 @@ func start(on_day := 0, coal_mine := false) -> void:
 	day = on_day
 	mine = coal_mine
 	turbo = false
+	guns_ok = true
 	running = true
 	progress = 0.0
 	bag.clear()

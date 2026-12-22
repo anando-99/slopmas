@@ -176,8 +176,6 @@ func _tracer(a: Vector3, b: Vector3) -> void:
 
 func _physics_process(delta: float) -> void:
 	_wait = maxf(0.0, _wait - delta)
-	if main != null:
-		main.conveyor.guns_ok = not main.first_day.teaching
 	if main == null or main.shift.state != Shift.State.WORKING:
 		return
 	_forgive -= delta
